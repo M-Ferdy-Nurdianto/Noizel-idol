@@ -4,7 +4,7 @@ import { showToast } from '../../../lib/toast'
 import Swal from 'sweetalert2'
 import HeroTab from './HeroTab'
 import { updateCachedFooterSettings } from '../../../hooks/useFooterSettings'
-import { fetchSpotifyDetails, parseSpotifyInfo } from '../../../lib/mediaDetector'
+import { getSpotifyEmbedUrl } from '../../../components/home/NewReleaseSection'
 import {
   FaEye,
   FaInfoCircle,
@@ -641,7 +641,7 @@ const HomeTab = ({ setActiveTab }) => {
             <div className="flex items-center justify-between bg-[#13121D] border border-white/10 rounded-xl px-4 py-3">
               <div>
                 <p className="text-xs font-bold text-white">Tampilkan di Halaman Home</p>
-                <p className="text-[11px] text-zinc-400">Aktifkan untuk menampilkan kartu New Release di atas Latest News.</p>
+                <p className="text-[11px] text-zinc-400">Aktifkan untuk menampilkan Spotify New Release di atas Latest News.</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -654,157 +654,74 @@ const HomeTab = ({ setActiveTab }) => {
               </label>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Badge / Label */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
-                  <label>Label Kecil (Badge)</label>
-                  <span className="text-zinc-500">{(newReleaseData.badge || '').length}/30</span>
-                </div>
-                <input
-                  type="text"
-                  maxLength={30}
-                  value={newReleaseData.badge}
-                  onChange={(e) => setNewReleaseData(prev => ({ ...prev, badge: e.target.value }))}
-                  placeholder="NEW RELEASE"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
-                />
-              </div>
-
-              {/* Sub-teks Singkat */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
-                  <label>Teks Singkat / Artis (Opsional)</label>
-                  <span className="text-zinc-500">{(newReleaseData.subtitle || '').length}/60</span>
-                </div>
-                <input
-                  type="text"
-                  maxLength={60}
-                  value={newReleaseData.subtitle}
-                  onChange={(e) => setNewReleaseData(prev => ({ ...prev, subtitle: e.target.value }))}
-                  placeholder="NOIZE • Single"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Judul Lagu */}
+            {/* Badge / Label */}
             <div className="space-y-1.5">
               <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
-                <label>Judul Lagu</label>
-                <span className="text-zinc-500">{(newReleaseData.title || '').length}/80</span>
+                <label>Label (Badge)</label>
+                <span className="text-zinc-500">{(newReleaseData.badge || '').length}/30</span>
               </div>
               <input
                 type="text"
-                maxLength={80}
-                required
-                value={newReleaseData.title}
-                onChange={(e) => setNewReleaseData(prev => ({ ...prev, title: e.target.value }))}
-                placeholder="Distortion of Harmony"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
+                maxLength={30}
+                value={newReleaseData.badge}
+                onChange={(e) => setNewReleaseData(prev => ({ ...prev, badge: e.target.value }))}
+                placeholder="NEW RELEASE"
+                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
-            {/* Cover Lagu (Upload / URL) */}
-            <div className="space-y-2">
-              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
-                Cover Lagu (Upload atau Paste URL)
-              </label>
-              <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                <img
-                  src={newReleaseData.cover_url || '/noize-logo.png'}
-                  alt="Cover Preview"
-                  onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
-                  className="w-16 h-16 rounded-xl object-cover bg-[#13121D] border border-white/10 shrink-0"
-                />
-                <div className="flex-1 w-full space-y-2">
-                  <input
-                    type="text"
-                    value={newReleaseData.cover_url}
-                    onChange={(e) => setNewReleaseData(prev => ({ ...prev, cover_url: e.target.value }))}
-                    placeholder="https://... atau upload file"
-                    className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
-                  />
-                  <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white cursor-pointer transition-all">
-                    {uploadingReleaseCover ? <FaSpinner className="animate-spin text-[#9D26FF]" /> : <FaUpload className="text-[#9D26FF]" />}
-                    <span>{uploadingReleaseCover ? 'Mengunggah...' : 'Upload Cover'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleUploadReleaseCover}
-                      disabled={uploadingReleaseCover}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            {/* Link Lagu (Spotify / YouTube / Lainnya) */}
+            {/* Link Spotify */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-[11px] font-bold text-zinc-400 uppercase block">
-                  Link Lagu (Paste Link Spotify untuk Auto-Detect)
-                </label>
-                {detectingSpotifyRelease && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1DB954]">
-                    <FaSpinner className="animate-spin" /> Mendeteksi dari Spotify...
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="url"
-                  value={newReleaseData.url}
-                  onChange={(e) => handleReleaseUrlChange(e.target.value)}
-                  placeholder="https://open.spotify.com/track/..."
-                  className="flex-1 bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
-                />
-                {parseSpotifyInfo(newReleaseData.url) && (
-                  <button
-                    type="button"
-                    onClick={() => handleReleaseUrlChange(newReleaseData.url, true)}
-                    disabled={detectingSpotifyRelease}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/30 text-[#1DB954] text-xs font-bold transition-all disabled:opacity-50 shrink-0"
-                  >
-                    <FaSpotify className="text-sm" />
-                    <span>{detectingSpotifyRelease ? 'Mendeteksi...' : 'Deteksi Spotify'}</span>
-                  </button>
-                )}
-              </div>
+              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
+                Link Spotify (Track / Album / Playlist)
+              </label>
+              <input
+                type="url"
+                required
+                value={newReleaseData.url}
+                onChange={(e) => setNewReleaseData(prev => ({ ...prev, url: e.target.value }))}
+                placeholder="https://open.spotify.com/track/..."
+                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+              />
               <p className="text-[11px] text-zinc-500">
-                Paste link Spotify track/album/playlist untuk otomatis mengisi judul, cover lagu, dan mini player di Home.
+                Cukup paste link Spotify — cover, judul lagu, artis, dan tombol play otomatis tampil dari Spotify.
               </p>
             </div>
 
             {/* Live Preview */}
             <div className="pt-2 space-y-2">
               <p className="text-[11px] font-bold text-zinc-400 uppercase">Preview Tampilan di Home</p>
-              <div className="rounded-2xl bg-gradient-to-r from-[#13121D] via-[#171525] to-[#13121D] border border-white/10 p-3.5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <img
-                    src={newReleaseData.cover_url || '/noize-logo.png'}
-                    alt={newReleaseData.title || 'Preview'}
-                    onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
-                    className="w-14 h-14 rounded-xl object-cover bg-[#09090B] border border-white/10 shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#9D26FF]/15 border border-[#9D26FF]/30 text-[#C084FC] text-[9px] font-black uppercase tracking-[0.15em] mb-1">
-                      <FaMusic className="text-[8px]" />
-                      {newReleaseData.badge || 'NEW RELEASE'}
-                    </span>
-                    <p className="text-sm font-black text-white truncate">
-                      {newReleaseData.title || 'Judul Lagu'}
-                    </p>
-                    {newReleaseData.subtitle && (
-                      <p className="text-[11px] text-zinc-400 truncate">{newReleaseData.subtitle}</p>
-                    )}
+              {getSpotifyEmbedUrl(newReleaseData.url) ? (
+                <div className="rounded-2xl bg-[#13121D] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="flex items-center gap-3 sm:w-44 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#1DB954]/10 border border-[#1DB954]/30 flex items-center justify-center text-[#1DB954] shrink-0">
+                      <FaSpotify className="text-lg" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-[#9D26FF] uppercase tracking-[0.2em]">NOIZE</p>
+                      <p className="text-sm font-black text-white uppercase tracking-tight leading-tight">
+                        {newReleaseData.badge || 'NEW RELEASE'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <iframe
+                      src={getSpotifyEmbedUrl(newReleaseData.url)}
+                      width="100%"
+                      height="152"
+                      frameBorder="0"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      title="Spotify Preview"
+                      className="rounded-xl block w-full"
+                    />
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-[#1DB954] text-black flex items-center justify-center shrink-0">
-                  <FaPlay className="text-xs translate-x-0.5" />
+              ) : (
+                <div className="rounded-xl bg-[#13121D] border border-amber-500/30 px-4 py-3 text-xs text-amber-400">
+                  Masukkan link Spotify yang valid (contoh: https://open.spotify.com/track/...) untuk melihat preview.
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="pt-2 flex justify-end">
