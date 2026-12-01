@@ -4,6 +4,7 @@ import { showToast } from '../../../lib/toast'
 import Swal from 'sweetalert2'
 import HeroTab from './HeroTab'
 import { updateCachedFooterSettings } from '../../../hooks/useFooterSettings'
+import { fetchSpotifyDetails, parseSpotifyInfo } from '../../../lib/mediaDetector'
 import {
   FaEye,
   FaInfoCircle,
@@ -22,7 +23,8 @@ import {
   FaMusic,
   FaUpload,
   FaSpinner,
-  FaPlay
+  FaPlay,
+  FaSpotify
 } from 'react-icons/fa'
 
 const DEFAULT_WHO_IS_NOIZE = {
@@ -76,6 +78,7 @@ const HomeTab = ({ setActiveTab }) => {
   const [newReleaseData, setNewReleaseData] = useState(DEFAULT_NEW_RELEASE)
   const [newReleaseSaving, setNewReleaseSaving] = useState(false)
   const [uploadingReleaseCover, setUploadingReleaseCover] = useState(false)
+  const [detectingSpotifyRelease, setDetectingSpotifyRelease] = useState(false)
 
   // ==========================================
   // TAB 3: FAQ STATE
@@ -242,6 +245,37 @@ const HomeTab = ({ setActiveTab }) => {
     } finally {
       setUploadingReleaseCover(false)
       e.target.value = ''
+    }
+  }
+
+  const handleReleaseUrlChange = async (url, forceToast = false) => {
+    setNewReleaseData(prev => ({ ...prev, url }))
+    if (!url || !parseSpotifyInfo(url)) return
+
+    try {
+      setDetectingSpotifyRelease(true)
+      const details = await fetchSpotifyDetails(url)
+      if (details) {
+        const typeLabel = details.type === 'album' ? 'Album' : details.type === 'playlist' ? 'Playlist' : 'Single'
+        setNewReleaseData(prev => ({
+          ...prev,
+          url,
+          title: details.title || prev.title,
+          cover_url: details.cover_url || prev.cover_url,
+          subtitle: !prev.subtitle || prev.subtitle.startsWith('NOIZE •')
+            ? `${details.artist || 'NOIZE'} • ${typeLabel}`
+            : prev.subtitle
+        }))
+        if (details.title || details.cover_url) {
+          showToast.success('Judul & cover otomatis terdeteksi dari Spotify!')
+        } else if (forceToast) {
+          showToast.error('Metadata Spotify tidak ditemukan untuk link tersebut.')
+        }
+      }
+    } catch (err) {
+      console.warn('Spotify auto-detect error:', err)
+    } finally {
+      setDetectingSpotifyRelease(false)
     }
   }
 
@@ -708,18 +742,38 @@ const HomeTab = ({ setActiveTab }) => {
 
             {/* Link Lagu (Spotify / YouTube / Lainnya) */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
-                Link Lagu (Spotify / YouTube Music / Platform Lain)
-              </label>
-              <input
-                type="url"
-                value={newReleaseData.url}
-                onChange={(e) => setNewReleaseData(prev => ({ ...prev, url: e.target.value }))}
-                placeholder="https://open.spotify.com/track/..."
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
-              />
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-[11px] font-bold text-zinc-400 uppercase block">
+                  Link Lagu (Paste Link Spotify untuk Auto-Detect)
+                </label>
+                {detectingSpotifyRelease && (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1DB954]">
+                    <FaSpinner className="animate-spin" /> Mendeteksi dari Spotify...
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="url"
+                  value={newReleaseData.url}
+                  onChange={(e) => handleReleaseUrlChange(e.target.value)}
+                  placeholder="https://open.spotify.com/track/..."
+                  className="flex-1 bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                />
+                {parseSpotifyInfo(newReleaseData.url) && (
+                  <button
+                    type="button"
+                    onClick={() => handleReleaseUrlChange(newReleaseData.url, true)}
+                    disabled={detectingSpotifyRelease}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/30 text-[#1DB954] text-xs font-bold transition-all disabled:opacity-50 shrink-0"
+                  >
+                    <FaSpotify className="text-sm" />
+                    <span>{detectingSpotifyRelease ? 'Mendeteksi...' : 'Deteksi Spotify'}</span>
+                  </button>
+                )}
+              </div>
               <p className="text-[11px] text-zinc-500">
-                Jika memakai link Spotify track/album, tombol Play akan otomatis membuka mini player Spotify langsung di Home.
+                Paste link Spotify track/album/playlist untuk otomatis mengisi judul, cover lagu, dan mini player di Home.
               </p>
             </div>
 
