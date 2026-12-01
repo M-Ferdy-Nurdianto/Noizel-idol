@@ -129,7 +129,7 @@ const Footer = () => {
             </a>
           </div>
           <div className="flex gap-6">
-            <Link to="/admin/login" className="hover:text-[#9D26FF] transition-colors">Staff / Admin Login</Link>
+            <Link to="/admin/login" className="hover:text-[#9D26FF] transition-colors">Admin Login</Link>
             <a href="/#faq" className="hover:text-[#9D26FF] transition-colors">FAQ</a>
           </div>
         </div>
