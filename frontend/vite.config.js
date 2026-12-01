@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['noize-logo.png', 'favicon.ico'],
+      includeAssets: ['noize-logo.png', 'favicon.ico', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'NOIZE Official',
         short_name: 'NOIZE',
@@ -18,13 +18,13 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: 'noize-logo.png',
+            src: 'icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: 'noize-logo.png',
+            src: 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'

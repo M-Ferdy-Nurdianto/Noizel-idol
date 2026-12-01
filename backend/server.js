@@ -27,6 +27,8 @@ const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
   'http://localhost:5173',
+  'https://noize.web.id',
+  'https://www.noize.web.id',
   process.env.FRONTEND_URL
 ].filter(Boolean)
 

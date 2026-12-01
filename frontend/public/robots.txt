@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://noize.vercel.app/sitemap.xml
+Disallow: /admin
+
+Sitemap: https://noize.web.id/sitemap.xml
