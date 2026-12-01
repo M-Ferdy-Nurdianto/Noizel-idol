@@ -11,6 +11,7 @@ import { DEFAULT_HERO_MEMBERS } from '../lib/heroDefaults'
 // Refactored Components
 import HeroSection from '../components/home/HeroSection'
 import AboutSection from '../components/home/AboutSection'
+import NewReleaseSection from '../components/home/NewReleaseSection'
 import ScheduleSection from '../components/home/ScheduleSection'
 import ShopPreviewSection from '../components/home/ShopPreviewSection'
 import FAQSection from '../components/home/FAQSection'
@@ -179,6 +180,15 @@ const HomePage = () => {
     } catch (_) {}
   }
 
+  let newReleaseSettings = null
+  if (siteConfig?.home_new_release) {
+    try {
+      newReleaseSettings = typeof siteConfig.home_new_release === 'string'
+        ? JSON.parse(siteConfig.home_new_release)
+        : siteConfig.home_new_release
+    } catch (_) {}
+  }
+
   let faqSettings = null
   if (siteConfig?.faq_section_settings) {
     try {
@@ -207,6 +217,8 @@ const HomePage = () => {
       
       <AboutSection aboutSettings={aboutSettings} navigate={navigate} getAssetPath={getAssetPath} />
       
+      <NewReleaseSection releaseSettings={newReleaseSettings} />
+
       <ScheduleSection loading={loading} events={events} navigate={navigate} />
       
       <ShopPreviewSection 

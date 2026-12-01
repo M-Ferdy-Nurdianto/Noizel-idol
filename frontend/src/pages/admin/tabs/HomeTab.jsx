@@ -18,7 +18,11 @@ import {
   FaCheck,
   FaTimes,
   FaGripVertical,
-  FaSync
+  FaSync,
+  FaMusic,
+  FaUpload,
+  FaSpinner,
+  FaPlay
 } from 'react-icons/fa'
 
 const DEFAULT_WHO_IS_NOIZE = {
@@ -26,6 +30,15 @@ const DEFAULT_WHO_IS_NOIZE = {
   title: 'WHO IS NOIZE',
   description: 'NOIZE adalah entitas musik dan performa panggung modern yang menghadirkan energi frekuensi tinggi, memadukan visual panggung dinamis dengan performa audio solid untuk menghubungkan panggung dan komunitas dalam satu frekuensi.',
   button_text: 'LEARN MORE'
+}
+
+const DEFAULT_NEW_RELEASE = {
+  is_active: true,
+  badge: 'NEW RELEASE',
+  title: 'Distortion of Harmony',
+  subtitle: 'NOIZE • Single',
+  cover_url: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02baf89eb11ec7c657805d2da0',
+  url: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT'
 }
 
 const DEFAULT_FAQ_HEADER = {
@@ -56,6 +69,13 @@ const HomeTab = ({ setActiveTab }) => {
   const [whoData, setWhoData] = useState(DEFAULT_WHO_IS_NOIZE)
   const [whoLoading, setWhoLoading] = useState(false)
   const [whoSaving, setWhoSaving] = useState(false)
+
+  // ==========================================
+  // TAB NEW RELEASE STATE
+  // ==========================================
+  const [newReleaseData, setNewReleaseData] = useState(DEFAULT_NEW_RELEASE)
+  const [newReleaseSaving, setNewReleaseSaving] = useState(false)
+  const [uploadingReleaseCover, setUploadingReleaseCover] = useState(false)
 
   // ==========================================
   // TAB 3: FAQ STATE
@@ -97,6 +117,16 @@ const HomeTab = ({ setActiveTab }) => {
                 ? JSON.parse(cfg.home_who_is_noize)
                 : cfg.home_who_is_noize
               setWhoData(prev => ({ ...prev, ...parsed }))
+            } catch (_) {}
+          }
+
+          // New Release
+          if (cfg.home_new_release) {
+            try {
+              const parsed = typeof cfg.home_new_release === 'string'
+                ? JSON.parse(cfg.home_new_release)
+                : cfg.home_new_release
+              setNewReleaseData(prev => ({ ...prev, ...parsed }))
             } catch (_) {}
           }
 
@@ -168,6 +198,50 @@ const HomeTab = ({ setActiveTab }) => {
       showToast.error('Gagal menyimpan: ' + (err.response?.data?.error || err.message))
     } finally {
       setWhoSaving(false)
+    }
+  }
+
+  // ==========================================
+  // HANDLERS: TAB NEW RELEASE
+  // ==========================================
+  const handleSaveNewRelease = async (e) => {
+    e.preventDefault()
+    setNewReleaseSaving(true)
+    try {
+      await api.patch('/config', {
+        home_new_release: JSON.stringify(newReleaseData)
+      })
+      showToast.success('Pengaturan New Release berhasil disimpan!')
+    } catch (err) {
+      console.error('Error saving New Release:', err)
+      showToast.error('Gagal menyimpan: ' + (err.response?.data?.error || err.message))
+    } finally {
+      setNewReleaseSaving(false)
+    }
+  }
+
+  const handleUploadReleaseCover = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setUploadingReleaseCover(true)
+    try {
+      const formData = new FormData()
+      formData.append('image', file)
+      const res = await api.post('/upload/member-image?type=avatars', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
+      if (res.data?.success && res.data?.url) {
+        setNewReleaseData(prev => ({ ...prev, cover_url: res.data.url }))
+        showToast.success('Cover lagu berhasil diupload!')
+      } else {
+        throw new Error(res.data?.error || 'Upload gagal')
+      }
+    } catch (err) {
+      console.error('Error uploading release cover:', err)
+      showToast.error('Gagal upload cover: ' + (err.response?.data?.error || err.message))
+    } finally {
+      setUploadingReleaseCover(false)
+      e.target.value = ''
     }
   }
 
@@ -362,15 +436,16 @@ const HomeTab = ({ setActiveTab }) => {
             HOME
           </h1>
           <p className="text-xs font-semibold text-zinc-400 mt-1">
-            Atur hero, Who is NOIZE, FAQ, dan footer.
+            Atur hero, Who is NOIZE, New Release, FAQ, dan footer.
           </p>
         </div>
 
-        {/* 4 Tabs Selector */}
+        {/* 5 Tabs Selector */}
         <div className="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto">
           {[
             { id: 'hero', label: 'Hero', icon: FaEye },
             { id: 'who_is_noize', label: 'Who is NOIZE', icon: FaInfoCircle },
+            { id: 'new_release', label: 'New Release', icon: FaMusic },
             { id: 'faq', label: 'FAQ', icon: FaQuestionCircle },
             { id: 'footer', label: 'Footer', icon: FaStream },
           ].map(tab => (
@@ -499,6 +574,192 @@ const HomeTab = ({ setActiveTab }) => {
                 className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
               >
                 <FaSave /> {whoSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* ── TAB NEW RELEASE ── */}
+      {activeSubTab === 'new_release' && (
+        <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <h2 className="text-base font-black text-white uppercase tracking-wider">
+                Pengaturan New Release (Home)
+              </h2>
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Banner rilisan lagu terbaru yang tampil ringkas tepat di atas section Latest News.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveNewRelease}
+              disabled={newReleaseSaving}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
+            >
+              <FaSave /> {newReleaseSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
+            </button>
+          </div>
+
+          <form onSubmit={handleSaveNewRelease} className="space-y-5">
+            {/* Toggle Tampilkan */}
+            <div className="flex items-center justify-between bg-[#13121D] border border-white/10 rounded-xl px-4 py-3">
+              <div>
+                <p className="text-xs font-bold text-white">Tampilkan di Halaman Home</p>
+                <p className="text-[11px] text-zinc-400">Aktifkan untuk menampilkan kartu New Release di atas Latest News.</p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newReleaseData.is_active !== false}
+                  onChange={(e) => setNewReleaseData(prev => ({ ...prev, is_active: e.target.checked }))}
+                  className="sr-only peer"
+                />
+                <div className="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#9D26FF]"></div>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Badge / Label */}
+              <div className="space-y-1.5">
+                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                  <label>Label Kecil (Badge)</label>
+                  <span className="text-zinc-500">{(newReleaseData.badge || '').length}/30</span>
+                </div>
+                <input
+                  type="text"
+                  maxLength={30}
+                  value={newReleaseData.badge}
+                  onChange={(e) => setNewReleaseData(prev => ({ ...prev, badge: e.target.value }))}
+                  placeholder="NEW RELEASE"
+                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                />
+              </div>
+
+              {/* Sub-teks Singkat */}
+              <div className="space-y-1.5">
+                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                  <label>Teks Singkat / Artis (Opsional)</label>
+                  <span className="text-zinc-500">{(newReleaseData.subtitle || '').length}/60</span>
+                </div>
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={newReleaseData.subtitle}
+                  onChange={(e) => setNewReleaseData(prev => ({ ...prev, subtitle: e.target.value }))}
+                  placeholder="NOIZE • Single"
+                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                />
+              </div>
+            </div>
+
+            {/* Judul Lagu */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <label>Judul Lagu</label>
+                <span className="text-zinc-500">{(newReleaseData.title || '').length}/80</span>
+              </div>
+              <input
+                type="text"
+                maxLength={80}
+                required
+                value={newReleaseData.title}
+                onChange={(e) => setNewReleaseData(prev => ({ ...prev, title: e.target.value }))}
+                placeholder="Distortion of Harmony"
+                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
+              />
+            </div>
+
+            {/* Cover Lagu (Upload / URL) */}
+            <div className="space-y-2">
+              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
+                Cover Lagu (Upload atau Paste URL)
+              </label>
+              <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <img
+                  src={newReleaseData.cover_url || '/noize-logo.png'}
+                  alt="Cover Preview"
+                  onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                  className="w-16 h-16 rounded-xl object-cover bg-[#13121D] border border-white/10 shrink-0"
+                />
+                <div className="flex-1 w-full space-y-2">
+                  <input
+                    type="text"
+                    value={newReleaseData.cover_url}
+                    onChange={(e) => setNewReleaseData(prev => ({ ...prev, cover_url: e.target.value }))}
+                    placeholder="https://... atau upload file"
+                    className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                  />
+                  <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white cursor-pointer transition-all">
+                    {uploadingReleaseCover ? <FaSpinner className="animate-spin text-[#9D26FF]" /> : <FaUpload className="text-[#9D26FF]" />}
+                    <span>{uploadingReleaseCover ? 'Mengunggah...' : 'Upload Cover'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleUploadReleaseCover}
+                      disabled={uploadingReleaseCover}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {/* Link Lagu (Spotify / YouTube / Lainnya) */}
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
+                Link Lagu (Spotify / YouTube Music / Platform Lain)
+              </label>
+              <input
+                type="url"
+                value={newReleaseData.url}
+                onChange={(e) => setNewReleaseData(prev => ({ ...prev, url: e.target.value }))}
+                placeholder="https://open.spotify.com/track/..."
+                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+              />
+              <p className="text-[11px] text-zinc-500">
+                Jika memakai link Spotify track/album, tombol Play akan otomatis membuka mini player Spotify langsung di Home.
+              </p>
+            </div>
+
+            {/* Live Preview */}
+            <div className="pt-2 space-y-2">
+              <p className="text-[11px] font-bold text-zinc-400 uppercase">Preview Tampilan di Home</p>
+              <div className="rounded-2xl bg-gradient-to-r from-[#13121D] via-[#171525] to-[#13121D] border border-white/10 p-3.5 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <img
+                    src={newReleaseData.cover_url || '/noize-logo.png'}
+                    alt={newReleaseData.title || 'Preview'}
+                    onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                    className="w-14 h-14 rounded-xl object-cover bg-[#09090B] border border-white/10 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#9D26FF]/15 border border-[#9D26FF]/30 text-[#C084FC] text-[9px] font-black uppercase tracking-[0.15em] mb-1">
+                      <FaMusic className="text-[8px]" />
+                      {newReleaseData.badge || 'NEW RELEASE'}
+                    </span>
+                    <p className="text-sm font-black text-white truncate">
+                      {newReleaseData.title || 'Judul Lagu'}
+                    </p>
+                    {newReleaseData.subtitle && (
+                      <p className="text-[11px] text-zinc-400 truncate">{newReleaseData.subtitle}</p>
+                    )}
+                  </div>
+                </div>
+                <div className="w-10 h-10 rounded-full bg-[#1DB954] text-black flex items-center justify-center shrink-0">
+                  <FaPlay className="text-xs translate-x-0.5" />
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="submit"
+                disabled={newReleaseSaving}
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
+              >
+                <FaSave /> {newReleaseSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
             </div>
           </form>
