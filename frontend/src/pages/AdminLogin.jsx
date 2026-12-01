@@ -147,6 +147,7 @@ const AdminLogin = () => {
     password: ''
   })
   const [loading, setLoading] = useState(false)
+  const [loginSuccess, setLoginSuccess] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [shakeKey, setShakeKey] = useState(0)
   const [showPassword, setShowPassword] = useState(false)
@@ -170,6 +171,7 @@ const AdminLogin = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (loading || loginSuccess) return
     setLoading(true)
     setErrorMsg('')
 
@@ -181,13 +183,25 @@ const AdminLogin = () => {
         localStorage.setItem('admin_token', response.data.token)
         localStorage.setItem('admin_user', JSON.stringify(response.data.user))
         touchAdminSession()
-        navigate('/admin')
+
+        const prefersReduced = typeof window !== 'undefined' &&
+          window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+        if (prefersReduced) {
+          navigate('/admin')
+          return
+        }
+
+        setLoading(false)
+        setLoginSuccess(true)
+        setTimeout(() => {
+          navigate('/admin')
+        }, 600)
       }
     } catch (error) {
       console.error('Login error:', error)
       setErrorMsg('Username atau password salah.')
       setShakeKey((k) => k + 1)
-    } finally {
       setLoading(false)
     }
   }
@@ -195,12 +209,21 @@ const AdminLogin = () => {
   const isGlitchVariant = LOGIN_BG === 'D'
 
   return (
-    <div className="admin-layout min-h-screen w-full bg-[#0a0a0f] text-white flex flex-col md:flex-row">
-      {/* PANEL KIRI (50% desktop, header ringkas di mobile) */}
-      <aside className="w-full md:w-1/2 bg-[#0d0d14] border-b md:border-b-0 md:border-r border-[#9D26FF]/20 relative overflow-hidden flex items-center justify-center py-6 px-6 md:p-12">
+    <div className="admin-layout min-h-screen w-full bg-[#0a0a0f] text-white flex flex-col md:flex-row overflow-hidden">
+      {/* PANEL KIRI (50% desktop -> mengecil halus menjadi sidebar w-64 saat login berhasil) */}
+      <aside
+        className={`w-full bg-[#0d0d14] border-b md:border-b-0 md:border-r border-[#9D26FF]/20 relative overflow-hidden flex items-center justify-center py-6 px-6 md:p-0 shrink-0 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          loginSuccess ? 'md:w-64' : 'md:w-1/2'
+        }`}
+      >
         <LeftPanelBackground variant={LOGIN_BG} />
 
-        <div className="relative z-10 flex md:flex-col items-center gap-4 md:gap-0 text-center select-none">
+        {/* State normal: Logo besar + NOIZE + ADMIN */}
+        <div
+          className={`relative z-10 flex md:flex-col items-center gap-4 md:gap-0 text-center select-none transition-all duration-300 motion-reduce:transition-none ${
+            loginSuccess ? 'md:opacity-0 md:scale-95 md:pointer-events-none' : 'opacity-100 scale-100'
+          }`}
+        >
           <div className="relative w-12 h-12 md:w-36 md:h-36 md:mb-6 flex items-center justify-center">
             {isGlitchVariant && (
               <>
@@ -236,18 +259,50 @@ const AdminLogin = () => {
             </div>
           </div>
         </div>
+
+        {/* State setelah login berhasil: morph menjadi Sidebar Admin (w-64) */}
+        <div
+          aria-hidden={!loginSuccess}
+          className={`hidden md:flex absolute inset-0 z-20 bg-[#09090B] p-6 flex-col justify-between transition-opacity duration-300 delay-150 motion-reduce:transition-none ${
+            loginSuccess ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <div>
+            <div className="mb-10 px-2 flex items-center gap-3">
+              <img src={getAssetPath('/noize-logo.png')} alt="" className="w-8 h-8 object-contain" />
+              <div>
+                <div className="text-xl font-black text-white tracking-tight uppercase">
+                  NOI<span className="text-[#9D26FF]">ZE</span>
+                </div>
+                <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5">
+                  ADMIN
+                </div>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="h-11 rounded-xl bg-[#9D26FF]" />
+              <div className="h-11 rounded-xl bg-white/[0.04]" />
+              <div className="h-11 rounded-xl bg-white/[0.04]" />
+              <div className="h-11 rounded-xl bg-white/[0.04]" />
+              <div className="h-11 rounded-xl bg-white/[0.04]" />
+            </div>
+          </div>
+          <div className="h-11 rounded-xl bg-red-500/10 border border-red-500/20" />
+        </div>
       </aside>
 
-      {/* PANEL KANAN (50% desktop, full width mobile) */}
+      {/* PANEL KANAN (50% desktop -> memudar & geser keluar saat login berhasil) */}
       <main
-        className="w-full md:w-1/2 flex-1 bg-[#0a0a0f] flex items-center justify-center p-5 sm:p-10"
+        className="flex-1 bg-[#0a0a0f] flex items-center justify-center p-5 sm:p-10"
         style={{ backgroundImage: PATTERN_DOTS_SUBTLE, backgroundRepeat: 'repeat', backgroundSize: '24px 24px' }}
       >
         <div
           key={shakeKey}
-          className={`w-full max-w-md bg-[#12121A]/95 border border-white/[0.08] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-7 sm:p-9 ${
-            shakeKey > 0 ? 'animate-login-shake' : ''
-          }`}
+          className={`w-full max-w-md bg-[#12121A]/95 border border-white/[0.08] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-7 sm:p-9 transition-all duration-300 ease-out motion-reduce:transition-none ${
+            loginSuccess
+              ? 'opacity-0 translate-x-8 scale-[0.98] pointer-events-none'
+              : 'opacity-100 translate-x-0 scale-100'
+          } ${shakeKey > 0 ? 'animate-login-shake' : ''}`}
         >
           <h1 className="text-3xl font-black tracking-tight text-white uppercase mb-7">
             ADMIN
