@@ -8,10 +8,10 @@ const RELEASE_BG = 'A'
 
 const DEFAULT_RELEASE = {
   is_active: true,
-  title: 'Distortion of Harmony',
+  title: 'NOIZE',
   subtitle: 'NOIZE • Single',
-  cover_url: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02baf89eb11ec7c657805d2da0',
-  url: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT'
+  cover_url: '',
+  url: ''
 }
 
 // Flat SVG patterns (tanpa gradient)
@@ -122,12 +122,13 @@ const NewReleaseSection = ({ releaseSettings }) => {
   const [resolvedSpotify, setResolvedSpotify] = useState(null)
 
   const raw = releaseSettings || {}
-  const songUrl = (raw.url && raw.url.trim()) || DEFAULT_RELEASE.url
-  const hasExplicitMeta = Boolean(raw.title && raw.cover_url)
+  const songUrl = (raw.url && raw.url.trim()) || ''
+  const isSpotifyUrl = Boolean(parseSpotifyInfo(songUrl))
+  const hasMatchingMeta = Boolean(raw.title && raw.cover_url && raw.resolved_url === songUrl)
 
   useEffect(() => {
     let cancelled = false
-    if (hasExplicitMeta || !parseSpotifyInfo(songUrl)) {
+    if (!songUrl || !isSpotifyUrl || hasMatchingMeta) {
       setResolvedSpotify(null)
       return
     }
@@ -141,13 +142,14 @@ const NewReleaseSection = ({ releaseSettings }) => {
     return () => {
       cancelled = true
     }
-  }, [songUrl, hasExplicitMeta])
+  }, [songUrl, isSpotifyUrl, hasMatchingMeta])
 
-  if (raw.is_active === false) return null
+  if (raw.is_active === false || !songUrl) return null
 
-  const title = (raw.title && raw.title.trim()) || resolvedSpotify?.title || DEFAULT_RELEASE.title
-  const subtitle = (raw.subtitle && raw.subtitle.trim()) || (resolvedSpotify ? `${resolvedSpotify.artist || 'NOIZE'} • ${resolvedSpotify.type === 'album' ? 'Album' : 'Single'}` : DEFAULT_RELEASE.subtitle)
-  const coverUrl = (raw.cover_url && raw.cover_url.trim()) || resolvedSpotify?.cover_url || DEFAULT_RELEASE.cover_url
+  const title = resolvedSpotify?.title || (hasMatchingMeta ? raw.title : '') || (isSpotifyUrl ? 'Loading...' : raw.title || DEFAULT_RELEASE.title)
+  const typeLabel = resolvedSpotify?.type === 'album' ? 'Album' : resolvedSpotify?.type === 'playlist' ? 'Playlist' : 'Single'
+  const subtitle = (hasMatchingMeta && raw.subtitle) || (resolvedSpotify ? `${resolvedSpotify.artist || 'NOIZE'} • ${typeLabel}` : DEFAULT_RELEASE.subtitle)
+  const coverUrl = resolvedSpotify?.cover_url || (hasMatchingMeta ? raw.cover_url : '') || getAssetPath('/noize-logo.png')
 
   return (
     <section className="py-16 md:py-24 bg-[#09090B] text-white relative overflow-hidden border-t border-[#272438]">

@@ -5,6 +5,7 @@ import Swal from 'sweetalert2'
 import HeroTab from './HeroTab'
 import { updateCachedFooterSettings } from '../../../hooks/useFooterSettings'
 import { getSpotifyEmbedUrl } from '../../../components/home/NewReleaseSection'
+import { fetchSpotifyDetails, parseSpotifyInfo } from '../../../lib/mediaDetector'
 import {
   FaEye,
   FaInfoCircle,
@@ -207,13 +208,35 @@ const HomeTab = ({ setActiveTab }) => {
   // ==========================================
   // HANDLERS: TAB NEW RELEASE
   // ==========================================
-  const handleSaveNewRelease = async (e) => {
+const handleSaveNewRelease = async (e) => {
     e.preventDefault()
     setNewReleaseSaving(true)
     try {
+      const cleanUrl = (newReleaseData.url || '').trim()
+      let payload = {
+        is_active: newReleaseData.is_active !== false,
+        badge: newReleaseData.badge || 'NEW RELEASE',
+        url: cleanUrl
+      }
+
+      if (cleanUrl && parseSpotifyInfo(cleanUrl)) {
+        const details = await fetchSpotifyDetails(cleanUrl)
+        if (details) {
+          const typeLabel = details.type === 'album' ? 'Album' : details.type === 'playlist' ? 'Playlist' : 'Single'
+          payload = {
+            ...payload,
+            resolved_url: cleanUrl,
+            title: details.title || '',
+            subtitle: `${details.artist || 'NOIZE'} • ${typeLabel}`,
+            cover_url: details.cover_url || ''
+          }
+        }
+      }
+
       await api.patch('/config', {
-        home_new_release: JSON.stringify(newReleaseData)
+        home_new_release: JSON.stringify(payload)
       })
+      setNewReleaseData(payload)
       showToast.success('Pengaturan New Release berhasil disimpan!')
     } catch (err) {
       console.error('Error saving New Release:', err)
