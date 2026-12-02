@@ -189,8 +189,8 @@ const HomePage = () => {
     } catch (_) {}
   }
 
-  let aboutNews = []
-  if (siteConfig?.about_news) {
+  let aboutNews = null
+  if (siteConfig?.about_news !== undefined) {
     try {
       const parsed = typeof siteConfig.about_news === 'string'
         ? JSON.parse(siteConfig.about_news)

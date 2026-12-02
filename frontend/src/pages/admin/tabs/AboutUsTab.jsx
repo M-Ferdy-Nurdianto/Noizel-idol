@@ -170,10 +170,10 @@ const AboutUsTab = () => {
             if (Array.isArray(parsed)) setYoutubeVideos(parsed)
           } catch (_) {}
         }
-        if (cfg.about_news) {
+        if (cfg.about_news !== undefined) {
           try {
             const parsed = typeof cfg.about_news === 'string' ? JSON.parse(cfg.about_news) : cfg.about_news
-            if (Array.isArray(parsed) && parsed.length > 0) setNewsItems(parsed)
+            if (Array.isArray(parsed)) setNewsItems(parsed)
           } catch (_) {}
         }
         if (cfg.about_story_text) {

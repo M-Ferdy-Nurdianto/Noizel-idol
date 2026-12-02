@@ -5,9 +5,9 @@ import { getAssetPath } from '../../lib/pathUtils'
 import { formatMemberName } from '../../lib/memberUtils'
 import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
 
-const ScheduleSection = ({ loading = false, events = [], newsList = [], navigate }) => {
+const ScheduleSection = ({ loading = false, events = [], newsList = null, navigate }) => {
   const [selectedNews, setSelectedNews] = useState(null)
-  const displayNews = (Array.isArray(newsList) && newsList.length > 0) ? newsList.slice(0, 4) : DEFAULT_NEWS
+  const displayNews = Array.isArray(newsList) ? newsList.slice(0, 4) : DEFAULT_NEWS
 
   const currentYear = new Date().getFullYear()
   const monthMap = { 

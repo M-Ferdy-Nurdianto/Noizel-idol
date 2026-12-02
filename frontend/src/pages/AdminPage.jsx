@@ -519,7 +519,11 @@ const AdminPage = () => {
       const response = await api.post('/orders/bulk-delete', { deleteType, ...params })
       showToast.success(response.data.message)
       if (deleteType === 'all') {
+        setOrders([])
+        setEvents([])
+        setMerchOrders([])
         fetchAll()
+        fetchMerchOrders()
       } else {
         fetchOrders(true)
       }

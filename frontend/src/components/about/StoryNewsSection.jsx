@@ -4,9 +4,9 @@ import { FaArrowRight, FaTimes } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
 
-const StoryNewsSection = ({ customText = {}, news = [] }) => {
+const StoryNewsSection = ({ customText = {}, news = null }) => {
   const [selectedNews, setSelectedNews] = useState(null)
-  const displayNews = (Array.isArray(news) && news.length > 0) ? news : DEFAULT_NEWS
+  const displayNews = Array.isArray(news) ? news : DEFAULT_NEWS
 
   return (
     <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-[#272438]">

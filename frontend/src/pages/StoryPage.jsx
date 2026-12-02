@@ -90,7 +90,7 @@ const StoryPage = () => {
   const [spotifyTracks, setSpotifyTracks] = useState([])
   const [youtubeVideos, setYoutubeVideos] = useState([])
   const [carouselSlides, setCarouselSlides] = useState([])
-  const [newsItems, setNewsItems] = useState([])
+  const [newsItems, setNewsItems] = useState(null)
   const [storyText, setStoryText] = useState(DEFAULT_STORY_TEXT)
 
   useEffect(() => {
@@ -139,10 +139,10 @@ const StoryPage = () => {
             if (Array.isArray(parsed) && parsed.length > 0) setCarouselSlides(parsed)
           } catch (_) {}
         }
-        if (cfg.about_news) {
+        if (cfg.about_news !== undefined) {
           try {
             const parsed = typeof cfg.about_news === 'string' ? JSON.parse(cfg.about_news) : cfg.about_news
-            if (Array.isArray(parsed) && parsed.length > 0) setNewsItems(parsed)
+            if (Array.isArray(parsed)) setNewsItems(parsed)
           } catch (_) {}
         }
         if (cfg.about_story_text) {
