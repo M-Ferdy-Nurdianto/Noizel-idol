@@ -18,9 +18,11 @@ import {
   FaTimes,
   FaWhatsapp,
   FaPhoneAlt,
-  FaHandshake
+  FaHandshake,
+  FaNewspaper
 } from 'react-icons/fa'
 import { fetchSpotifyDetails, fetchYouTubeDetails, parseSpotifyInfo, parseYouTubeId } from '../../../lib/mediaDetector'
+import { DEFAULT_NEWS, NEWS_CATEGORIES, getNewsBadgeClass } from '../../../lib/newsDefaults'
 import { getAssetPath } from '../../../lib/pathUtils'
 import api from '../../../lib/api'
 import { showToast } from '../../../lib/toast'
@@ -68,6 +70,25 @@ const AboutUsTab = () => {
   const [editingYouTube, setEditingYouTube] = useState(null)
   const [uploadingEditYouTubeCover, setUploadingEditYouTubeCover] = useState(false)
   const editYouTubeCoverRef = useRef(null)
+
+  // ── 3B. NEWS STATE ──
+  const [newsItems, setNewsItems] = useState(DEFAULT_NEWS)
+  const [newsInputCategory, setNewsInputCategory] = useState('LIVE')
+  const [newsInputDate, setNewsInputDate] = useState(() => {
+    const d = new Date()
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
+  })
+  const [newsInputTitle, setNewsInputTitle] = useState('')
+  const [newsInputSummary, setNewsInputSummary] = useState('')
+  const [newsInputContent, setNewsInputContent] = useState('')
+  const [newsInputImage, setNewsInputImage] = useState('')
+  const [uploadingNewsImage, setUploadingNewsImage] = useState(false)
+  const newsImageInputRef = useRef(null)
+
+  // Edit News Modal
+  const [editingNews, setEditingNews] = useState(null)
+  const [uploadingEditNewsImage, setUploadingEditNewsImage] = useState(false)
+  const editNewsImageRef = useRef(null)
 
   // ── 4. STORY TEXT STATE ──
   const [storyText, setStoryText] = useState({
@@ -147,6 +168,12 @@ const AboutUsTab = () => {
           try {
             const parsed = typeof cfg.youtube_videos === 'string' ? JSON.parse(cfg.youtube_videos) : cfg.youtube_videos
             if (Array.isArray(parsed)) setYoutubeVideos(parsed)
+          } catch (_) {}
+        }
+        if (cfg.about_news) {
+          try {
+            const parsed = typeof cfg.about_news === 'string' ? JSON.parse(cfg.about_news) : cfg.about_news
+            if (Array.isArray(parsed) && parsed.length > 0) setNewsItems(parsed)
           } catch (_) {}
         }
         if (cfg.about_story_text) {
@@ -460,6 +487,94 @@ const AboutUsTab = () => {
     }
   }
 
+  // ── 3B. NEWS HANDLERS ──
+  const handleUploadNewsImage = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    try {
+      setUploadingNewsImage(true)
+      const uploadedUrl = await uploadImageFile(file, 'banner')
+      setNewsInputImage(uploadedUrl)
+      showToast.success('Foto berita berhasil diupload!')
+    } catch (err) {
+      showToast.error('Gagal upload foto berita: ' + err.message)
+    } finally {
+      setUploadingNewsImage(false)
+    }
+  }
+
+  const handleAddNews = async () => {
+    if (!newsInputTitle.trim()) {
+      showToast.error('Judul berita wajib diisi!')
+      return
+    }
+    const newItem = {
+      id: `news-${Date.now()}`,
+      category: newsInputCategory || 'LIVE',
+      date: newsInputDate.trim() || new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+      title: newsInputTitle.trim(),
+      summary: newsInputSummary.trim(),
+      content: newsInputContent.trim() || newsInputSummary.trim(),
+      image: newsInputImage.trim() || '/noize-logo.png'
+    }
+    const updated = [newItem, ...newsItems]
+    setNewsItems(updated)
+    setNewsInputTitle('')
+    setNewsInputSummary('')
+    setNewsInputContent('')
+    setNewsInputImage('')
+    if (newsImageInputRef.current) newsImageInputRef.current.value = ''
+    await autoSaveKey('about_news', updated, 'Berita berhasil ditambahkan & tersimpan!')
+  }
+
+  const handleDeleteNews = async (id) => {
+    const updated = newsItems.filter(n => n.id !== id)
+    setNewsItems(updated)
+    await autoSaveKey('about_news', updated, 'Berita berhasil dihapus!')
+  }
+
+  const handleMoveNews = async (idx, dir) => {
+    const updated = [...newsItems]
+    const target = idx + dir
+    if (target < 0 || target >= updated.length) return
+    const temp = updated[idx]
+    updated[idx] = updated[target]
+    updated[target] = temp
+    setNewsItems(updated)
+    await autoSaveKey('about_news', updated, 'Urutan berita tersimpan!')
+  }
+
+  const handleUploadEditNewsImage = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file || !editingNews) return
+    try {
+      setUploadingEditNewsImage(true)
+      const uploadedUrl = await uploadImageFile(file, 'banner')
+      setEditingNews(prev => ({ ...prev, image: uploadedUrl }))
+      showToast.success('Foto berita baru berhasil diupload!')
+    } catch (err) {
+      showToast.error('Gagal upload foto berita: ' + err.message)
+    } finally {
+      setUploadingEditNewsImage(false)
+    }
+  }
+
+  const handleSaveEditNews = async () => {
+    if (!editingNews || !editingNews.title?.trim()) {
+      showToast.error('Judul berita wajib diisi!')
+      return
+    }
+    const updated = newsItems.map(n => n.id === editingNews.id ? {
+      ...editingNews,
+      title: editingNews.title.trim(),
+      summary: (editingNews.summary || '').trim(),
+      content: (editingNews.content || '').trim()
+    } : n)
+    setNewsItems(updated)
+    setEditingNews(null)
+    await autoSaveKey('about_news', updated, 'Perubahan berita berhasil disimpan!')
+  }
+
   // ── SAVE ALL TO BACKEND CONFIG (MANUAL TRIGGER) ──
   const handleSaveAll = async () => {
     try {
@@ -468,6 +583,7 @@ const AboutUsTab = () => {
         about_carousel: JSON.stringify(carouselSlides),
         spotify_tracks: JSON.stringify(spotifyTracks),
         youtube_videos: JSON.stringify(youtubeVideos),
+        about_news: JSON.stringify(newsItems),
         about_story_text: JSON.stringify(storyText)
       }
 
@@ -523,6 +639,7 @@ const AboutUsTab = () => {
           { id: 'carousel', label: 'Carousel (16:9)', icon: FaImages, count: carouselSlides.length },
           { id: 'spotify', label: 'Spotify Tracks', icon: FaSpotify, count: spotifyTracks.length },
           { id: 'youtube', label: 'YouTube Videos', icon: FaYoutube, count: youtubeVideos.length },
+          { id: 'news', label: 'News', icon: FaNewspaper, count: newsItems.length },
           { id: 'story', label: 'Teks Deskripsi', icon: FaFileAlt, count: null }
         ].map((tab) => {
           const Icon = tab.icon
@@ -1180,6 +1297,216 @@ const AboutUsTab = () => {
                         className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs transition-colors"
                       >
                         <FaTrash />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 3B: NEWS (HOME & ABOUT US) ── */}
+      {activeSubTab === 'news' && (
+        <div className="space-y-6">
+          {/* Form Tambah Berita */}
+          <div className="bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438] space-y-4">
+            <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+              <FaNewspaper className="text-[#9D26FF]" />
+              <span>Tambah Berita Baru</span>
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                  Kategori
+                </label>
+                <select
+                  value={newsInputCategory}
+                  onChange={(e) => setNewsInputCategory(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+                >
+                  {NEWS_CATEGORIES.map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                  Tanggal (misal: 2026.12.02)
+                </label>
+                <input
+                  type="text"
+                  value={newsInputDate}
+                  onChange={(e) => setNewsInputDate(e.target.value)}
+                  placeholder="2026.12.02"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs font-mono focus:outline-none focus:border-[#9D26FF]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                Judul Berita
+              </label>
+              <input
+                type="text"
+                value={newsInputTitle}
+                onChange={(e) => setNewsInputTitle(e.target.value)}
+                placeholder="Contoh: NOIZE Stage Debut: First Frequency Showcase"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                Ringkasan Singkat (Tampil di Kartu)
+              </label>
+              <textarea
+                rows={2}
+                value={newsInputSummary}
+                onChange={(e) => setNewsInputSummary(e.target.value)}
+                placeholder="Ringkasan singkat 1-2 kalimat..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                Isi Berita Lengkap (Tampil Saat Kartu Diklik)
+              </label>
+              <textarea
+                rows={3}
+                value={newsInputContent}
+                onChange={(e) => setNewsInputContent(e.target.value)}
+                placeholder="Detail lengkap pengumuman/berita..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
+                Foto Berita (Upload atau Paste URL)
+              </label>
+              <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                {newsInputImage && (
+                  <img
+                    src={newsInputImage}
+                    alt="Preview"
+                    onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                    className="w-20 h-14 rounded-xl object-cover bg-[#09090B] border border-white/10 shrink-0"
+                  />
+                )}
+                <input
+                  type="text"
+                  value={newsInputImage}
+                  onChange={(e) => setNewsInputImage(e.target.value)}
+                  placeholder="https://... atau upload file"
+                  className="flex-1 w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+                />
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white cursor-pointer transition-all shrink-0">
+                  {uploadingNewsImage ? <FaSpinner className="animate-spin text-[#9D26FF]" /> : <FaUpload className="text-[#9D26FF]" />}
+                  <span>{uploadingNewsImage ? 'Mengunggah...' : 'Upload Foto'}</span>
+                  <input
+                    ref={newsImageInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleUploadNewsImage}
+                    disabled={uploadingNewsImage}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                onClick={handleAddNews}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md"
+              >
+                <FaPlus />
+                <span>Tambah Berita</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Daftar Berita */}
+          <div className="bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438] space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                Daftar Berita ({newsItems.length})
+              </h3>
+              <span className="text-[11px] text-zinc-400">
+                4 berita teratas otomatis tampil di Latest News (Home) & seluruhnya di About Us.
+              </span>
+            </div>
+
+            {newsItems.length === 0 ? (
+              <p className="text-xs text-zinc-500 text-center py-8">Belum ada berita.</p>
+            ) : (
+              <div className="space-y-3">
+                {newsItems.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3.5 rounded-xl bg-[#09090B] border border-[#272438]"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                      <img
+                        src={item.image || '/noize-logo.png'}
+                        alt={item.title}
+                        onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                        className="w-20 h-14 rounded-lg object-cover bg-[#13121D] border border-white/10 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase border ${getNewsBadgeClass(item.category)}`}>
+                            {item.category}
+                          </span>
+                          <span className="text-[10px] font-mono text-zinc-500">{item.date}</span>
+                        </div>
+                        <p className="text-xs font-bold text-white truncate">{item.title}</p>
+                        {item.summary && (
+                          <p className="text-[11px] text-zinc-400 truncate mt-0.5">{item.summary}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleMoveNews(idx, -1)}
+                        disabled={idx === 0}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white disabled:opacity-30"
+                        title="Geser Naik"
+                      >
+                        <FaArrowUp size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveNews(idx, 1)}
+                        disabled={idx === newsItems.length - 1}
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white disabled:opacity-30"
+                        title="Geser Turun"
+                      >
+                        <FaArrowDown size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingNews({ ...item })}
+                        className="p-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400"
+                        title="Edit Berita"
+                      >
+                        <FaEdit size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteNews(item.id)}
+                        className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400"
+                        title="Hapus Berita"
+                      >
+                        <FaTrash size={12} />
                       </button>
                     </div>
                   </div>
@@ -1981,6 +2308,120 @@ const AboutUsTab = () => {
               <button
                 onClick={handleSaveEditYouTube}
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md"
+              >
+                <FaCheck />
+                <span>Simpan Perubahan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── MODAL EDIT NEWS ── */}
+      {editingNews && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#13121D] border border-[#272438] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#272438] pb-3">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">Edit Berita</h3>
+              <button onClick={() => setEditingNews(null)} className="text-zinc-400 hover:text-white p-1">
+                <FaTimes size={16} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Kategori</label>
+                <select
+                  value={editingNews.category || 'LIVE'}
+                  onChange={(e) => setEditingNews(prev => ({ ...prev, category: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+                >
+                  {NEWS_CATEGORIES.map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Tanggal</label>
+                <input
+                  type="text"
+                  value={editingNews.date || ''}
+                  onChange={(e) => setEditingNews(prev => ({ ...prev, date: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs font-mono focus:outline-none focus:border-[#9D26FF]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Judul Berita</label>
+              <input
+                type="text"
+                value={editingNews.title || ''}
+                onChange={(e) => setEditingNews(prev => ({ ...prev, title: e.target.value }))}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Ringkasan Singkat</label>
+              <textarea
+                rows={2}
+                value={editingNews.summary || ''}
+                onChange={(e) => setEditingNews(prev => ({ ...prev, summary: e.target.value }))}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-mono text-zinc-400 uppercase block mb-1">Isi Lengkap</label>
+              <textarea
+                rows={4}
+                value={editingNews.content || ''}
+                onChange={(e) => setEditingNews(prev => ({ ...prev, content: e.target.value }))}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-mono text-zinc-400 uppercase block">Foto Berita</label>
+              <div className="flex items-center gap-3">
+                <img
+                  src={editingNews.image || '/noize-logo.png'}
+                  alt="Preview"
+                  onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                  className="w-20 h-14 rounded-lg object-cover bg-[#09090B] border border-white/10 shrink-0"
+                />
+                <input
+                  type="text"
+                  value={editingNews.image || ''}
+                  onChange={(e) => setEditingNews(prev => ({ ...prev, image: e.target.value }))}
+                  className="flex-1 px-3 py-2 rounded-xl bg-[#09090B] border border-[#272438] text-white text-xs focus:outline-none focus:border-[#9D26FF]"
+                />
+              </div>
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white cursor-pointer">
+                {uploadingEditNewsImage ? <FaSpinner className="animate-spin text-[#9D26FF]" /> : <FaUpload className="text-[#9D26FF]" />}
+                <span>{uploadingEditNewsImage ? 'Mengunggah...' : 'Upload Foto Baru'}</span>
+                <input
+                  ref={editNewsImageRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleUploadEditNewsImage}
+                  disabled={uploadingEditNewsImage}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#272438]">
+              <button
+                onClick={() => setEditingNews(null)}
+                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-xs font-bold"
+              >
+                Batal
+              </button>
+              <button
+                onClick={handleSaveEditNews}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#9D26FF] hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider"
               >
                 <FaCheck />
                 <span>Simpan Perubahan</span>

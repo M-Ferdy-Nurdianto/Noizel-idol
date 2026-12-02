@@ -90,6 +90,7 @@ const StoryPage = () => {
   const [spotifyTracks, setSpotifyTracks] = useState([])
   const [youtubeVideos, setYoutubeVideos] = useState([])
   const [carouselSlides, setCarouselSlides] = useState([])
+  const [newsItems, setNewsItems] = useState([])
   const [storyText, setStoryText] = useState(DEFAULT_STORY_TEXT)
 
   useEffect(() => {
@@ -136,6 +137,12 @@ const StoryPage = () => {
           try {
             const parsed = typeof cfg.about_carousel === 'string' ? JSON.parse(cfg.about_carousel) : cfg.about_carousel
             if (Array.isArray(parsed) && parsed.length > 0) setCarouselSlides(parsed)
+          } catch (_) {}
+        }
+        if (cfg.about_news) {
+          try {
+            const parsed = typeof cfg.about_news === 'string' ? JSON.parse(cfg.about_news) : cfg.about_news
+            if (Array.isArray(parsed) && parsed.length > 0) setNewsItems(parsed)
           } catch (_) {}
         }
         if (cfg.about_story_text) {
@@ -238,7 +245,7 @@ const StoryPage = () => {
       <YouTubeSection videos={youtubeVideos} customText={storyText} />
 
       {/* ── 5. NEWS SECTION ── */}
-      <StoryNewsSection customText={storyText} />
+      <StoryNewsSection customText={storyText} news={newsItems} />
 
       {/* ── 6. CONTACT PERSON MANAGER / BOOKING INQUIRY ── */}
       <ManagerContactSection customText={storyText} />

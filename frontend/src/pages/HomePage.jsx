@@ -189,6 +189,16 @@ const HomePage = () => {
     } catch (_) {}
   }
 
+  let aboutNews = []
+  if (siteConfig?.about_news) {
+    try {
+      const parsed = typeof siteConfig.about_news === 'string'
+        ? JSON.parse(siteConfig.about_news)
+        : siteConfig.about_news
+      if (Array.isArray(parsed)) aboutNews = parsed
+    } catch (_) {}
+  }
+
   let faqSettings = null
   if (siteConfig?.faq_section_settings) {
     try {
@@ -219,7 +229,7 @@ const HomePage = () => {
       
       <NewReleaseSection releaseSettings={newReleaseSettings} />
 
-      <ScheduleSection loading={loading} events={events} navigate={navigate} />
+      <ScheduleSection loading={loading} events={events} newsList={aboutNews} navigate={navigate} />
       
       <ShopPreviewSection 
         merchPreview={merchPreview} 

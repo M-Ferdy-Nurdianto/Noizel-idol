@@ -3,56 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera, FaStar } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { formatMemberName } from '../../lib/memberUtils'
+import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
 
-const DEFAULT_NEWS = [
-  {
-    id: 1,
-    category: 'LIVE',
-    categoryColor: '#24C6F5',
-    date: '2026.11.21',
-    title: 'NOIZE Stage Debut: First Frequency Showcase 2026',
-    summary: 'Penampilan panggung perdana NOIZE menghadirkan full lineup member dan setlist orisinal.',
-    content: 'Kami dengan bangga mengumumkan debut penampilan live resmi NOIZE! Menampilkan seluruh member dengan kostum panggung khas dan aransemen musik bertenaga tinggi. Tiket panggung dan sesi Cheki tersedia untuk umum.',
-    image: 'https://gyrzipnfnxvccakeejky.supabase.co/storage/v1/object/public/members/avatars/1795269664212_image_processing20260824_4000925_1cs3o3m_png.webp',
-    badgeBg: 'bg-[#24C6F5]/10 text-[#24C6F5] border-[#24C6F5]/30'
-  },
-  {
-    id: 2,
-    category: 'RELEASE',
-    categoryColor: '#9D26FF',
-    date: '2026.11.18',
-    title: 'Debut Single "Distortion of Harmony" Segera Dirilis',
-    summary: 'Eksplorasi musikalitas elektronik berenergi tinggi dengan vokal khas 4 member NOIZE.',
-    content: 'Single perdana bertajuk "Distortion of Harmony" akan segera hadir di seluruh platform streaming digital (Spotify, Apple Music, YouTube Music). Nantikan premiere official visualizer di channel YouTube NOIZE.',
-    image: 'https://gyrzipnfnxvccakeejky.supabase.co/storage/v1/object/public/members/avatars/1795269425434_image_processing20260824_4008041_bjfgi1_png.webp',
-    badgeBg: 'bg-[#9D26FF]/10 text-[#9D26FF] border-[#9D26FF]/30'
-  },
-  {
-    id: 3,
-    category: 'GOODS',
-    categoryColor: '#FF1CE3',
-    date: '2026.11.15',
-    title: 'Official Cheki & Merchandise Eksklusif Vol. 1',
-    summary: 'Koleksi 2-Shot Cheki individual member dan Group Cheki edisi terbatas dapat dipesan melalui Shop resmi.',
-    content: 'Katalog merchandise resmi pertama NOIZE kini telah dibuka! Dapatkan polaroid 2-shot bertandatangan member serta tiket Cheki pre-order sebelum slot kuota per sesi terpenuhi.',
-    image: 'https://gyrzipnfnxvccakeejky.supabase.co/storage/v1/object/public/members/avatars/1795269529780_image_processing20260824_4009109_122is0d_png.webp',
-    badgeBg: 'bg-[#FF1CE3]/10 text-[#FF1CE3] border-[#FF1CE3]/30'
-  },
-  {
-    id: 4,
-    category: 'NOTICE',
-    categoryColor: '#F59E0B',
-    date: '2026.11.10',
-    title: 'Panduan Sesi Interaksi, Cheki & Tata Tertib Stage',
-    summary: 'Informasi lengkap mengenai alur antrean 2-Shot, aturan pose foto, dan kenyamanan fans selama acara.',
-    content: 'Demi kenyamanan bersama saat live stage dan sesi Cheki, mohon perhatikan aturan interaksi: dilarang kontak fisik berlebihan, durasi per sesi mengikuti nomor antrean tiket, dan dilarang merekam selama sesi Cheki berlangsung.',
-    image: 'https://gyrzipnfnxvccakeejky.supabase.co/storage/v1/object/public/members/avatars/1795269698071_image_processing20260824_4011149_1iezoq8_png.webp',
-    badgeBg: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-  }
-]
-
-const ScheduleSection = ({ loading = false, events = [], navigate }) => {
+const ScheduleSection = ({ loading = false, events = [], newsList = [], navigate }) => {
   const [selectedNews, setSelectedNews] = useState(null)
+  const displayNews = (Array.isArray(newsList) && newsList.length > 0) ? newsList.slice(0, 4) : DEFAULT_NEWS
 
   const currentYear = new Date().getFullYear()
   const monthMap = { 
@@ -95,7 +50,7 @@ const ScheduleSection = ({ loading = false, events = [], navigate }) => {
             </div>
 
             <button 
-              onClick={() => setSelectedNews(DEFAULT_NEWS[0])}
+              onClick={() => setSelectedNews(displayNews[0])}
               className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] transition-all"
             >
               <span>Semua Berita</span>
@@ -105,7 +60,7 @@ const ScheduleSection = ({ loading = false, events = [], navigate }) => {
 
           {/* 4 Kotak Berjejer 1x4 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {DEFAULT_NEWS.map((item, idx) => (
+            {displayNews.map((item, idx) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 15 }}
@@ -130,7 +85,7 @@ const ScheduleSection = ({ loading = false, events = [], navigate }) => {
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
                   
                   {/* Category Badge */}
-                  <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${item.badgeBg}`}>
+                  <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${item.badgeBg || getNewsBadgeClass(item.category)}`}>
                     {item.category}
                   </span>
                 </div>
@@ -407,7 +362,7 @@ const ScheduleSection = ({ loading = false, events = [], navigate }) => {
                 >
                   <FaTimes size={13} />
                 </button>
-                <span className={`absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${selectedNews.badgeBg}`}>
+                <span className={`absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${selectedNews.badgeBg || getNewsBadgeClass(selectedNews.category)}`}>
                   {selectedNews.category}
                 </span>
               </div>
