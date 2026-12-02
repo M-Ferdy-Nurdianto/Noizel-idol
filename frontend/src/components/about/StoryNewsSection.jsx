@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaArrowRight, FaTimes } from 'react-icons/fa'
+import { FaArrowRight, FaTimes, FaNewspaper } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
 
@@ -33,9 +33,10 @@ const StoryNewsSection = ({ customText = {}, news = null }) => {
         </p>
       </div>
 
-      {/* 4 Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-        {displayNews.map((item, idx) => (
+      {/* 4 Cards atau Empty State */}
+      {displayNews.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {displayNews.map((item, idx) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, y: 15 }}
@@ -79,8 +80,21 @@ const StoryNewsSection = ({ customText = {}, news = null }) => {
               <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
             </div>
           </motion.div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className="p-5 rounded-xl bg-[#13121D] border border-[#272438] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#9D26FF] shrink-0">
+              <FaNewspaper size={15} />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-white">Belum Ada Berita Terbaru</p>
+              <p className="text-[11px] text-zinc-400">Kabar dan pengumuman resmi seputar NOIZE akan segera diumumkan di sini.</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* News Modal */}
       <AnimatePresence>

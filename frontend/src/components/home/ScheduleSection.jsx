@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera, FaStar } from 'react-icons/fa'
+import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera, FaStar, FaNewspaper } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { formatMemberName } from '../../lib/memberUtils'
 import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
@@ -49,18 +49,21 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
               </p>
             </div>
 
-            <button 
-              onClick={() => setSelectedNews(displayNews[0])}
-              className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] transition-all"
-            >
-              <span>Semua Berita</span>
-              <FaArrowRight size={10} />
-            </button>
+            {displayNews.length > 0 && (
+              <button 
+                onClick={() => setSelectedNews(displayNews[0])}
+                className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] transition-all"
+              >
+                <span>Semua Berita</span>
+                <FaArrowRight size={10} />
+              </button>
+            )}
           </div>
 
-          {/* 4 Kotak Berjejer 1x4 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {displayNews.map((item, idx) => (
+          {/* 4 Kotak Berjejer 1x4 atau Empty State */}
+          {displayNews.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+              {displayNews.map((item, idx) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 15 }}
@@ -110,8 +113,21 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                   </div>
                 </div>
               </motion.div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-5 rounded-xl bg-[#13121D] border border-[#272438] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#9D26FF] shrink-0">
+                  <FaNewspaper size={15} />
+                </div>
+                <div>
+                  <p className="text-xs sm:text-sm font-bold text-white">Belum Ada Berita Terbaru</p>
+                  <p className="text-[11px] text-zinc-400">Informasi resmi, rilisan musik, dan kabar terbaru seputar NOIZE akan segera hadir di sini.</p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* 2. UPCOMING EVENTS (Desain Simple & Rapi) */}
