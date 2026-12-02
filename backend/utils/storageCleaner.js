@@ -52,3 +52,71 @@ export const deletePaymentProofFiles = async (urls = [], bucket = 'payment-proof
     return { deletedCount: 0, errors: [err] }
   }
 }
+
+/**
+ * Delete ALL files inside a Supabase Storage bucket (including nested folders)
+ * @param {string} bucket - Bucket name (default: 'payment-proofs')
+ * @returns {Promise<{deletedCount: number, errors: any[]}>}
+ */
+export const deleteAllFilesInBucket = async (bucket = 'payment-proofs') => {
+  const errors = []
+  let deletedCount = 0
+
+  const collectPaths = async (prefix = '') => {
+    const paths = []
+    let offset = 0
+    const limit = 1000
+
+    while (true) {
+      const { data, error } = await supabase.storage
+        .from(bucket)
+        .list(prefix, { limit, offset })
+
+      if (error) {
+        errors.push(error)
+        break
+      }
+      if (!data || data.length === 0) break
+
+      for (const item of data) {
+        if (!item?.name) continue
+        const fullPath = prefix ? `${prefix}/${item.name}` : item.name
+        if (item.id === null) {
+          // Folder: recurse inside
+          const nested = await collectPaths(fullPath)
+          paths.push(...nested)
+        } else {
+          paths.push(fullPath)
+        }
+      }
+
+      if (data.length < limit) break
+      offset += limit
+    }
+
+    return paths
+  }
+
+  try {
+    const allPaths = await collectPaths('')
+    if (allPaths.length === 0) return { deletedCount: 0, errors }
+
+    const batchSize = 100
+    for (let i = 0; i < allPaths.length; i += batchSize) {
+      const batch = allPaths.slice(i, i + batchSize)
+      const { data, error } = await supabase.storage.from(bucket).remove(batch)
+      if (error) {
+        console.error('[StorageCleaner] Error removing bucket batch:', error)
+        errors.push(error)
+      } else {
+        deletedCount += data ? data.length : batch.length
+      }
+    }
+
+    console.log(`[StorageCleaner] Wiped ${deletedCount} files from bucket '${bucket}'`)
+    return { deletedCount, errors }
+  } catch (err) {
+    console.error('[StorageCleaner] Exception while wiping bucket:', err)
+    return { deletedCount, errors: [err] }
+  }
+}

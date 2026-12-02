@@ -518,7 +518,11 @@ const AdminPage = () => {
     try {
       const response = await api.post('/orders/bulk-delete', { deleteType, ...params })
       showToast.success(response.data.message)
-      fetchOrders(true)
+      if (deleteType === 'all') {
+        fetchAll()
+      } else {
+        fetchOrders(true)
+      }
       setShowBulkDeleteModal(false)
     } catch (error) {
       Swal.fire('Error!', error.response?.data?.error || error.message, 'error')

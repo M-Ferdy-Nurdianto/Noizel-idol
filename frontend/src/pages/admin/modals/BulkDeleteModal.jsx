@@ -15,7 +15,7 @@ const BulkDeleteModal = ({ events, onClose, onConfirm }) => {
 
     switch (deleteType) {
       case 'all':
-        confirmText = 'Hapus SEMUA data pembelian (Reset 0)? Tindakan ini akan mengosongkan tabel order DAN menghapus seluruh file foto bukti pembayaran dari Supabase Storage secara permanen!'
+        confirmText = 'Hapus SEMUA data (Reset 0)? Tindakan ini akan menghapus seluruh data Event, Order Cheki/Tiket, Order Merch, DAN seluruh foto bukti bayar di Supabase Storage secara permanen!'
         break
       case 'event':
         if (!selectedEventId) {
@@ -77,7 +77,7 @@ const BulkDeleteModal = ({ events, onClose, onConfirm }) => {
             </label>
             <CustomSelect
               options={[
-                { value: 'all', label: 'Hapus Semua Data' },
+                { value: 'all', label: 'Hapus Semua Data (Event, Order, Merch & Bukti Bayar)' },
                 { value: 'event', label: 'Hapus Per Event' },
                 { value: 'weeks', label: 'Hapus Per Minggu' },
                 { value: 'months', label: 'Hapus Per Bulan' }

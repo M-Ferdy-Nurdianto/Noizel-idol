@@ -1476,7 +1476,7 @@ const SettingsTab = ({
                 <h4 className="text-sm font-bold text-white">Hapus Data Pembelian</h4>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Hapus transaksi order beserta file bukti bayar di Storage (full reset 0 atau filter per event).
+                Hapus transaksi order, order merch, data event, beserta seluruh foto bukti bayar di Storage (full reset 0 atau filter order).
               </p>
             </div>
 

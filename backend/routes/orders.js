@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken'
 import { supabase } from '../config/supabase.js'
 import { authMiddleware } from '../middleware/auth.js'
 import ExcelJS from 'exceljs'
-import { deletePaymentProofFiles } from '../utils/storageCleaner.js'
+import { deletePaymentProofFiles, deleteAllFilesInBucket } from '../utils/storageCleaner.js'
 import { verifyTurnstileToken } from '../utils/turnstile.js'
 import { getChekiUnitPrice } from '../utils/chekiPricing.js'
 
@@ -1752,11 +1752,72 @@ router.delete('/:id', authMiddleware, async (req, res) => {
 })
 
 // DELETE: Bulk delete orders with filters (Clean DB + Purge Storage Files)
+// When deleteType === 'all': full reset of events, orders, merch orders, and all uploaded payment proof photos
 router.post('/bulk-delete', authMiddleware, async (req, res) => {
   try {
     const { deleteType, eventId, weeks, months } = req.body
 
     console.log('[Orders] Bulk delete request:', { deleteType, eventId, weeks, months })
+
+    if (deleteType === 'all') {
+      const [ordersRes, merchOrdersRes, eventsRes] = await Promise.all([
+        supabase.from('orders').select('id, payment_proof_url'),
+        supabase.from('merch_orders').select('id, payment_proof_url'),
+        supabase.from('events').select('id')
+      ])
+
+      if (ordersRes.error) throw ordersRes.error
+      if (merchOrdersRes.error) throw merchOrdersRes.error
+      if (eventsRes.error) throw eventsRes.error
+
+      const allOrders = ordersRes.data || []
+      const allMerchOrders = merchOrdersRes.data || []
+      const allEvents = eventsRes.data || []
+
+      // 1. Wipe ALL files in 'payment-proofs' bucket
+      const bucketResult = await deleteAllFilesInBucket('payment-proofs')
+
+      // 2. Delete order_items & orders
+      const { error: orderItemsErr } = await supabase
+        .from('order_items')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000')
+      if (orderItemsErr) throw orderItemsErr
+
+      const { error: ordersErr } = await supabase
+        .from('orders')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000')
+      if (ordersErr) throw ordersErr
+
+      // 3. Delete merch_order_items & merch_orders
+      const { error: merchItemsErr } = await supabase
+        .from('merch_order_items')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000')
+      if (merchItemsErr) throw merchItemsErr
+
+      const { error: merchOrdersErr } = await supabase
+        .from('merch_orders')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000')
+      if (merchOrdersErr) throw merchOrdersErr
+
+      // 4. Delete all events (cascades event_members & cheki_quotas)
+      const { error: eventsErr } = await supabase
+        .from('events')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000')
+      if (eventsErr) throw eventsErr
+
+      console.log(`[Orders] Full reset: ${allOrders.length} orders, ${allMerchOrders.length} merch orders, ${allEvents.length} events, ${bucketResult.deletedCount} storage files`)
+
+      return res.json({
+        success: true,
+        message: `Reset total berhasil: ${allEvents.length} event, ${allOrders.length} order, ${allMerchOrders.length} order merch, dan ${bucketResult.deletedCount} foto bukti bayar dihapus.`,
+        count: allOrders.length + allMerchOrders.length + allEvents.length
+      })
+    }
 
     let query = supabase.from('orders').select('id, payment_proof_url')
 
