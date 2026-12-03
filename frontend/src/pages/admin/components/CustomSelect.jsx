@@ -122,7 +122,9 @@ const CustomSelect = ({
         className={`w-full flex items-center justify-between gap-2 transition-all border outline-none cursor-pointer ${
           isOpen ? 'border-[#9D26FF] ring-2 ring-[#9D26FF]/20 shadow-lg' : ''
         } ${
-          variant === 'search'
+          variant === 'primary'
+            ? 'h-[44px] px-4 rounded-xl text-sm font-bold bg-[#9D26FF] hover:bg-[#8215DB] text-white border-[#9D26FF] shadow-[0_4px_14px_rgba(157,38,255,0.28)]'
+            : variant === 'search'
             ? 'h-[44px] px-4 rounded-xl text-sm font-normal bg-nz-surface text-nz-text border-nz-border hover:border-nz-primary/50'
             : variant === 'form'
             ? 'h-[42px] px-3.5 py-2.5 rounded-xl text-xs font-normal bg-nz-surface text-nz-text border-nz-border hover:border-nz-primary/50'
@@ -131,10 +133,10 @@ const CustomSelect = ({
             : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-nz-surface text-nz-text border-nz-border hover:bg-nz-hover min-w-[140px]'
         } ${className}`}
       >
-        <span className={`truncate text-left ${!value && value !== 0 ? 'text-nz-muted' : variant === 'status' ? '' : 'text-nz-text'}`}>
+        <span className={`truncate text-left ${variant === 'primary' ? 'text-white' : !value && value !== 0 ? 'text-nz-muted' : variant === 'status' ? '' : 'text-nz-text'}`}>
           {selectedOption?.label || (value ? value : placeholder)}
         </span>
-        <FaChevronDown className={`${variant === 'form' || variant === 'search' ? 'text-xs text-nz-muted' : 'text-[10px] text-nz-muted'} transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-nz-primary' : ''}`} />
+        <FaChevronDown className={`${variant === 'primary' ? 'text-xs text-white/90' : variant === 'form' || variant === 'search' ? 'text-xs text-nz-muted' : 'text-[10px] text-nz-muted'} transition-transform duration-200 shrink-0 ${isOpen ? (variant === 'primary' ? 'rotate-180 text-white' : 'rotate-180 text-nz-primary') : ''}`} />
       </button>
 
       {isOpen && createPortal(

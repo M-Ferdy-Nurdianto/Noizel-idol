@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import Swal from 'sweetalert2'
-import { FaShoppingCart, FaPlus, FaTimes, FaFileExcel, FaBox, FaEye, FaTrash, FaStar, FaTruck, FaClipboardList, FaCopy, FaAngleDown, FaAngleUp } from 'react-icons/fa'
+import { FaShoppingCart, FaPlus, FaTimes, FaFileExcel, FaBox, FaEye, FaTrash, FaStar, FaTruck, FaClipboardList, FaCopy, FaAngleDown, FaAngleUp, FaCalendarAlt } from 'react-icons/fa'
 import { showToast } from '../../../lib/toast'
 import RenderTable from '../components/RenderTable'
 import CustomSelect from '../components/CustomSelect'
@@ -248,8 +248,33 @@ const OrdersTab = ({
           </div>
 
           {/* Filters & Actions */}
-          <div className="bg-nz-surface backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl border border-nz-border shadow-xl space-y-3.5 sm:space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+          <div className="bg-nz-surface p-3.5 sm:p-5 rounded-2xl border border-nz-border shadow-xl space-y-3.5 sm:space-y-4">
+            {/* Posisi 1: Filter Event terpisah & menonjol */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pb-3.5 border-b border-nz-border">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-nz-primary shrink-0">
+                <FaCalendarAlt className="text-sm" />
+                <span>Event:</span>
+              </div>
+              <div className="flex-1">
+                <CustomSelect
+                  value={eventFilter}
+                  onChange={(e) => setEventFilter(e.target.value)}
+                  variant="primary"
+                  options={[
+                    { value: 'all', label: orderSubTab === 'special' ? 'Semua Event Spesial' : 'Semua Event' },
+                    ...(orderSubTab === 'special'
+                      ? events.filter(ev => ev.is_special || ev.type === 'special')
+                      : events.filter(ev => !ev.is_special && ev.type !== 'special')
+                    ).map(ev => ({
+                      value: ev.id,
+                      label: `${ev.nama}${ev.theme_name ? ` (${ev.theme_name})` : ''} - ${ev.bulan} ${ev.tahun}`
+                    }))
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
               <input
                 type="text"
                 placeholder="Cari nama atau order number..."
@@ -267,22 +292,6 @@ const OrdersTab = ({
                   { value: 'pending', label: 'Unchecked' },
                   { value: 'checked', label: 'Checked' },
                   { value: 'completed', label: 'Completed' }
-                ]}
-              />
-
-              <CustomSelect
-                value={eventFilter}
-                onChange={(e) => setEventFilter(e.target.value)}
-                variant="search"
-                options={[
-                  { value: 'all', label: orderSubTab === 'special' ? 'Semua Event Spesial' : 'Semua Event' },
-                  ...(orderSubTab === 'special'
-                    ? events.filter(ev => ev.is_special || ev.type === 'special')
-                    : events.filter(ev => !ev.is_special && ev.type !== 'special')
-                  ).map(ev => ({
-                    value: ev.id,
-                    label: `${ev.nama}${ev.theme_name ? ` (${ev.theme_name})` : ''} - ${ev.bulan} ${ev.tahun}`
-                  }))
                 ]}
               />
 

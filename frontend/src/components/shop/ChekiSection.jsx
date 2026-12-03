@@ -100,12 +100,6 @@ const ChekiCard = ({
             </div>
           )}
 
-          {/* Badge "Not Attending" jika member tidak hadir di lineup */}
-          {!isAttending && (
-            <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 border border-nz-border text-nz-text/80 text-[10px] font-bold font-mono tracking-wider backdrop-blur-md shadow-lg select-none">
-              Not Attending
-            </div>
-          )}
         </div>
 
         {/* Info Member: Nama minimal 16px bold */}
@@ -182,7 +176,7 @@ const ChekiCard = ({
             type="button"
             aria-label={`Tambah Cheki ${name}`}
             onClick={onAdd}
-            className="w-full h-10 rounded-xl bg-nz-hover border border-nz-border hover:border-[#9D26FF] hover:bg-nz-primary hover:text-nz-text text-zinc-200 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-sm"
+            className="w-full h-10 rounded-xl bg-nz-hover border border-nz-border hover:border-[#9D26FF] hover:bg-nz-primary hover:text-white text-nz-text flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-sm"
           >
             <FaPlus className="text-[10px]" />
             <span>Tambah</span>
