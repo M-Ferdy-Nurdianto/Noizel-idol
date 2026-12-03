@@ -37,10 +37,10 @@ const REFERENCE_DESKTOP = { width: 1440, height: 800 }
 const REFERENCE_MOBILE = { width: 390, height: 600 }
 
 const COLOR_PRESETS = [
-  { label: 'Electric Violet', value: 'bg-[#9D26FF]' },
+  { label: 'Electric Violet', value: 'bg-nz-primary' },
   { label: 'Neon Magenta', value: 'bg-[#FF1CE3]' },
   { label: 'Electric Cyan', value: 'bg-[#24C6F5]' },
-  { label: 'Dark Surface', value: 'bg-[#1E1C2E]' },
+  { label: 'Dark Surface', value: 'bg-nz-hover' },
 ]
 
 const HeroTab = ({ embedded = false }) => {
@@ -445,8 +445,8 @@ const HeroTab = ({ embedded = false }) => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-3">
-          <FaSync className="animate-spin text-3xl text-[#9D26FF]" />
-          <span className="text-sm font-bold text-zinc-400">Memuat Konfigurasi Hero...</span>
+          <FaSync className="animate-spin text-3xl text-nz-primary" />
+          <span className="text-sm font-bold text-nz-muted">Memuat Konfigurasi Hero...</span>
         </div>
       </div>
     )
@@ -455,22 +455,22 @@ const HeroTab = ({ embedded = false }) => {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-nz-bg backdrop-blur-xl border border-nz-border p-5 rounded-2xl shadow-xl">
         {!embedded ? (
           <div>
-            <h1 className="text-xl font-black text-white uppercase tracking-tight">
+            <h1 className="text-xl font-black text-nz-text uppercase tracking-tight">
               Pengaturan Hero
             </h1>
-            <p className="text-xs font-semibold text-zinc-400 mt-1">
+            <p className="text-xs font-semibold text-nz-muted mt-1">
               Visual & layout hero section.
             </p>
           </div>
         ) : (
           <div>
-            <h2 className="text-sm font-black text-white uppercase tracking-wider">
+            <h2 className="text-sm font-black text-nz-text uppercase tracking-wider">
               Aksi & Kontrol Hero
             </h2>
-            <p className="text-[11px] text-zinc-400 mt-0.5">
+            <p className="text-[11px] text-nz-muted mt-0.5">
               Sync member, pratinjau penuh, atau simpan susunan panggung Hero.
             </p>
           </div>
@@ -487,21 +487,21 @@ const HeroTab = ({ embedded = false }) => {
           </button>
           <button
             onClick={() => setShowFullscreenModal(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#9D26FF] bg-[#9D26FF]/10 border border-[#9D26FF]/30 hover:bg-[#9D26FF]/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-nz-primary bg-nz-primary/10 border border-[#9D26FF]/30 hover:bg-nz-primary/20 transition-all"
           >
             <FaEye /> Fullscreen View
           </button>
           <button
             onClick={handleResetDefault}
             disabled={saving || syncing}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-nz-text/80 bg-nz-hover/60 border border-nz-border hover:bg-nz-hover transition-all"
           >
             <FaUndo /> Reset Default
           </button>
           <button
             onClick={handleSave}
             disabled={saving || syncing}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(7,145,8,0.4)] transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(7,145,8,0.4)] transition-all disabled:opacity-50"
           >
             <FaSave /> {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
           </button>
@@ -515,15 +515,15 @@ const HeroTab = ({ embedded = false }) => {
         <div className="lg:col-span-7 space-y-6">
           
           {/* 1. General Hero Text & Color Settings */}
-          <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
-            <h2 className="text-sm font-black uppercase tracking-wider text-[#9D26FF]">
+          <div className="bg-nz-bg backdrop-blur-xl border border-nz-border rounded-2xl p-5 shadow-xl space-y-4">
+            <h2 className="text-sm font-black uppercase tracking-wider text-nz-primary">
               Teks Header & Warna Judul
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               
               {/* Judul Utama */}
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-bold text-zinc-400 uppercase">
+                <label className="block text-[11px] font-bold text-nz-muted uppercase">
                   Judul Utama
                 </label>
                 <div className="flex gap-2">
@@ -531,10 +531,10 @@ const HeroTab = ({ embedded = false }) => {
                     type="text"
                     value={heroTitle}
                     onChange={(e) => setHeroTitle(e.target.value)}
-                    className="flex-1 bg-[#13121D] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white font-bold focus:outline-none focus:border-[#9D26FF] transition-all"
+                    className="flex-1 bg-nz-surface border border-nz-border rounded-xl px-3.5 py-2 text-sm text-nz-text font-bold focus:outline-none focus:border-[#9D26FF] transition-all"
                     placeholder="NOIZE"
                   />
-                  <div className="flex items-center gap-1.5 bg-[#13121D] border border-white/10 rounded-xl px-2">
+                  <div className="flex items-center gap-1.5 bg-nz-surface border border-nz-border rounded-xl px-2">
                     <input
                       type="color"
                       value={heroTitleColor || '#FFFFFF'}
@@ -549,21 +549,21 @@ const HeroTab = ({ embedded = false }) => {
               {/* Subtitle Jepang */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <label className="block text-[11px] font-bold text-zinc-400 uppercase">
+                  <label className="block text-[11px] font-bold text-nz-muted uppercase">
                     Subtitle Hero
                   </label>
-                  <span className="text-[10px] text-[#9D26FF] font-bold">Bisa Ubah Warna</span>
+                  <span className="text-[10px] text-nz-primary font-bold">Bisa Ubah Warna</span>
                 </div>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={heroSubtitle}
                     onChange={(e) => setHeroSubtitle(e.target.value)}
-                    className="flex-1 bg-[#13121D] border border-white/10 rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-[#9D26FF] transition-all"
+                    className="flex-1 bg-nz-surface border border-nz-border rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-[#9D26FF] transition-all"
                     style={{ color: heroSubtitleColor || '#24C6F5' }}
                     placeholder="Contoh: PRODUCTION"
                   />
-                  <div className="flex items-center gap-1.5 bg-[#13121D] border border-white/10 rounded-xl px-2">
+                  <div className="flex items-center gap-1.5 bg-nz-surface border border-nz-border rounded-xl px-2">
                     <input
                       type="color"
                       value={heroSubtitleColor || '#24C6F5'}
@@ -577,7 +577,7 @@ const HeroTab = ({ embedded = false }) => {
 
               {/* Tagline */}
               <div className="sm:col-span-2 space-y-1.5">
-                <label className="block text-[11px] font-bold text-zinc-400 uppercase">
+                <label className="block text-[11px] font-bold text-nz-muted uppercase">
                   Tagline / Sub-Header
                 </label>
                 <div className="flex gap-2">
@@ -585,11 +585,11 @@ const HeroTab = ({ embedded = false }) => {
                     type="text"
                     value={heroTagline}
                     onChange={(e) => setHeroTagline(e.target.value)}
-                    className="flex-1 bg-[#13121D] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-[#9D26FF] transition-all"
+                    className="flex-1 bg-nz-surface border border-nz-border rounded-xl px-3.5 py-2 text-sm text-nz-text focus:outline-none focus:border-[#9D26FF] transition-all"
                     style={{ color: heroTaglineColor || '#FFFFFF' }}
                     placeholder="Opsional - kosongkan jika tanpa tagline"
                   />
-                  <div className="flex items-center gap-1.5 bg-[#13121D] border border-white/10 rounded-xl px-2">
+                  <div className="flex items-center gap-1.5 bg-nz-surface border border-nz-border rounded-xl px-2">
                     <input
                       type="color"
                       value={heroTaglineColor || '#FFFFFF'}
@@ -605,30 +605,30 @@ const HeroTab = ({ embedded = false }) => {
           </div>
 
           {/* 2. Member Hero Customizer */}
-          <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-xl space-y-5">
+          <div className="bg-nz-bg backdrop-blur-xl border border-nz-border rounded-2xl p-5 shadow-xl space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="text-sm font-black uppercase tracking-wider text-[#9D26FF]">
+              <h2 className="text-sm font-black uppercase tracking-wider text-nz-primary">
                 Foto & Posisi Member
               </h2>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/10">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-nz-hover/60 text-nz-text/80 border border-nz-border">
                   {members.length} Member Aktif di Hero
                 </span>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#9D26FF]/20 text-[#9D26FF] border border-[#9D26FF]/30">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-nz-primary/20 text-nz-primary border border-[#9D26FF]/30">
                   Dipilih: {currentMember?.name}
                 </span>
               </div>
             </div>
 
             {/* Member Selector Tabs with Horizontal Scroll, Arrows & Reorder Controls */}
-            <div className="space-y-3 pb-3 border-b border-white/10">
+            <div className="space-y-3 pb-3 border-b border-nz-border">
               <div className="relative group">
                 {/* Scroll Button Left */}
                 {canScrollLeft && (
                   <button
                     type="button"
                     onClick={() => scrollTabs('left')}
-                    className="absolute -left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#161f33] border border-white/20 text-white shadow-xl flex items-center justify-center hover:bg-[#9D26FF] hover:border-[#9D26FF] transition-all text-xs"
+                    className="absolute -left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-nz-surface border border-nz-border text-white shadow-xl flex items-center justify-center hover:bg-nz-primary hover:border-[#9D26FF] transition-all text-xs"
                     title="Geser ke kiri"
                   >
                     <FaChevronLeft className="text-[10px]" />
@@ -637,7 +637,7 @@ const HeroTab = ({ embedded = false }) => {
 
                 {/* Left Gradient Fade Indicator */}
                 {canScrollLeft && (
-                  <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#09090B] to-transparent z-10" />
+                  <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-nz-bg to-transparent z-10" />
                 )}
 
                 {/* Horizontal Scrollable Tabs Container */}
@@ -663,13 +663,13 @@ const HeroTab = ({ embedded = false }) => {
                           : ''
                       } ${
                         selectedMemberId === m.id
-                          ? 'bg-[#9D26FF] border-[#9D26FF] shadow-[0_0_12px_rgba(7,145,8,0.5)]'
-                          : 'bg-[#13121D] border-white/10 hover:border-white/20'
+                          ? 'bg-nz-primary border-[#9D26FF] shadow-[0_0_12px_rgba(7,145,8,0.5)]'
+                          : 'bg-nz-surface border-nz-border hover:border-nz-border'
                       }`}
                     >
                       {/* Drag Grip Handle */}
                       <div 
-                        className="text-zinc-400 hover:text-white px-1 cursor-grab"
+                        className="text-nz-muted hover:text-nz-text px-1 cursor-grab"
                         title="Tahan dan geser (drag & drop) untuk ubah urutan"
                       >
                         <FaGripVertical className="text-xs opacity-60" />
@@ -680,7 +680,7 @@ const HeroTab = ({ embedded = false }) => {
                         type="button"
                         onClick={() => setSelectedMemberId(m.id)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase flex items-center gap-2 transition-all ${
-                          selectedMemberId === m.id ? 'text-white' : 'text-zinc-400 hover:text-white'
+                          selectedMemberId === m.id ? 'text-nz-text' : 'text-nz-muted hover:text-nz-text'
                         }`}
                       >
                         <span 
@@ -691,7 +691,7 @@ const HeroTab = ({ embedded = false }) => {
                       </button>
 
                       {/* Delete Member from Hero Button */}
-                      <div className="flex items-center pr-1 pl-1 border-l border-white/10 ml-0.5">
+                      <div className="flex items-center pr-1 pl-1 border-l border-nz-border ml-0.5">
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); handleRemoveMemberFromHero(m.id, m.name); }}
@@ -707,7 +707,7 @@ const HeroTab = ({ embedded = false }) => {
 
                 {/* Right Gradient Fade Indicator */}
                 {canScrollRight && (
-                  <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#09090B] to-transparent z-10" />
+                  <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-nz-bg to-transparent z-10" />
                 )}
 
                 {/* Scroll Button Right */}
@@ -715,7 +715,7 @@ const HeroTab = ({ embedded = false }) => {
                   <button
                     type="button"
                     onClick={() => scrollTabs('right')}
-                    className="absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-[#161f33] border border-white/20 text-white shadow-xl flex items-center justify-center hover:bg-[#9D26FF] hover:border-[#9D26FF] transition-all text-xs"
+                    className="absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-nz-surface border border-nz-border text-white shadow-xl flex items-center justify-center hover:bg-nz-primary hover:border-[#9D26FF] transition-all text-xs"
                     title="Geser ke kanan"
                   >
                     <FaChevronRight className="text-[10px]" />
@@ -739,13 +739,13 @@ const HeroTab = ({ embedded = false }) => {
                     const f = e.dataTransfer?.files?.[0];
                     if (f && currentMember) handleImageUpload(currentMember.id, f);
                   }}
-                  className={`flex flex-col sm:flex-row items-center gap-4 bg-[#13121D] border-2 p-4 rounded-xl transition-all ${
+                  className={`flex flex-col sm:flex-row items-center gap-4 bg-nz-surface border-2 p-4 rounded-xl transition-all ${
                     isDraggingHero
-                      ? 'border-[#9D26FF] bg-[#9D26FF]/20 shadow-[0_0_25px_rgba(157,38,255,0.4)] ring-2 ring-[#9D26FF]'
-                      : 'border-white/10'
+                      ? 'border-[#9D26FF] bg-nz-primary/20 shadow-[0_0_25px_rgba(157,38,255,0.4)] ring-2 ring-[#9D26FF]'
+                      : 'border-nz-border'
                   }`}
                 >
-                  <div className={`relative w-24 h-32 rounded-xl overflow-hidden border border-white/20 bg-black flex-shrink-0 group transition-all ${
+                  <div className={`relative w-24 h-32 rounded-xl overflow-hidden border border-nz-border bg-black flex-shrink-0 group transition-all ${
                     isDraggingHero ? 'scale-105 border-[#9D26FF]' : ''
                   }`}>
                     <img
@@ -762,19 +762,19 @@ const HeroTab = ({ embedded = false }) => {
                       style={getMemberOverlayStyle(currentMember.color)}
                     />
                     {isDraggingHero && (
-                      <div className="absolute inset-0 bg-[#9D26FF]/70 flex items-center justify-center text-white text-center p-1">
+                      <div className="absolute inset-0 bg-nz-primary/70 flex items-center justify-center text-white text-center p-1">
                         <FaUpload className="text-xl animate-bounce" />
                       </div>
                     )}
                   </div>
 
                   <div className="flex-1 space-y-2 text-center sm:text-left">
-                    <h3 className="text-sm font-black text-white uppercase">{currentMember.name} - Hero Image</h3>
-                    <p className="text-[11px] text-zinc-400">
+                    <h3 className="text-sm font-black text-nz-text uppercase">{currentMember.name} - Hero Image</h3>
+                    <p className="text-[11px] text-nz-muted">
                       Upload foto khusus untuk kolom hero (Rasio ideal vertical portrait 2:3). Bisa klik atau drag & drop foto ke sini.
                     </p>
                     <div className="flex flex-wrap items-center gap-2 justify-center sm:justify-start">
-                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#9D26FF]/20 border border-[#9D26FF]/40 hover:bg-[#9D26FF]/30 text-[#9D26FF] text-xs font-bold rounded-xl cursor-pointer transition-all">
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-nz-primary/20 border border-[#9D26FF]/40 hover:bg-nz-primary/30 text-nz-primary text-xs font-bold rounded-xl cursor-pointer transition-all">
                         <FaUpload />
                         {uploadingMemberId === currentMember.id ? 'Uploading...' : 'Upload Foto Hero'}
                         <input
@@ -790,8 +790,8 @@ const HeroTab = ({ embedded = false }) => {
                         onClick={() => updateSelectedMember(flipXKey, !currentFlipX)}
                         className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl border transition-all ${
                           currentFlipX
-                            ? 'bg-[#9D26FF] text-white border-[#9D26FF] shadow-[0_0_10px_rgba(157,38,255,0.4)]'
-                            : 'bg-white/5 text-zinc-300 border-white/10 hover:text-white hover:bg-white/10'
+                            ? 'bg-nz-primary text-white border-[#9D26FF] shadow-[0_0_10px_rgba(157,38,255,0.4)]'
+                            : 'bg-nz-hover/60 text-nz-text/80 border-nz-border hover:text-nz-text hover:bg-nz-hover'
                         }`}
                         title="Balik posisi foto secara horizontal (Efek Cermin Kiri - Kanan)"
                       >
@@ -802,8 +802,8 @@ const HeroTab = ({ embedded = false }) => {
                 </div>
 
                 {/* Device Edit Mode Selector Tab (Desktop vs Mobile) */}
-                <div className="flex items-center justify-between bg-[#13121D] border border-white/10 p-2 rounded-xl">
-                  <span className="text-xs font-bold text-zinc-300 pl-2 flex items-center gap-1.5">
+                <div className="flex items-center justify-between bg-nz-surface border border-nz-border p-2 rounded-xl">
+                  <span className="text-xs font-bold text-nz-text/80 pl-2 flex items-center gap-1.5">
                     Pengaturan Mode:
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -811,8 +811,8 @@ const HeroTab = ({ embedded = false }) => {
                       onClick={() => { setDeviceEditMode('desktop'); setPreviewMode('desktop'); }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         deviceEditMode === 'desktop'
-                          ? 'bg-[#9D26FF] text-white shadow-[0_0_10px_rgba(7,145,8,0.4)]'
-                          : 'text-zinc-400 hover:text-white bg-white/5'
+                          ? 'bg-nz-primary text-white shadow-[0_0_10px_rgba(7,145,8,0.4)]'
+                          : 'text-nz-muted hover:text-nz-text bg-nz-hover/60'
                       }`}
                     >
                       Desktop
@@ -821,8 +821,8 @@ const HeroTab = ({ embedded = false }) => {
                       onClick={() => { setDeviceEditMode('mobile'); setPreviewMode('mobile'); }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         deviceEditMode === 'mobile'
-                          ? 'bg-[#9D26FF] text-white shadow-[0_0_10px_rgba(7,145,8,0.4)]'
-                          : 'text-zinc-400 hover:text-white bg-white/5'
+                          ? 'bg-nz-primary text-white shadow-[0_0_10px_rgba(7,145,8,0.4)]'
+                          : 'text-nz-muted hover:text-nz-text bg-nz-hover/60'
                       }`}
                     >
                       Mobile
@@ -833,10 +833,10 @@ const HeroTab = ({ embedded = false }) => {
                 {/* Sliders Grid - User Friendly Labels */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Position X */}
-                  <div className="bg-[#13121D] border border-white/10 p-3.5 rounded-xl space-y-1">
-                    <div className="flex justify-between text-xs font-bold text-zinc-300">
+                  <div className="bg-nz-surface border border-nz-border p-3.5 rounded-xl space-y-1">
+                    <div className="flex justify-between text-xs font-bold text-nz-text/80">
                       <span>Fokus Foto ({deviceEditMode === 'mobile' ? 'Mobile' : 'Desktop'} Kiri - Kanan)</span>
-                      <span className="text-[#9D26FF] font-mono">{currentPosX}%</span>
+                      <span className="text-nz-primary font-mono">{currentPosX}%</span>
                     </div>
                     <input
                       type="range"
@@ -846,7 +846,7 @@ const HeroTab = ({ embedded = false }) => {
                       onChange={(e) => updateSelectedMember(posXKey, parseInt(e.target.value, 10))}
                       className="w-full accent-[#9D26FF] cursor-pointer"
                     />
-                    <div className="flex justify-between text-[9px] text-zinc-500 font-semibold">
+                    <div className="flex justify-between text-[9px] text-nz-muted font-semibold">
                       <span>Kiri (0%)</span>
                       <span>Tengah (50%)</span>
                       <span>Kanan (100%)</span>
@@ -854,10 +854,10 @@ const HeroTab = ({ embedded = false }) => {
                   </div>
 
                   {/* Position Y */}
-                  <div className="bg-[#13121D] border border-white/10 p-3.5 rounded-xl space-y-1">
-                    <div className="flex justify-between text-xs font-bold text-zinc-300">
+                  <div className="bg-nz-surface border border-nz-border p-3.5 rounded-xl space-y-1">
+                    <div className="flex justify-between text-xs font-bold text-nz-text/80">
                       <span>Fokus Foto ({deviceEditMode === 'mobile' ? 'Mobile' : 'Desktop'} Atas - Bawah)</span>
-                      <span className="text-[#9D26FF] font-mono">{currentPosY}%</span>
+                      <span className="text-nz-primary font-mono">{currentPosY}%</span>
                     </div>
                     <input
                       type="range"
@@ -867,7 +867,7 @@ const HeroTab = ({ embedded = false }) => {
                       onChange={(e) => updateSelectedMember(posYKey, parseInt(e.target.value, 10))}
                       className="w-full accent-[#9D26FF] cursor-pointer"
                     />
-                    <div className="flex justify-between text-[9px] text-zinc-500 font-semibold">
+                    <div className="flex justify-between text-[9px] text-nz-muted font-semibold">
                       <span>Atas (0%)</span>
                       <span>Tengah (50%)</span>
                       <span>Bawah (100%)</span>
@@ -875,10 +875,10 @@ const HeroTab = ({ embedded = false }) => {
                   </div>
 
                   {/* Scale (Zoom) */}
-                  <div className="bg-[#13121D] border border-white/10 p-3.5 rounded-xl space-y-1">
-                    <div className="flex justify-between text-xs font-bold text-zinc-300">
+                  <div className="bg-nz-surface border border-nz-border p-3.5 rounded-xl space-y-1">
+                    <div className="flex justify-between text-xs font-bold text-nz-text/80">
                       <span>Perbesaran Foto ({deviceEditMode === 'mobile' ? 'Mobile' : 'Desktop'} Zoom)</span>
-                      <span className="text-[#9D26FF] font-mono">{currentScale.toFixed(1)}x</span>
+                      <span className="text-nz-primary font-mono">{currentScale.toFixed(1)}x</span>
                     </div>
                     <input
                       type="range"
@@ -889,17 +889,17 @@ const HeroTab = ({ embedded = false }) => {
                       onChange={(e) => updateSelectedMember(scaleKey, parseFloat(e.target.value))}
                       className="w-full accent-[#9D26FF] cursor-pointer"
                     />
-                    <div className="flex justify-between text-[9px] text-zinc-500 font-semibold">
+                    <div className="flex justify-between text-[9px] text-nz-muted font-semibold">
                       <span>Normal (1.0x)</span>
                       <span>Zoom (3.5x)</span>
                     </div>
                   </div>
 
                   {/* Offset Translate X */}
-                  <div className="bg-[#13121D] border border-white/10 p-3.5 rounded-xl space-y-1">
-                    <div className="flex justify-between text-xs font-bold text-zinc-300">
+                  <div className="bg-nz-surface border border-nz-border p-3.5 rounded-xl space-y-1">
+                    <div className="flex justify-between text-xs font-bold text-nz-text/80">
                       <span>Geser Posisi ({deviceEditMode === 'mobile' ? 'Mobile' : 'Desktop'} Kiri - Kanan)</span>
-                      <span className="text-[#9D26FF] font-mono">{currentTranslateX}px</span>
+                      <span className="text-nz-primary font-mono">{currentTranslateX}px</span>
                     </div>
                     <input
                       type="range"
@@ -909,7 +909,7 @@ const HeroTab = ({ embedded = false }) => {
                       onChange={(e) => updateSelectedMember(translateXKey, parseInt(e.target.value, 10))}
                       className="w-full accent-[#9D26FF] cursor-pointer"
                     />
-                    <div className="flex justify-between text-[9px] text-zinc-500 font-semibold">
+                    <div className="flex justify-between text-[9px] text-nz-muted font-semibold">
                       <span>Kiri ({deviceEditMode === 'mobile' ? '-120px' : '-60px'})</span>
                       <span>Pas (0px)</span>
                       <span>Kanan ({deviceEditMode === 'mobile' ? '+120px' : '+60px'})</span>
@@ -917,10 +917,10 @@ const HeroTab = ({ embedded = false }) => {
                   </div>
 
                   {/* Offset Translate Y */}
-                  <div className="bg-[#13121D] border border-white/10 p-3.5 rounded-xl space-y-1 sm:col-span-2">
-                    <div className="flex justify-between text-xs font-bold text-zinc-300">
+                  <div className="bg-nz-surface border border-nz-border p-3.5 rounded-xl space-y-1 sm:col-span-2">
+                    <div className="flex justify-between text-xs font-bold text-nz-text/80">
                       <span>Geser Posisi ({deviceEditMode === 'mobile' ? 'Mobile' : 'Desktop'} Atas - Bawah)</span>
-                      <span className="text-[#9D26FF] font-mono">{currentTranslateY}px</span>
+                      <span className="text-nz-primary font-mono">{currentTranslateY}px</span>
                     </div>
                     <input
                       type="range"
@@ -930,7 +930,7 @@ const HeroTab = ({ embedded = false }) => {
                       onChange={(e) => updateSelectedMember(translateYKey, parseInt(e.target.value, 10))}
                       className="w-full accent-[#9D26FF] cursor-pointer"
                     />
-                    <div className="flex justify-between text-[9px] text-zinc-500 font-semibold">
+                    <div className="flex justify-between text-[9px] text-nz-muted font-semibold">
                       <span>Atas ({deviceEditMode === 'mobile' ? '-80px' : '-60px'})</span>
                       <span>Pas (0px)</span>
                       <span>Bawah ({deviceEditMode === 'mobile' ? '+80px' : '+60px'})</span>
@@ -944,22 +944,22 @@ const HeroTab = ({ embedded = false }) => {
 
         {/* RIGHT COLUMN: Real-Time Live Preview Window (5 cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="sticky top-6 bg-[#09090B]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl space-y-4">
+          <div className="sticky top-6 bg-nz-bg backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl space-y-4">
             
             {/* Live Preview Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="text-xs font-black text-white uppercase tracking-wider">
+            <div className="flex items-center justify-between pb-3 border-b border-nz-border">
+              <span className="text-xs font-black text-nz-text uppercase tracking-wider">
                 Live Preview
               </span>
 
               {/* Viewport Mode Switcher */}
-              <div className="flex items-center bg-[#13121D] p-1 rounded-xl border border-white/10 gap-1">
+              <div className="flex items-center bg-nz-surface p-1 rounded-xl border border-nz-border gap-1">
                 <button
                   onClick={() => { setPreviewMode('desktop'); setDeviceEditMode('desktop'); }}
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                     previewMode === 'desktop'
-                      ? 'bg-[#9D26FF] text-white shadow-[0_0_8px_rgba(7,145,8,0.4)]'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-nz-primary text-white shadow-[0_0_8px_rgba(7,145,8,0.4)]'
+                      : 'text-nz-muted hover:text-nz-text'
                   }`}
                 >
                   <FaDesktop /> Desktop
@@ -968,8 +968,8 @@ const HeroTab = ({ embedded = false }) => {
                   onClick={() => { setPreviewMode('mobile'); setDeviceEditMode('mobile'); }}
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                     previewMode === 'mobile'
-                      ? 'bg-[#9D26FF] text-white shadow-[0_0_8px_rgba(7,145,8,0.4)]'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-nz-primary text-white shadow-[0_0_8px_rgba(7,145,8,0.4)]'
+                      : 'text-nz-muted hover:text-nz-text'
                   }`}
                 >
                   <FaMobileAlt /> Mobile
@@ -977,7 +977,7 @@ const HeroTab = ({ embedded = false }) => {
                 <button
                   onClick={() => setShowFullscreenModal(true)}
                   title="Fullscreen Preview"
-                  className="px-2 py-1 rounded-lg text-xs font-bold text-zinc-400 hover:text-white hover:bg-white/10 transition-all"
+                  className="px-2 py-1 rounded-lg text-xs font-bold text-nz-muted hover:text-nz-text hover:bg-nz-hover transition-all"
                 >
                   <FaEye />
                 </button>
@@ -989,7 +989,7 @@ const HeroTab = ({ embedded = false }) => {
               {previewMode === 'desktop' ? (
                 <div ref={previewContainerRef} className="w-full h-[480px] overflow-hidden relative flex items-center justify-center">
                   <div 
-                    className="origin-center flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl border border-white/20"
+                    className="origin-center flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl border border-nz-border"
                     style={{
                       width: REFERENCE_DESKTOP.width,
                       height: REFERENCE_DESKTOP.height,
@@ -1015,7 +1015,7 @@ const HeroTab = ({ embedded = false }) => {
               ) : (
                 <div ref={previewContainerRef} className="w-full h-[540px] overflow-hidden relative flex items-center justify-center">
                   <div 
-                    className="origin-center flex-shrink-0 rounded-[40px] border-[8px] border-zinc-800 bg-[#09090B] overflow-hidden shadow-2xl flex flex-col"
+                    className="origin-center flex-shrink-0 rounded-[40px] border-[8px] border-nz-border bg-nz-bg overflow-hidden shadow-2xl flex flex-col"
                     style={{
                       width: REFERENCE_MOBILE.width,
                       height: REFERENCE_MOBILE.height + 60, // +60 untuk status bar & app header yang ikut ditampilkan
@@ -1023,20 +1023,20 @@ const HeroTab = ({ embedded = false }) => {
                     }}
                   >
                     {/* Top Status Bar */}
-                    <div className="w-full bg-[#09090B] pt-2.5 px-5 pb-1 flex items-center justify-between border-b border-white/5 text-zinc-400 text-[10px] font-mono flex-shrink-0">
+                    <div className="w-full bg-nz-bg pt-2.5 px-5 pb-1 flex items-center justify-between border-b border-nz-border/60 text-nz-muted text-[10px] font-mono flex-shrink-0">
                       <span>11:04 AM</span>
-                      <div className="w-14 h-3 bg-zinc-800 rounded-full" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#9D26FF] animate-pulse" />
+                      <div className="w-14 h-3 bg-nz-hover rounded-full" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-nz-primary animate-pulse" />
                     </div>
 
                     {/* App Mini Header Bar */}
-                    <div className="bg-[#09090B] px-4 py-2.5 flex items-center justify-between border-b border-white/10 text-white flex-shrink-0">
-                      <span className="text-xs font-black uppercase tracking-tight">NOI<span className="text-[#9D26FF]">ZE</span></span>
-                      <div className="w-5 h-5 rounded-full bg-[#9D26FF]/20 flex items-center justify-center text-[9px] font-bold text-[#9D26FF]">🌙</div>
+                    <div className="bg-nz-bg px-4 py-2.5 flex items-center justify-between border-b border-nz-border text-nz-text flex-shrink-0">
+                      <span className="text-xs font-black uppercase tracking-tight">NOI<span className="text-nz-primary">ZE</span></span>
+                      <div className="w-5 h-5 rounded-full bg-nz-primary/20 flex items-center justify-center text-[9px] font-bold text-nz-primary">🌙</div>
                     </div>
 
                     {/* Scrollable Mobile Hero Canvas */}
-                    <div className="flex-1 overflow-y-auto bg-[#09090B] custom-scrollbar">
+                    <div className="flex-1 overflow-y-auto bg-nz-bg custom-scrollbar">
                       <HeroSection
                         members={members}
                         heroTitle={heroTitle}
@@ -1057,7 +1057,7 @@ const HeroTab = ({ embedded = false }) => {
               )}
             </div>
 
-            <p className="text-[11px] text-center font-medium text-zinc-400">
+            <p className="text-[11px] text-center font-medium text-nz-muted">
               *Tampilan di atas langsung menyesuaikan hasil edit slider & warna secara instan.
             </p>
           </div>
@@ -1069,13 +1069,13 @@ const HeroTab = ({ embedded = false }) => {
       {showFullscreenModal && (
         <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col animate-fade-in">
           {/* Modal Top Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#09090B]/90">
-            <h2 className="text-base font-black text-white uppercase tracking-wider">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-nz-border bg-nz-bg">
+            <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
               Full Screen Live Preview ({previewMode === 'mobile' ? 'Mobile View' : 'Desktop View'})
             </h2>
             <button
               onClick={() => setShowFullscreenModal(false)}
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition-all"
+              className="px-4 py-2 bg-nz-hover hover:bg-nz-hover text-nz-text rounded-xl text-xs font-bold transition-all"
             >
               Tutup Preview
             </button>
@@ -1084,13 +1084,13 @@ const HeroTab = ({ embedded = false }) => {
           {/* Modal Full Content */}
           <div className="flex-1 w-full h-full relative overflow-y-auto bg-black flex items-center justify-center p-4">
             {previewMode === 'mobile' ? (
-              <div className="w-[375px] h-[720px] bg-[#09090B] shadow-2xl rounded-[40px] border-[8px] border-zinc-800 overflow-hidden flex flex-col">
-                <div className="w-full bg-[#09090B] pt-2 px-5 pb-1 flex items-center justify-between border-b border-white/5 text-zinc-400 text-[10px] font-mono flex-shrink-0">
+              <div className="w-[375px] h-[720px] bg-nz-bg shadow-2xl rounded-[40px] border-[8px] border-nz-border overflow-hidden flex flex-col">
+                <div className="w-full bg-nz-bg pt-2 px-5 pb-1 flex items-center justify-between border-b border-nz-border/60 text-nz-muted text-[10px] font-mono flex-shrink-0">
                   <span>11:04 AM</span>
-                  <div className="w-14 h-3 bg-zinc-800 rounded-full" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#9D26FF]" />
+                  <div className="w-14 h-3 bg-nz-hover rounded-full" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-nz-primary" />
                 </div>
-                <div className="flex-1 overflow-y-auto bg-[#09090B] no-scrollbar">
+                <div className="flex-1 overflow-y-auto bg-nz-bg no-scrollbar">
                   <HeroSection
                     members={members}
                     heroTitle={heroTitle}

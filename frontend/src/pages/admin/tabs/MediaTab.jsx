@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   FaMusic, 
@@ -204,8 +204,8 @@ const MediaTab = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-12 text-zinc-400">
-        <FaSpinner className="animate-spin text-2xl mr-3 text-[#9D26FF]" />
+      <div className="flex items-center justify-center p-12 text-nz-muted">
+        <FaSpinner className="animate-spin text-2xl mr-3 text-nz-primary" />
         <span>Memuat pengaturan media...</span>
       </div>
     )
@@ -214,12 +214,12 @@ const MediaTab = () => {
   return (
     <div className="space-y-6">
       {/* Tab Header & Action Bar */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438]">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-nz-surface p-5 sm:p-6 rounded-2xl border border-nz-border">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-xl sm:text-2xl font-black text-nz-text tracking-tight uppercase">
             CMS MUSIK & MEDIA NOIZE
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-nz-muted mt-0.5">
             Kelola lagu Spotify (auto-detect cover), video YouTube, dan Carousel 3D About Us.
           </p>
         </div>
@@ -227,7 +227,7 @@ const MediaTab = () => {
         <button
           onClick={handleSaveAll}
           disabled={saving}
-          className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#9D26FF]/20 transition-all disabled:opacity-50"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-nz-primary hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#9D26FF]/20 transition-all disabled:opacity-50"
         >
           {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
           <span>{saving ? 'Menyimpan...' : 'Simpan Semua Perubahan'}</span>
@@ -235,13 +235,13 @@ const MediaTab = () => {
       </div>
 
       {/* Sub Tabs */}
-      <div className="flex gap-2 p-1.5 bg-[#13121D] border border-[#272438] rounded-xl overflow-x-auto">
+      <div className="flex gap-2 p-1.5 bg-nz-surface border border-nz-border rounded-xl overflow-x-auto">
         <button
           onClick={() => setActiveSubTab('spotify')}
           className={`flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
             activeSubTab === 'spotify'
               ? 'bg-[#1DB954] text-black shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              : 'text-nz-muted hover:text-nz-text hover:bg-nz-hover/60'
           }`}
         >
           <FaMusic /> Spotify Tracks ({spotifyTracks.length})
@@ -251,7 +251,7 @@ const MediaTab = () => {
           className={`flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
             activeSubTab === 'youtube'
               ? 'bg-[#FF0000] text-white shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              : 'text-nz-muted hover:text-nz-text hover:bg-nz-hover/60'
           }`}
         >
           <FaYoutube /> YouTube Videos ({youtubeVideos.length})
@@ -260,24 +260,24 @@ const MediaTab = () => {
           onClick={() => setActiveSubTab('carousel')}
           className={`flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
             activeSubTab === 'carousel'
-              ? 'bg-[#9D26FF] text-white shadow-sm'
-              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              ? 'bg-nz-primary text-white shadow-sm'
+              : 'text-nz-muted hover:text-nz-text hover:bg-nz-hover/60'
           }`}
         >
           <FaImages /> 3D Carousel ({carouselSlides.length})
         </button>
       </div>
 
-      {/* ── 1. SPOTIFY TAB ── */}
+      {/* â”€â”€ 1. SPOTIFY TAB â”€â”€ */}
       {activeSubTab === 'spotify' && (
         <div className="space-y-6">
           {/* Add Track Card with Auto-Detect */}
-          <div className="bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438] space-y-4">
+          <div className="bg-nz-surface p-5 sm:p-6 rounded-2xl border border-nz-border space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-black uppercase tracking-wider text-[#1DB954] flex items-center gap-1.5">
                 <FaMusic /> Auto-Detect Link Spotify
               </span>
-              <span className="text-[11px] text-zinc-400">
+              <span className="text-[11px] text-nz-muted">
                 Tempel link lagu/album, cover & judul otomatis terdeteksi
               </span>
             </div>
@@ -289,7 +289,7 @@ const MediaTab = () => {
                   value={spotifyInputUrl}
                   onChange={(e) => handleSpotifyUrlChange(e.target.value)}
                   placeholder="https://open.spotify.com/track/..."
-                  className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#1DB954] transition-all font-mono"
+                  className="w-full bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#1DB954] transition-all font-mono"
                 />
                 {spotifyDetecting && (
                   <span className="absolute right-3.5 top-3 text-[#1DB954]">
@@ -311,16 +311,16 @@ const MediaTab = () => {
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-[#09090B] border border-[#1DB954]/40 flex flex-col sm:flex-row items-center gap-4"
+                className="p-4 rounded-xl bg-nz-bg border border-[#1DB954]/40 flex flex-col sm:flex-row items-center gap-4"
               >
                 {spotifyPreview.cover_url ? (
                   <img 
                     src={spotifyPreview.cover_url} 
                     alt="Cover Preview" 
-                    className="w-16 h-16 rounded-lg object-cover border border-white/10 shrink-0"
+                    className="w-16 h-16 rounded-lg object-cover border border-nz-border shrink-0"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#1DB954] shrink-0">
+                  <div className="w-16 h-16 rounded-lg bg-nz-hover flex items-center justify-center text-[#1DB954] shrink-0">
                     <FaCompactDisc size={28} />
                   </div>
                 )}
@@ -328,8 +328,8 @@ const MediaTab = () => {
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#1DB954] block">
                     ✓ Link Spotify Terdeteksi
                   </span>
-                  <p className="text-sm font-bold text-white truncate">{spotifyPreview.title}</p>
-                  <p className="text-xs text-zinc-400 font-mono mt-0.5">{spotifyPreview.artist || 'NOIZE'}</p>
+                  <p className="text-sm font-bold text-nz-text truncate">{spotifyPreview.title}</p>
+                  <p className="text-xs text-nz-muted font-mono mt-0.5">{spotifyPreview.artist || 'NOIZE'}</p>
                 </div>
               </motion.div>
             )}
@@ -337,11 +337,11 @@ const MediaTab = () => {
 
           {/* List of Spotify Tracks */}
           <div className="space-y-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-zinc-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-nz-muted">
               Daftar Lagu Spotify Aktif ({spotifyTracks.length})
             </h3>
             {spotifyTracks.length === 0 ? (
-              <div className="p-8 text-center bg-[#13121D] rounded-2xl border border-dashed border-[#272438] text-zinc-500 text-xs">
+              <div className="p-8 text-center bg-nz-surface rounded-2xl border border-dashed border-nz-border text-nz-muted text-xs">
                 Belum ada lagu Spotify yang ditambahkan. Masukkan link di atas untuk menambah.
               </div>
             ) : (
@@ -349,25 +349,25 @@ const MediaTab = () => {
                 {spotifyTracks.map((track, idx) => (
                   <div 
                     key={track.id || idx}
-                    className="p-3.5 rounded-xl bg-[#13121D] border border-[#272438] hover:border-[#1DB954]/50 transition-all flex items-center justify-between gap-3 group"
+                    className="p-3.5 rounded-xl bg-nz-surface border border-nz-border hover:border-[#1DB954]/50 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {track.cover_url ? (
                         <img 
                           src={track.cover_url} 
                           alt={track.title} 
-                          className="w-12 h-12 rounded-lg object-cover border border-white/10 shrink-0"
+                          className="w-12 h-12 rounded-lg object-cover border border-nz-border shrink-0"
                         />
                       ) : (
-                        <div className="w-12 h-12 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#1DB954] shrink-0">
+                        <div className="w-12 h-12 rounded-lg bg-nz-hover flex items-center justify-center text-[#1DB954] shrink-0">
                           <FaMusic size={18} />
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-white truncate group-hover:text-[#1DB954] transition-colors">
+                        <p className="text-xs font-bold text-nz-text truncate group-hover:text-[#1DB954] transition-colors">
                           {track.title}
                         </p>
-                        <p className="text-[10px] text-zinc-400 truncate mt-0.5 font-mono">
+                        <p className="text-[10px] text-nz-muted truncate mt-0.5 font-mono">
                           {track.artist || 'NOIZE'}
                         </p>
                       </div>
@@ -378,7 +378,7 @@ const MediaTab = () => {
                         href={track.url} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-all text-xs"
+                        className="w-8 h-8 rounded-lg bg-nz-hover/60 hover:bg-nz-hover text-nz-muted hover:text-nz-text flex items-center justify-center transition-all text-xs"
                         title="Buka di Spotify"
                       >
                         <FaExternalLinkAlt />
@@ -399,16 +399,16 @@ const MediaTab = () => {
         </div>
       )}
 
-      {/* ── 2. YOUTUBE TAB ── */}
+      {/* â”€â”€ 2. YOUTUBE TAB â”€â”€ */}
       {activeSubTab === 'youtube' && (
         <div className="space-y-6">
           {/* Add Video Card with Auto-Detect */}
-          <div className="bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438] space-y-4">
+          <div className="bg-nz-surface p-5 sm:p-6 rounded-2xl border border-nz-border space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-black uppercase tracking-wider text-[#FF0000] flex items-center gap-1.5">
                 <FaYoutube /> Auto-Detect Link YouTube
               </span>
-              <span className="text-[11px] text-zinc-400">
+              <span className="text-[11px] text-nz-muted">
                 Tempel link video YouTube, thumbnail & judul otomatis terdeteksi
               </span>
             </div>
@@ -420,7 +420,7 @@ const MediaTab = () => {
                   value={youtubeInputUrl}
                   onChange={(e) => handleYouTubeUrlChange(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/..."
-                  className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#FF0000] transition-all font-mono"
+                  className="w-full bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#FF0000] transition-all font-mono"
                 />
                 {youtubeDetecting && (
                   <span className="absolute right-3.5 top-3 text-[#FF0000]">
@@ -442,18 +442,18 @@ const MediaTab = () => {
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-[#09090B] border border-[#FF0000]/40 flex flex-col sm:flex-row items-center gap-4"
+                className="p-4 rounded-xl bg-nz-bg border border-[#FF0000]/40 flex flex-col sm:flex-row items-center gap-4"
               >
                 <img 
                   src={youtubePreview.thumbnail_url} 
                   alt="Video Thumbnail Preview" 
-                  className="w-24 h-16 rounded-lg object-cover border border-white/10 shrink-0"
+                  className="w-24 h-16 rounded-lg object-cover border border-nz-border shrink-0"
                 />
                 <div className="flex-1 min-w-0 text-center sm:text-left">
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#FF0000] block">
                     ✓ Link YouTube Terdeteksi (ID: {youtubePreview.video_id})
                   </span>
-                  <p className="text-sm font-bold text-white truncate">{youtubePreview.title}</p>
+                  <p className="text-sm font-bold text-nz-text truncate">{youtubePreview.title}</p>
                 </div>
               </motion.div>
             )}
@@ -461,11 +461,11 @@ const MediaTab = () => {
 
           {/* List of YouTube Videos */}
           <div className="space-y-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-zinc-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-nz-muted">
               Daftar Video YouTube Aktif ({youtubeVideos.length})
             </h3>
             {youtubeVideos.length === 0 ? (
-              <div className="p-8 text-center bg-[#13121D] rounded-2xl border border-dashed border-[#272438] text-zinc-500 text-xs">
+              <div className="p-8 text-center bg-nz-surface rounded-2xl border border-dashed border-nz-border text-nz-muted text-xs">
                 Belum ada video YouTube yang ditambahkan. Masukkan link di atas untuk menambah.
               </div>
             ) : (
@@ -473,19 +473,19 @@ const MediaTab = () => {
                 {youtubeVideos.map((video, idx) => (
                   <div 
                     key={video.id || idx}
-                    className="p-3.5 rounded-xl bg-[#13121D] border border-[#272438] hover:border-[#FF0000]/50 transition-all flex items-center justify-between gap-3 group"
+                    className="p-3.5 rounded-xl bg-nz-surface border border-nz-border hover:border-[#FF0000]/50 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img 
                         src={video.thumbnail_url} 
                         alt={video.title} 
-                        className="w-20 h-14 rounded-lg object-cover border border-white/10 shrink-0"
+                        className="w-20 h-14 rounded-lg object-cover border border-nz-border shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-white truncate group-hover:text-[#FF0000] transition-colors">
+                        <p className="text-xs font-bold text-nz-text truncate group-hover:text-[#FF0000] transition-colors">
                           {video.title}
                         </p>
-                        <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                        <p className="text-[10px] text-nz-muted font-mono mt-0.5">
                           ID: {video.video_id}
                         </p>
                       </div>
@@ -496,7 +496,7 @@ const MediaTab = () => {
                         href={video.url} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-all text-xs"
+                        className="w-8 h-8 rounded-lg bg-nz-hover/60 hover:bg-nz-hover text-nz-muted hover:text-nz-text flex items-center justify-center transition-all text-xs"
                         title="Buka di YouTube"
                       >
                         <FaExternalLinkAlt />
@@ -517,11 +517,11 @@ const MediaTab = () => {
         </div>
       )}
 
-      {/* ── 3. CAROUSEL TAB ── */}
+      {/* â”€â”€ 3. CAROUSEL TAB â”€â”€ */}
       {activeSubTab === 'carousel' && (
         <div className="space-y-6">
-          <div className="bg-[#13121D] p-5 sm:p-6 rounded-2xl border border-[#272438] space-y-4">
-            <span className="text-xs font-black uppercase tracking-wider text-[#9D26FF] flex items-center gap-1.5">
+          <div className="bg-nz-surface p-5 sm:p-6 rounded-2xl border border-nz-border space-y-4">
+            <span className="text-xs font-black uppercase tracking-wider text-nz-primary flex items-center gap-1.5">
               <FaImages /> Tambah Slide Carousel 3D About Us
             </span>
 
@@ -531,28 +531,28 @@ const MediaTab = () => {
                 value={carouselInputImage}
                 onChange={(e) => setCarouselInputImage(e.target.value)}
                 placeholder="URL Gambar (https://... atau /images/...)"
-                className="bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
               <input
                 type="text"
                 value={carouselInputTitle}
                 onChange={(e) => setCarouselInputTitle(e.target.value)}
                 placeholder="Judul Slide (opsional)"
-                className="bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
               <input
                 type="text"
                 value={carouselInputCaption}
                 onChange={(e) => setCarouselInputCaption(e.target.value)}
                 placeholder="Caption / Subtitle (opsional)"
-                className="bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
             <div className="flex justify-end">
               <button
                 onClick={handleAddCarouselSlide}
-                className="px-6 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all"
+                className="px-6 py-2.5 rounded-xl bg-nz-primary hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all"
               >
                 <FaPlus /> Tambah Slide
               </button>
@@ -561,11 +561,11 @@ const MediaTab = () => {
 
           {/* List of Carousel Slides */}
           <div className="space-y-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-zinc-400">
+            <h3 className="text-xs font-black uppercase tracking-wider text-nz-muted">
               Daftar Slide Carousel ({carouselSlides.length})
             </h3>
             {carouselSlides.length === 0 ? (
-              <div className="p-8 text-center bg-[#13121D] rounded-2xl border border-dashed border-[#272438] text-zinc-500 text-xs">
+              <div className="p-8 text-center bg-nz-surface rounded-2xl border border-dashed border-nz-border text-nz-muted text-xs">
                 Belum ada slide carousel. Tambahkan slide di atas.
               </div>
             ) : (
@@ -573,9 +573,9 @@ const MediaTab = () => {
                 {carouselSlides.map((slide, idx) => (
                   <div 
                     key={slide.id || idx}
-                    className="p-3.5 rounded-xl bg-[#13121D] border border-[#272438] hover:border-[#9D26FF]/50 transition-all space-y-2.5 group relative"
+                    className="p-3.5 rounded-xl bg-nz-surface border border-nz-border hover:border-[#9D26FF]/50 transition-all space-y-2.5 group relative"
                   >
-                    <div className="h-32 rounded-lg bg-[#09090B] overflow-hidden border border-white/10 relative">
+                    <div className="h-32 rounded-lg bg-nz-bg overflow-hidden border border-nz-border relative">
                       <img 
                         src={slide.image_url} 
                         alt={slide.title} 
@@ -586,13 +586,13 @@ const MediaTab = () => {
                           e.target.className = "w-full h-full object-contain p-4 opacity-50"
                         }}
                       />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-black uppercase bg-black/70 text-[#9D26FF] border border-[#9D26FF]/30">
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-black uppercase bg-black/70 text-nz-primary border border-[#9D26FF]/30">
                         Slide #{idx + 1}
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-white truncate">{slide.title}</p>
-                      <p className="text-[10px] text-zinc-400 truncate">{slide.caption}</p>
+                      <p className="text-xs font-bold text-nz-text truncate">{slide.title}</p>
+                      <p className="text-[10px] text-nz-muted truncate">{slide.caption}</p>
                     </div>
                     <div className="flex justify-end pt-1">
                       <button 

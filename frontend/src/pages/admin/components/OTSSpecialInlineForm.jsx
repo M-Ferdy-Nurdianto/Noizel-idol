@@ -155,8 +155,8 @@ const OTSSpecialInlineForm = ({
   const totalQty = formData.items.reduce((sum, item) => sum + item.quantity, 0)
 
   const ActiveSpecialEventBadge = () => (
-    <div className="w-full px-3.5 py-2.5 bg-[#1E1C2E]/70 border border-pink-500/30 rounded-xl flex items-center justify-between gap-2">
-      <span className="text-sm font-bold text-white truncate">
+    <div className="w-full px-3.5 py-2.5 bg-nz-hover/70 border border-pink-500/30 rounded-xl flex items-center justify-between gap-2">
+      <span className="text-sm font-bold text-nz-text truncate">
         {selectedEvent
           ? `${selectedEvent.nama}${selectedEvent.theme_name ? ` (${selectedEvent.theme_name})` : ''} - ${selectedEvent.tanggal} ${selectedEvent.bulan} ${selectedEvent.tahun}`
           : 'Belum ada event spesial aktif'}
@@ -173,17 +173,17 @@ const OTSSpecialInlineForm = ({
   const CartItemsList = () => (
     <div className="space-y-1.5 max-h-48 overflow-y-auto custom-scrollbar pr-1">
       {formData.items.map((item, idx) => (
-        <div key={idx} className="flex justify-between items-center bg-[#13121D] border border-white/5 px-2.5 py-1.5 rounded-lg text-xs">
+        <div key={idx} className="flex justify-between items-center bg-nz-surface border border-nz-border/60 px-2.5 py-1.5 rounded-lg text-xs">
           <div className="truncate max-w-[140px]">
-            <div className="text-white font-semibold truncate">{item.name}</div>
+            <div className="text-nz-text font-semibold truncate">{item.name}</div>
             <div className="text-[10px] text-pink-400">Rp {item.price.toLocaleString('id-ID')}</div>
           </div>
           <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => updateQuantity(idx, -1)} className="w-6 h-6 flex items-center justify-center bg-white/10 hover:bg-white/20 text-zinc-300 rounded">
+            <button type="button" onClick={() => updateQuantity(idx, -1)} className="w-6 h-6 flex items-center justify-center bg-nz-hover hover:bg-nz-hover text-nz-text/80 rounded">
               <FaMinus className="text-[9px]" />
             </button>
-            <span className="font-bold text-white text-xs px-1">{item.quantity}</span>
-            <button type="button" onClick={() => updateQuantity(idx, 1)} className="w-6 h-6 flex items-center justify-center bg-white/10 hover:bg-white/20 text-zinc-300 rounded">
+            <span className="font-bold text-nz-text text-xs px-1">{item.quantity}</span>
+            <button type="button" onClick={() => updateQuantity(idx, 1)} className="w-6 h-6 flex items-center justify-center bg-nz-hover hover:bg-nz-hover text-nz-text/80 rounded">
               <FaPlus className="text-[9px]" />
             </button>
             <button type="button" onClick={() => removeItem(idx)} className="ml-1 text-red-400 hover:text-red-300 p-1" title="Hapus">
@@ -197,7 +197,7 @@ const OTSSpecialInlineForm = ({
 
   // Lineup Grid
   const MemberGrid = () => (
-    <div className="bg-[#1E1C2E]/40 border border-pink-500/20 p-4 rounded-xl flex flex-col gap-3">
+    <div className="bg-nz-hover/40 border border-pink-500/20 p-4 rounded-xl flex flex-col gap-3">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <h4 className="font-bold text-xs text-pink-200 flex items-center gap-2">
           <FaUsers className="text-pink-400" /> Lineup Member Spesial ({activeLineupMembers.length})
@@ -218,7 +218,7 @@ const OTSSpecialInlineForm = ({
       </div>
 
       {activeLineupMembers.length === 0 ? (
-        <div className="p-6 rounded-xl bg-pink-500/5 border border-pink-500/10 text-center text-zinc-400 text-xs space-y-1">
+        <div className="p-6 rounded-xl bg-pink-500/5 border border-pink-500/10 text-center text-nz-muted text-xs space-y-1">
           <p className="font-semibold text-pink-300">Belum ada lineup member untuk event ini.</p>
           <p className="text-[11px]">Silakan buka tab Events dan tambahkan member ke dalam lineup event spesial ini.</p>
         </div>
@@ -237,12 +237,12 @@ const OTSSpecialInlineForm = ({
                 className={`relative p-3 rounded-xl border transition-all text-left flex flex-col justify-between min-h-[84px] group ${
                   selectedCount > 0
                     ? 'bg-pink-500/15 border-pink-400 shadow-[0_0_15px_rgba(236,72,153,0.3)] ring-1 ring-pink-400/50'
-                    : 'bg-[#1E1C2E] border-white/10 hover:border-pink-500/60 hover:bg-pink-500/5'
+                    : 'bg-nz-hover border-nz-border hover:border-pink-500/60 hover:bg-pink-500/5'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-white truncate group-hover:text-pink-100">
+                    <span className="text-xs font-bold text-nz-text truncate group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
                       {formatMemberName(member.nama_panggung)}
                     </span>
                     {selectedCount > 0 && (
@@ -251,11 +251,11 @@ const OTSSpecialInlineForm = ({
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] text-zinc-400 block mt-0.5">Tiket Cheki Spesial</span>
+                  <span className="text-[10px] text-nz-muted block mt-0.5">Tiket Cheki Spesial</span>
                 </div>
                 <div className="text-[11px] font-bold text-pink-400 mt-2 flex items-center justify-between">
                   <span>Rp {price.toLocaleString('id-ID')}</span>
-                  <span className="text-[9px] text-zinc-500 group-hover:text-pink-300 font-normal">+ Tambah</span>
+                  <span className="text-[9px] text-nz-muted group-hover:text-pink-600 dark:group-hover:text-pink-300 font-normal">+ Tambah</span>
                 </div>
               </button>
             )
@@ -268,13 +268,13 @@ const OTSSpecialInlineForm = ({
   // Jika tidak ada event spesial yang fitur OTS-nya diaktifkan
   if (validSpecialEvents.length === 0) {
     return (
-      <div className="bg-[#13121D]/95 border border-pink-500/30 rounded-2xl p-6 shadow-xl animate-fade-in relative space-y-4">
+      <div className="bg-nz-surface/95 border border-pink-500/30 rounded-2xl p-6 shadow-xl animate-fade-in relative space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-black text-white">Order OTS Event Spesial</h3>
+          <h3 className="text-lg font-black text-nz-text">Order OTS Event Spesial</h3>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white transition"
+            className="w-9 h-9 flex items-center justify-center rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-muted hover:text-nz-text transition"
             title="Tutup"
           >
             <FaTimes />
@@ -283,8 +283,8 @@ const OTSSpecialInlineForm = ({
 
         <div className="bg-pink-500/10 border border-pink-500/20 p-5 rounded-xl text-center space-y-2">
           <p className="text-sm font-bold text-pink-300">Belum Ada Event Spesial dengan OTS Aktif</p>
-          <p className="text-xs text-zinc-400 max-w-md mx-auto">
-            Order OTS spesial harus diaktifkan secara manual. Buka menu <strong className="text-white">Events</strong> &gt; Edit Event Spesial &gt; Centang checkbox <strong className="text-pink-300">"Aktifkan Order OTS Spesial"</strong> di bagian bawah form.
+          <p className="text-xs text-nz-muted max-w-md mx-auto">
+            Order OTS spesial harus diaktifkan secara manual. Buka menu <strong className="text-nz-text">Events</strong> &gt; Edit Event Spesial &gt; Centang checkbox <strong className="text-pink-300">"Aktifkan Order OTS Spesial"</strong> di bagian bawah form.
           </p>
         </div>
       </div>
@@ -292,13 +292,13 @@ const OTSSpecialInlineForm = ({
   }
 
   return (
-    <div className="bg-[#13121D]/95 border border-pink-500/30 rounded-2xl p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.6)] animate-fade-in relative pb-24 md:pb-6">
+    <div className="bg-nz-surface/95 border border-pink-500/30 rounded-2xl p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.6)] animate-fade-in relative pb-24 md:pb-6">
       {/* Header */}
-      <div className="pb-4 mb-5 border-b border-white/10">
+      <div className="pb-4 mb-5 border-b border-nz-border">
         {/* Mobile Header */}
         <div className="md:hidden flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <h3 className="text-base font-black text-white truncate">Order OTS Spesial</h3>
+            <h3 className="text-base font-black text-nz-text truncate">Order OTS Spesial</h3>
             {totalQty > 0 && (
               <span className="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30 text-xs font-bold font-mono shrink-0">
                 {totalQty} items
@@ -308,7 +308,7 @@ const OTSSpecialInlineForm = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white transition shrink-0 active:scale-95"
+            className="w-9 h-9 flex items-center justify-center rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-muted hover:text-nz-text transition shrink-0 active:scale-95"
             title="Tutup Form OTS Spesial"
           >
             <FaTimes className="text-sm" />
@@ -318,10 +318,10 @@ const OTSSpecialInlineForm = ({
         {/* Desktop Header */}
         <div className="hidden md:flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-black text-white">
+            <h3 className="text-lg font-black text-nz-text">
               Form Order OTS Spesial <span className="text-pink-400 font-mono text-sm">(Lineup Khusus)</span>
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-nz-muted mt-0.5">
               Input pemesanan tiket 2-Shot On The Spot khusus event spesial sesuai lineup yang ditentukan.
             </p>
           </div>
@@ -329,7 +329,7 @@ const OTSSpecialInlineForm = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-bold transition flex items-center gap-2 shrink-0 active:scale-95"
+            className="px-3.5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-muted hover:text-nz-text text-xs font-bold transition flex items-center gap-2 shrink-0 active:scale-95"
             title="Tutup Form OTS Spesial"
           >
             <FaTimes /> Tutup Form OTS Spesial
@@ -341,14 +341,14 @@ const OTSSpecialInlineForm = ({
         {/* Mobile View */}
         <div className="lg:hidden space-y-4">
           <div>
-            <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-bold text-nz-text/80 mb-1.5">
               Event Spesial
             </label>
             <ActiveSpecialEventBadge />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+            <label className="block text-xs font-bold text-nz-text/80 mb-1.5">
               Nama Pembeli <span className="text-pink-400">*</span>
             </label>
             <input
@@ -357,14 +357,14 @@ const OTSSpecialInlineForm = ({
               placeholder="Contoh: Budi Santoso"
               value={formData.nama_lengkap}
               onChange={(e) => setFormData({ ...formData, nama_lengkap: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl text-sm text-nz-text placeholder-zinc-500 focus:outline-none focus:border-pink-500"
             />
           </div>
 
           <MemberGrid />
 
           <div>
-            <label className="block text-xs font-bold text-zinc-300 mb-1.5">Metode Pembayaran</label>
+            <label className="block text-xs font-bold text-nz-text/80 mb-1.5">Metode Pembayaran</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -372,7 +372,7 @@ const OTSSpecialInlineForm = ({
                 className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                   formData.payment_method === 'Cash'
                     ? 'bg-pink-500 text-white border-pink-400 shadow-[0_0_12px_rgba(236,72,153,0.4)]'
-                    : 'bg-[#1E1C2E] text-zinc-400 border-white/5 hover:border-white/20'
+                    : 'bg-nz-hover text-nz-muted border-nz-border/60 hover:border-nz-border'
                 }`}
               >
                 Cash
@@ -383,7 +383,7 @@ const OTSSpecialInlineForm = ({
                 className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                   formData.payment_method === 'QR Code'
                     ? 'bg-pink-500 text-white border-pink-400 shadow-[0_0_12px_rgba(236,72,153,0.4)]'
-                    : 'bg-[#1E1C2E] text-zinc-400 border-white/5 hover:border-white/20'
+                    : 'bg-nz-hover text-nz-muted border-nz-border/60 hover:border-nz-border'
                 }`}
               >
                 QR Code
@@ -397,14 +397,14 @@ const OTSSpecialInlineForm = ({
           <div className="col-span-8 space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                <label className="block text-xs font-bold text-nz-text/80 mb-1.5">
                   Event Spesial
                 </label>
                 <ActiveSpecialEventBadge />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                <label className="block text-xs font-bold text-nz-text/80 mb-1.5">
                   Nama Pembeli <span className="text-pink-400">*</span>
                 </label>
                 <input
@@ -413,7 +413,7 @@ const OTSSpecialInlineForm = ({
                   placeholder="Contoh: Budi Santoso"
                   value={formData.nama_lengkap}
                   onChange={(e) => setFormData({ ...formData, nama_lengkap: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500"
+                  className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl text-sm text-nz-text placeholder-zinc-500 focus:outline-none focus:border-pink-500"
                 />
               </div>
             </div>
@@ -422,23 +422,23 @@ const OTSSpecialInlineForm = ({
           </div>
 
           {/* Desktop Summary Sidebar */}
-          <div className="col-span-4 bg-[#1E1C2E]/60 border border-white/10 p-4 rounded-xl flex flex-col justify-between">
+          <div className="col-span-4 bg-nz-hover/60 border border-nz-border p-4 rounded-xl flex flex-col justify-between">
             <div className="space-y-3">
-              <h4 className="font-bold text-xs text-white uppercase tracking-wider flex items-center justify-between pb-2 border-b border-white/10">
+              <h4 className="font-bold text-xs text-nz-text uppercase tracking-wider flex items-center justify-between pb-2 border-b border-nz-border">
                 <span>Ringkasan Order</span>
                 <span className="text-pink-400 font-mono">{totalQty} Tiket</span>
               </h4>
 
               {formData.items.length === 0 ? (
-                <div className="py-8 text-center text-zinc-500 text-xs">
+                <div className="py-8 text-center text-nz-muted text-xs">
                   Pilih member dari lineup di sebelah kiri untuk menambahkan pesanan.
                 </div>
               ) : (
                 <CartItemsList />
               )}
 
-              <div className="pt-2 border-t border-white/10">
-                <label className="block text-xs font-bold text-zinc-300 mb-1.5">Metode Pembayaran</label>
+              <div className="pt-2 border-t border-nz-border">
+                <label className="block text-xs font-bold text-nz-text/80 mb-1.5">Metode Pembayaran</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -446,7 +446,7 @@ const OTSSpecialInlineForm = ({
                     className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                       formData.payment_method === 'Cash'
                         ? 'bg-pink-500 text-white border-pink-400 shadow-[0_0_12px_rgba(236,72,153,0.4)]'
-                        : 'bg-[#1E1C2E] text-zinc-400 border-white/5 hover:border-white/20'
+                        : 'bg-nz-hover text-nz-muted border-nz-border/60 hover:border-nz-border'
                     }`}
                   >
                     Cash
@@ -457,7 +457,7 @@ const OTSSpecialInlineForm = ({
                     className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                       formData.payment_method === 'QR Code'
                         ? 'bg-pink-500 text-white border-pink-400 shadow-[0_0_12px_rgba(236,72,153,0.4)]'
-                        : 'bg-[#1E1C2E] text-zinc-400 border-white/5 hover:border-white/20'
+                        : 'bg-nz-hover text-nz-muted border-nz-border/60 hover:border-nz-border'
                     }`}
                   >
                     QR Code
@@ -466,9 +466,9 @@ const OTSSpecialInlineForm = ({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/10 space-y-3 mt-4">
+            <div className="pt-4 border-t border-nz-border space-y-3 mt-4">
               <div className="flex justify-between items-baseline">
-                <span className="text-xs text-zinc-400">Total Tagihan</span>
+                <span className="text-xs text-nz-muted">Total Tagihan</span>
                 <span className="text-lg font-black text-pink-400 font-mono">
                   Rp {totalPrice.toLocaleString('id-ID')}
                 </span>
@@ -486,15 +486,15 @@ const OTSSpecialInlineForm = ({
         </div>
 
         {/* Mobile Sticky Floating Cart Bar */}
-        <div className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-[#13121D]/95 border-t border-pink-500/30 p-3 backdrop-blur-xl shadow-2xl">
+        <div className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-nz-surface/95 border-t border-pink-500/30 p-3 backdrop-blur-xl shadow-2xl">
           {cartExpanded && (
-            <div className="mb-3 pb-3 border-b border-white/10">
+            <div className="mb-3 pb-3 border-b border-nz-border">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-white">Item yang Dipilih ({totalQty})</span>
+                <span className="text-xs font-bold text-nz-text">Item yang Dipilih ({totalQty})</span>
                 <button
                   type="button"
                   onClick={() => setCartExpanded(false)}
-                  className="text-xs text-zinc-400 hover:text-white"
+                  className="text-xs text-nz-muted hover:text-nz-text"
                 >
                   Tutup
                 </button>
@@ -513,7 +513,7 @@ const OTSSpecialInlineForm = ({
                 {totalQty}
               </div>
               <div>
-                <div className="text-[10px] text-zinc-400 flex items-center gap-1">
+                <div className="text-[10px] text-nz-muted flex items-center gap-1">
                   Total {cartExpanded ? <FaChevronDown className="text-[8px]" /> : <FaChevronUp className="text-[8px]" />}
                 </div>
                 <div className="text-sm font-black text-pink-400 font-mono">

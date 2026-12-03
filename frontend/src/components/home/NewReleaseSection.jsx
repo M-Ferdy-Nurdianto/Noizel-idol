@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { FaSpotify } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { fetchSpotifyDetails, parseSpotifyInfo } from '../../lib/mediaDetector'
@@ -56,32 +56,32 @@ const NewReleaseSection = ({ releaseSettings }) => {
 
   return (
     <section
-      className="py-10 md:py-12 bg-[#09090B] text-white relative overflow-hidden border-t border-[#272438]"
+      className="py-10 md:py-12 bg-nz-bg text-nz-text relative overflow-hidden border-t border-nz-border"
       style={{ backgroundImage: PATTERN_DOT_GRID, backgroundRepeat: 'repeat', backgroundSize: '28px 28px' }}
     >
       <div className="container mx-auto max-w-7xl px-4 relative z-10">
         {/* Section Heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase mb-4">
-          NEW <span className="text-[#9D26FF]">RELEASE</span>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase mb-4">
+          NEW <span className="text-nz-primary">RELEASE</span>
         </h2>
 
         {/* Compact Release Card */}
-        <div className="bg-[#13121D] rounded-2xl border border-[#272438] hover:border-[#9D26FF]/60 transition-colors duration-300 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
+        <div className="bg-nz-surface rounded-2xl border border-nz-border hover:border-[#9D26FF]/60 transition-colors duration-300 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
           {/* Left: Small Cover + Track Info */}
           <div className="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
             <img
               src={coverUrl}
               alt={title}
               onError={(e) => { e.currentTarget.src = getAssetPath('/noize-logo.png') }}
-              className="w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-lg object-cover bg-[#09090B] border border-white/10 shrink-0"
+              className="w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-lg object-cover bg-nz-bg border border-nz-border shrink-0"
             />
 
             <div className="min-w-0 flex-1">
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight truncate">
+              <h3 className="text-xl sm:text-2xl font-black text-nz-text tracking-tight truncate">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-1 truncate">
+                <p className="text-xs sm:text-sm text-nz-muted font-medium mt-1 truncate">
                   {subtitle}
                 </p>
               )}
@@ -93,7 +93,7 @@ const NewReleaseSection = ({ releaseSettings }) => {
             href={songUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto h-10 px-5 rounded-full bg-[#9D26FF] hover:bg-[#AA42FF] text-white text-xs font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="w-full sm:w-auto h-10 px-5 rounded-full bg-nz-primary hover:bg-[#AA42FF] text-white text-xs font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <FaSpotify className="text-base shrink-0" />
             <span>Dengarkan</span>

@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import Skeleton from './Skeleton'
 
 /**
@@ -8,13 +8,13 @@ import Skeleton from './Skeleton'
  */
 const PageSkeleton = () => {
   return (
-    <div className="min-h-screen bg-[#09090B] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-nz-bg text-nz-text relative overflow-hidden">
       {/* Ambient Cyber Glows */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#9D26FF]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-nz-primary/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/3 left-10 w-80 h-80 bg-[#24C6F5]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Placeholder */}
-      <header className="sticky top-0 z-40 w-full h-20 bg-[#09090B]/80 backdrop-blur-md border-b border-[#272438] px-4 sm:px-8 flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full h-20 bg-nz-bg backdrop-blur-md border-b border-nz-border px-4 sm:px-8 flex items-center justify-between">
         {/* Left: Brand Logo */}
         <div className="flex items-center gap-3">
           <Skeleton className="w-10 h-10 rounded-xl" />
@@ -61,7 +61,7 @@ const PageSkeleton = () => {
         {/* Cards Section Placeholder */}
         <div className="space-y-6 pt-4">
           {/* Section Sub-header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#272438] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-nz-border pb-4">
             <div className="space-y-2">
               <Skeleton className="w-28 h-5 rounded-md" />
               <Skeleton className="w-48 h-8 rounded-xl" />
@@ -74,7 +74,7 @@ const PageSkeleton = () => {
             {[1, 2, 3].map((cardId) => (
               <div 
                 key={cardId} 
-                className="bg-[#13121D] rounded-3xl border border-[#272438] p-5 space-y-4 shadow-xl"
+                className="bg-nz-surface rounded-3xl border border-nz-border p-5 space-y-4 shadow-xl"
               >
                 {/* Media Aspect Box */}
                 <Skeleton className="w-full aspect-[4/3] rounded-2xl" />

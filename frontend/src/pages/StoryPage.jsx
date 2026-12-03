@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -160,10 +160,10 @@ const StoryPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-white overflow-x-hidden relative selection:bg-[#9D26FF] selection:text-white">
+    <div className="min-h-screen bg-transparent text-white overflow-x-hidden relative selection:bg-nz-primary selection:text-white">
       <Header />
 
-      {/* ── 1. TOP CENTER HEADER & 3D CAROUSEL & DESKRIPSI PANJANG ── */}
+      {/* â”€â”€ 1. TOP CENTER HEADER & 3D CAROUSEL & DESKRIPSI PANJANG â”€â”€ */}
       <section className="pt-32 pb-16 md:pb-24 container mx-auto max-w-5xl px-4 relative z-10 text-center">
         
         {/* Top Center Header */}
@@ -172,18 +172,18 @@ const StoryPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight uppercase leading-tight">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-nz-text tracking-tight uppercase leading-tight">
             {(() => {
               const title = storyText.header_title || 'ABOUT NOIZE'
               const parts = title.trim().split(' ')
               if (parts.length > 1) {
                 const last = parts.pop()
-                return <>{parts.join(' ')} <span className="text-[#9D26FF]">{last}</span></>
+                return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
               }
               return title
             })()}
           </h1>
-          <p className="text-xs sm:text-sm font-bold text-zinc-400 max-w-lg mx-auto tracking-widest uppercase mt-2">
+          <p className="text-xs sm:text-sm font-bold text-nz-muted max-w-lg mx-auto tracking-widest uppercase mt-2">
             {storyText.header_subtitle || 'OFFICIAL MUSIC PROJECT & STAGE PERFORMANCE'}
           </p>
         </motion.div>
@@ -203,7 +203,7 @@ const StoryPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="max-w-3xl mx-auto space-y-5 text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed font-normal text-center"
+          className="max-w-3xl mx-auto space-y-5 text-nz-text/80 text-sm sm:text-base md:text-lg leading-relaxed font-normal text-center"
         >
           {storyText.p1 && <p>{storyText.p1}</p>}
           {storyText.p2 && <p>{storyText.p2}</p>}
@@ -211,21 +211,21 @@ const StoryPage = () => {
         </motion.div>
       </section>
 
-      {/* ── 2. MEMBER PROFILES (KTP IDOL CYBER CARDS - ALIGN CENTER - NO MODAL) ── */}
-      <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-[#272438]">
+      {/* â”€â”€ 2. MEMBER PROFILES (KTP IDOL CYBER CARDS - ALIGN CENTER - NO MODAL) â”€â”€ */}
+      <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
         <div className="text-center mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
             {(() => {
               const title = storyText.members_title || 'MEMBER PROFILES'
               const parts = title.trim().split(' ')
               if (parts.length > 1) {
                 const last = parts.pop()
-                return <>{parts.join(' ')} <span className="text-[#9D26FF]">{last}</span></>
+                return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
               }
               return title
             })()}
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
             {storyText.members_subtitle || 'Kartu identitas resmi seluruh idol NOIZE. Seluruh data biodata langsung tertera di kartu identitas resmi.'}
           </p>
         </div>
@@ -238,19 +238,19 @@ const StoryPage = () => {
         </div>
       </section>
 
-      {/* ── 3. LAGU-LAGU NOIZE (SPOTIFY SHOWCASE) ── */}
+      {/* â”€â”€ 3. LAGU-LAGU NOIZE (SPOTIFY SHOWCASE) â”€â”€ */}
       <SpotifySection tracks={spotifyTracks} customText={storyText} />
 
-      {/* ── 4. VIDEO RESMI NOIZE (YOUTUBE SHOWCASE) ── */}
+      {/* â”€â”€ 4. VIDEO RESMI NOIZE (YOUTUBE SHOWCASE) â”€â”€ */}
       <YouTubeSection videos={youtubeVideos} customText={storyText} />
 
-      {/* ── 5. NEWS SECTION ── */}
+      {/* â”€â”€ 5. NEWS SECTION â”€â”€ */}
       <StoryNewsSection customText={storyText} news={newsItems} />
 
-      {/* ── 6. CONTACT PERSON MANAGER / BOOKING INQUIRY ── */}
+      {/* â”€â”€ 6. CONTACT PERSON MANAGER / BOOKING INQUIRY â”€â”€ */}
       <ManagerContactSection customText={storyText} />
 
-      {/* ── 7. BANNER JOIN THE NOIZE (MATCHING LAMPIRAN USER) ── */}
+      {/* â”€â”€ 7. BANNER JOIN THE NOIZE (MATCHING LAMPIRAN USER) â”€â”€ */}
       <JoinTheNoizeBanner customText={storyText} />
 
       {/* Footer */}

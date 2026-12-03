@@ -30,7 +30,7 @@ const Footer = () => {
   )
 
   return (
-    <footer className="bg-[#13121D] text-[#F8FAFC] py-12 sm:py-16 px-4 border-t border-[#272438] font-sans">
+    <footer className="bg-nz-surface text-nz-text py-12 sm:py-16 px-4 border-t border-nz-border font-sans">
       <div className="container mx-auto max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 lg:gap-20">
           
@@ -38,17 +38,17 @@ const Footer = () => {
           <div className="space-y-4 md:space-y-5">
             <div className="flex items-center gap-3">
               <img src={getAssetPath('/noize-logo.png')} alt="Noize Logo" className="w-8 h-8 object-contain" />
-              <h3 className="text-xl sm:text-2xl font-black tracking-widest uppercase text-white">
+              <h3 className="text-xl sm:text-2xl font-black tracking-widest uppercase text-nz-text">
                 NOIZE
               </h3>
             </div>
             {footerSettings.description && footerSettings.description.trim() && (
-              <p className="text-[#94A3B8] text-sm font-medium leading-relaxed max-w-md">
+              <p className="text-nz-muted text-sm font-medium leading-relaxed max-w-md">
                 {footerSettings.description}
               </p>
             )}
             {footerSettings.small_text && footerSettings.small_text.trim() && (
-              <p className="text-[#9D26FF] font-bold text-xs tracking-widest uppercase font-mono">
+              <p className="text-nz-primary font-bold text-xs tracking-widest uppercase font-mono">
                 {footerSettings.small_text}
               </p>
             )}
@@ -56,7 +56,7 @@ const Footer = () => {
 
           {/* COL 2: QUICK LINKS */}
           <div className="space-y-4 md:space-y-5">
-            <h4 className="text-base font-bold text-white uppercase tracking-wider">Quick Navigation</h4>
+            <h4 className="text-base font-bold text-nz-text uppercase tracking-wider">Quick Navigation</h4>
             <ul className="flex flex-col gap-2.5">
               {[
                 { name: 'Home', href: '/' },
@@ -64,7 +64,7 @@ const Footer = () => {
                 { name: 'Shop & Cheki', href: '/shop' }
               ].map(link => (
                 <li key={link.name}>
-                  <Link to={link.href} className="text-[#94A3B8] hover:text-[#9D26FF] text-sm font-medium transition-colors">
+                  <Link to={link.href} className="text-nz-muted hover:text-nz-primary text-sm font-medium transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -75,18 +75,18 @@ const Footer = () => {
           {/* COL 3: GET IN TOUCH */}
           {hasContactInfo && (
             <div className="space-y-4 md:space-y-5">
-              <h4 className="text-base font-bold text-white uppercase tracking-wider">Connect With Us</h4>
+              <h4 className="text-base font-bold text-nz-text uppercase tracking-wider">Connect With Us</h4>
               <div className="space-y-3">
                 {footerSettings.location && footerSettings.location.trim() && (
-                  <div className="flex items-start gap-3 text-[#94A3B8] text-sm">
-                    <div className="mt-1 text-[#24C6F5] shrink-0"><FaMapMarkerAlt /></div>
+                  <div className="flex items-start gap-3 text-nz-muted text-sm">
+                    <div className="mt-1 text-nz-cyan shrink-0"><FaMapMarkerAlt /></div>
                     <span>{footerSettings.location}</span>
                   </div>
                 )}
                 {footerSettings.email && footerSettings.email.trim() && (
-                  <div className="flex items-center gap-3 text-[#94A3B8] text-sm">
-                    <div className="text-[#24C6F5] shrink-0"><FaEnvelope /></div>
-                    <a href={`mailto:${footerSettings.email}`} className="hover:text-white transition-colors truncate">
+                  <div className="flex items-center gap-3 text-nz-muted text-sm">
+                    <div className="text-nz-cyan shrink-0"><FaEnvelope /></div>
+                    <a href={`mailto:${footerSettings.email}`} className="hover:text-nz-text transition-colors truncate">
                       {footerSettings.email}
                     </a>
                   </div>
@@ -102,7 +102,7 @@ const Footer = () => {
                       title={social.title}
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      className="w-9 h-9 rounded-xl bg-[#1E1C2E] border border-[#272438] flex items-center justify-center text-[#94A3B8] hover:bg-[#9D26FF] hover:border-[#9D26FF] hover:text-white transition-all duration-300"
+                      className="w-9 h-9 rounded-xl bg-nz-hover border border-nz-border flex items-center justify-center text-nz-muted hover:bg-nz-primary hover:border-[#9D26FF] hover:text-nz-text transition-all duration-300"
                     >
                       {social.icon}
                     </a>
@@ -114,7 +114,7 @@ const Footer = () => {
 
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#272438] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#94A3B8] font-medium font-mono">
+        <div className="mt-12 pt-8 border-t border-nz-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-nz-muted font-medium font-mono">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
             <p>{footerSettings.copyright || '© 2026 NOIZE. ALL RIGHTS RESERVED.'}</p>
             <span className="hidden sm:inline text-zinc-700">•</span>
@@ -122,15 +122,15 @@ const Footer = () => {
               href="https://instagram.com/ikifer" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-[10px] text-zinc-600 hover:text-zinc-400 transition-colors tracking-wider"
+              className="text-[10px] text-zinc-600 hover:text-nz-muted transition-colors tracking-wider"
               title="Website Creator"
             >
               site by <span className="underline decoration-zinc-800 underline-offset-2">@ikifer</span>
             </a>
           </div>
           <div className="flex gap-6">
-            <Link to="/admin/login" className="hover:text-[#9D26FF] transition-colors">Admin Login</Link>
-            <a href="/#faq" className="hover:text-[#9D26FF] transition-colors">FAQ</a>
+            <Link to="/admin/login" className="hover:text-nz-primary transition-colors">Admin Login</Link>
+            <a href="/#faq" className="hover:text-nz-primary transition-colors">FAQ</a>
           </div>
         </div>
       </div>

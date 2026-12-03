@@ -23,10 +23,25 @@
     <meta name="twitter:image" content="https://noize.web.id/icon-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>NOIZE | Official Website</title>
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('noize-theme');
+          var theme = (saved === 'light' || saved === 'dark')
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="dark dark-theme bg-[#09090B] text-[#F8FAFC] notranslate" translate="no">
+  <body class="bg-nz-bg text-nz-text notranslate" translate="no">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

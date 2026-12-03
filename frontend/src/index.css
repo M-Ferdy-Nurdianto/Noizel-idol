@@ -2,15 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+[data-theme="dark"] {
+  --nz-bg: #09090B;
+  --nz-surface: #13121D;
+  --nz-hover: #1E1C2E;
+  --nz-border: #272438;
+  --nz-primary: #9D26FF;
+  --nz-primary-hover: #8215db;
+  --nz-magenta: #FF1CE3;
+  --nz-cyan: #24C6F5;
+  --nz-text: #F8FAFC;
+  --nz-muted: #94A3B8;
+
+  --nz-bg-rgb: 9 9 11;
+  --nz-surface-rgb: 19 18 29;
+  --nz-hover-rgb: 30 28 46;
+  --nz-border-rgb: 39 36 56;
+  --nz-primary-rgb: 157 38 255;
+  --nz-primary-hover-rgb: 130 21 219;
+  --nz-magenta-rgb: 255 28 227;
+  --nz-cyan-rgb: 36 198 245;
+  --nz-text-rgb: 248 250 252;
+  --nz-muted-rgb: 148 163 184;
+}
+
+[data-theme="light"] {
+  --nz-bg: #F4F2F9;
+  --nz-surface: #FBFAFE;
+  --nz-hover: #EBE8F5;
+  --nz-border: #DDD8EC;
+  --nz-primary: #9D26FF;
+  --nz-primary-hover: #8215DB;
+  --nz-magenta: #D10FB8;
+  --nz-cyan: #0B7FA3;
+  --nz-text: #1C1930;
+  --nz-muted: #5B5873;
+
+  --nz-bg-rgb: 244 242 249;
+  --nz-surface-rgb: 251 250 254;
+  --nz-hover-rgb: 235 232 245;
+  --nz-border-rgb: 221 216 236;
+  --nz-primary-rgb: 157 38 255;
+  --nz-primary-hover-rgb: 130 21 219;
+  --nz-magenta-rgb: 209 15 184;
+  --nz-cyan-rgb: 11 127 163;
+  --nz-text-rgb: 28 25 48;
+  --nz-muted-rgb: 91 88 115;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #09090B;
-    color: #f4f4f5;
+    font-family: 'League Spartan', 'Poppins', sans-serif;
+    background-color: var(--nz-bg);
+    color: var(--nz-text);
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
@@ -27,7 +76,7 @@
     height: 100vh;
     z-index: -1;
     pointer-events: none;
-    background-color: #09090B;
+    background-color: var(--nz-bg);
     background-image: 
       radial-gradient(ellipse 80% 50% at 20% -10%, rgba(157, 38, 255, 0.15) 0%, transparent 70%),
       radial-gradient(ellipse 60% 40% at 85% 100%, rgba(36, 198, 245, 0.08) 0%, transparent 70%),
@@ -36,26 +85,70 @@
     background-size: 100% 100%, 100% 100%, 36px 36px;
   }
 
+  [data-theme="light"] body::before {
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(157, 38, 255, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 85% 100%, rgba(11, 127, 163, 0.09) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='1.4' fill='rgba(28,25,48,0.12)'/%3E%3Ccircle cx='0' cy='0' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='36' cy='0' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='0' cy='36' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='36' cy='36' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3C/svg%3E");
+  }
+
+  /* Selection, Scrollbar, Placeholder & Focus Ring */
+  ::selection {
+    background-color: rgba(157, 38, 255, 0.3);
+    color: var(--nz-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--nz-muted);
+    opacity: 0.75;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--nz-primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--nz-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--nz-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--nz-muted);
+  }
+
+  /* Light mode surface elevation & subtle purple shadow */
+  [data-theme="light"] .bg-nz-surface {
+    box-shadow: 0 1px 3px rgba(28, 25, 48, 0.08);
+  }
+
   /* When Dark Mode is active */
   html.dark body,
   body.dark-theme,
   body.dark {
-    background-color: #09090B;
-    color: #f4f4f5;
+    background-color: var(--nz-bg);
+    color: var(--nz-text);
   }
 
   /* =========================================================================
      NOIZE SECTION PATTERNS (Pure SVG Data-URI, Zero External Request)
      ========================================================================= */
 
-  /* Pattern 1: Pure "NOIZE" Typography Watermark (About Us & Story) */
+  /* Pattern 1: Clean Diagonal Lines (About Us & Story) */
   .bg-pattern-noize-text {
     background-color: #09090B;
     background-image: 
       radial-gradient(ellipse 70% 50% at 50% 50%, rgba(157, 38, 255, 0.14) 0%, transparent 70%),
-      url("data:image/svg+xml,%3Csvg width='320' height='160' viewBox='0 0 320 160' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='25' y='68' transform='rotate(-15 25 68)' fill='rgba(255,255,255,0.04)' font-family='sans-serif' font-weight='900' font-size='26' letter-spacing='5'%3ENOIZE%3C/text%3E%3Ctext x='185' y='55' transform='rotate(-15 185 55)' fill='rgba(157,38,255,0.12)' font-family='sans-serif' font-weight='900' font-size='20' letter-spacing='4'%3ENOIZE%3C/text%3E%3Ctext x='90' y='135' transform='rotate(-15 90 135)' fill='rgba(36,198,245,0.08)' font-family='sans-serif' font-weight='900' font-size='22' letter-spacing='5'%3ENOIZE%3C/text%3E%3Ctext x='235' y='130' transform='rotate(-15 235 130)' fill='rgba(255,255,255,0.03)' font-family='sans-serif' font-weight='900' font-size='16' letter-spacing='4'%3ENOIZE%3C/text%3E%3Ccircle cx='15' cy='68' r='1.5' fill='rgba(157,38,255,0.3)'/%3E%3Ccircle cx='175' cy='130' r='1.5' fill='rgba(36,198,245,0.3)'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='28' x2='28' y2='0' stroke='rgba(255,255,255,0.04)' stroke-width='1.2'/%3E%3C/svg%3E");
     background-repeat: no-repeat, repeat;
-    background-size: 100% 100%, 320px 160px;
+    background-size: 100% 100%, 28px 28px;
   }
 
   /* Pattern 2: Clean Diagonal Lines Slant A (Schedule, News, & Upcoming Events) */
@@ -398,39 +491,39 @@ body.dark-theme textarea::placeholder {
   color: #64748b !important;
 }
 
-html.light :not(.admin-layout):not(.admin-layout *) input:not([type="checkbox"]):not([type="radio"]),
-html.light :not(.admin-layout):not(.admin-layout *) textarea,
-body.light-theme :not(.admin-layout):not(.admin-layout *) input:not([type="checkbox"]):not([type="radio"]),
-body.light-theme :not(.admin-layout):not(.admin-layout *) textarea {
+html.light input:not(.admin-layout *):not([type="checkbox"]):not([type="radio"]),
+html.light textarea:not(.admin-layout *),
+body.light-theme input:not(.admin-layout *):not([type="checkbox"]):not([type="radio"]),
+body.light-theme textarea:not(.admin-layout *) {
   background-color: #f8fafc !important;
   color: #0f172a !important;
   border-color: #e2e8f0 !important;
 }
 
-html.light :not(.admin-layout):not(.admin-layout *) input:focus,
-html.light :not(.admin-layout):not(.admin-layout *) textarea:focus,
-body.light-theme :not(.admin-layout):not(.admin-layout *) input:focus,
-body.light-theme :not(.admin-layout):not(.admin-layout *) textarea:focus {
+html.light input:not(.admin-layout *):focus,
+html.light textarea:not(.admin-layout *):focus,
+body.light-theme input:not(.admin-layout *):focus,
+body.light-theme textarea:not(.admin-layout *):focus {
   background-color: #ffffff !important;
   border-color: #9D26FF !important;
 }
 
-html.light :not(.admin-layout):not(.admin-layout *) input::placeholder,
-html.light :not(.admin-layout):not(.admin-layout *) textarea::placeholder,
-body.light-theme :not(.admin-layout):not(.admin-layout *) input::placeholder,
-body.light-theme :not(.admin-layout):not(.admin-layout *) textarea::placeholder {
+html.light input:not(.admin-layout *)::placeholder,
+html.light textarea:not(.admin-layout *)::placeholder,
+body.light-theme input:not(.admin-layout *)::placeholder,
+body.light-theme textarea:not(.admin-layout *)::placeholder {
   color: #94a3b8 !important;
 }
 
 /* Specific card rules for clean light mode fallback */
-html.light :not(.admin-layout):not(.admin-layout *).bg-white,
-body.light-theme :not(.admin-layout):not(.admin-layout *).bg-white {
+html.light .bg-white:not(.admin-layout *),
+body.light-theme .bg-white:not(.admin-layout *) {
   background-color: #ffffff;
   color: #0f172a;
 }
 
-html.light :not(.admin-layout):not(.admin-layout *).bg-gray-50,
-body.light-theme :not(.admin-layout):not(.admin-layout *).bg-gray-50 {
+html.light .bg-gray-50:not(.admin-layout *),
+body.light-theme .bg-gray-50:not(.admin-layout *) {
   background-color: #f8fafc;
   color: #334155;
 }
@@ -591,18 +684,29 @@ body.dark-theme .bg-\[\#9D26FF\] * {
    ========================================================================= */
 .admin-layout,
 html.dark .admin-layout,
-body.dark-theme .admin-layout,
+body.dark-theme .admin-layout {
+  background-color: var(--nz-bg) !important;
+  color: var(--nz-text) !important;
+  color-scheme: dark;
+}
+
 html.light .admin-layout,
-body.light-theme .admin-layout {
-  background-color: #09090B !important;
-  color: #f4f4f5 !important;
-  color-scheme: dark !important;
+body.light-theme .admin-layout,
+[data-theme="light"] .admin-layout {
+  background-color: var(--nz-bg) !important;
+  color: var(--nz-text) !important;
+  color-scheme: light;
 }
 
 body:has(.admin-layout) {
-  background-color: #09090B !important;
+  background-color: var(--nz-bg) !important;
   background-image: none !important;
-  color: #f4f4f5 !important;
+  color: var(--nz-text) !important;
+  font-family: 'League Spartan', 'Poppins', sans-serif;
+}
+
+.admin-layout {
+  font-family: 'League Spartan', 'Poppins', sans-serif;
 }
 
 .admin-layout aside,
@@ -610,77 +714,81 @@ html.dark .admin-layout aside,
 body.dark-theme .admin-layout aside,
 html.light .admin-layout aside,
 body.light-theme .admin-layout aside {
-  background-color: rgba(12, 17, 29, 0.95) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: var(--nz-surface) !important;
+  border-color: var(--nz-border) !important;
 }
 
 .admin-layout main {
-  background-color: #09090B !important;
-  color: #f4f4f5 !important;
+  background-color: var(--nz-bg) !important;
+  color: var(--nz-text) !important;
 }
 
-/* Ensure form elements inside admin stay dark and sleek */
+/* Form elements inside admin follow theme tokens */
 .admin-layout input:not([type="checkbox"]):not([type="radio"]),
 .admin-layout textarea,
 .admin-layout select {
-  background-color: #1E1C2E !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: var(--nz-hover) !important;
+  color: var(--nz-text) !important;
+  border-color: var(--nz-border) !important;
 }
 
 .admin-layout input::placeholder,
 .admin-layout textarea::placeholder {
-  color: #71717a !important;
+  color: var(--nz-muted) !important;
 }
 
 .admin-layout input:focus,
 .admin-layout textarea:focus,
 .admin-layout select:focus {
-  background-color: #1c263c !important;
-  border-color: #9D26FF !important;
+  background-color: var(--nz-surface) !important;
+  border-color: var(--nz-primary) !important;
   outline: none !important;
   box-shadow: 0 0 0 2px rgba(157, 38, 255, 0.25) !important;
 }
 
 .admin-layout select option,
 select option {
-  background-color: #13121D !important;
-  color: #f4f4f5 !important;
+  background-color: var(--nz-surface) !important;
+  color: var(--nz-text) !important;
   padding: 10px 14px;
 }
 
 .admin-layout select option:checked,
 select option:checked {
-  background-color: #9D26FF !important;
+  background-color: var(--nz-primary) !important;
   color: #ffffff !important;
 }
 
 .custom-dropdown-portal-menu {
-  box-shadow: 0 16px 48px -4px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(157, 38, 255, 0.25) !important;
+  box-shadow: 0 16px 48px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(157, 38, 255, 0.25) !important;
+}
+
+[data-theme="light"] .custom-dropdown-portal-menu {
+  box-shadow: 0 12px 32px -4px rgba(28, 25, 48, 0.14), 0 0 0 1px rgba(157, 38, 255, 0.22) !important;
 }
 
 .admin-layout .bg-white {
-  background-color: #13121D !important;
-  color: #f4f4f5 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: var(--nz-surface) !important;
+  color: var(--nz-text) !important;
+  border-color: var(--nz-border) !important;
 }
 
 .admin-layout .bg-gray-50,
 .admin-layout .bg-gray-100 {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  color: #cbd5e1 !important;
+  background-color: var(--nz-hover) !important;
+  color: var(--nz-text) !important;
 }
 
 .admin-layout .text-gray-900,
 .admin-layout .text-gray-800,
 .admin-layout .text-gray-700 {
-  color: #f4f4f5 !important;
+  color: var(--nz-text) !important;
 }
 
 .admin-layout .text-gray-600,
 .admin-layout .text-gray-500,
 .admin-layout .text-gray-400 {
-  color: #a1a1aa !important;
+  color: var(--nz-muted) !important;
 }
 
 /* ============================================
@@ -697,11 +805,11 @@ body:has(.admin-layout) .swal2-container {
 
 /* --- Popup container --- */
 body:has(.admin-layout) .swal2-popup {
-  background: #13121D !important;
-  color: #f4f4f5 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: var(--nz-surface) !important;
+  color: var(--nz-text) !important;
+  border: 1px solid var(--nz-border) !important;
   border-radius: 16px !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28) !important;
   padding: 24px !important;
   max-width: 420px !important;
   font-family: inherit !important;
@@ -746,7 +854,7 @@ body:has(.admin-layout) .swal2-icon.swal2-info {
 
 /* --- Judul --- */
 body:has(.admin-layout) .swal2-title {
-  color: #f4f4f5 !important;
+  color: var(--nz-text) !important;
   font-size: 17px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;
@@ -757,7 +865,7 @@ body:has(.admin-layout) .swal2-title {
 
 /* --- Deskripsi / body text --- */
 body:has(.admin-layout) .swal2-html-container {
-  color: #94a3b8 !important;
+  color: var(--nz-muted) !important;
   font-size: 13.5px !important;
   line-height: 1.55 !important;
   margin: 0 0 20px 0 !important;
@@ -808,9 +916,9 @@ body:has(.admin-layout) .swal2-confirm[style*="background-color: #ef4444"] {
 
 /* --- Tombol batal --- */
 body:has(.admin-layout) .swal2-cancel {
-  background: rgba(255, 255, 255, 0.07) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #cbd5e1 !important;
+  background: var(--nz-hover) !important;
+  border: 1px solid var(--nz-border) !important;
+  color: var(--nz-text) !important;
   border-radius: 9px !important;
   font-size: 13px !important;
   font-weight: 500 !important;
@@ -820,8 +928,8 @@ body:has(.admin-layout) .swal2-cancel {
   transition: background 0.15s, color 0.15s !important;
 }
 body:has(.admin-layout) .swal2-cancel:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #ffffff !important;
+  background: var(--nz-border) !important;
+  color: var(--nz-text) !important;
 }
 
 /* --- Timer progress bar --- */
@@ -859,24 +967,24 @@ body:has(.admin-layout) .swal2-radio label {
   gap: 8px !important;
   padding: 10px 14px !important;
   border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: #94a3b8 !important;
+  background: var(--nz-hover) !important;
+  border: 1px solid var(--nz-border) !important;
+  color: var(--nz-muted) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
 }
 body:has(.admin-layout) .swal2-radio label:hover {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #f4f4f5 !important;
+  border-color: var(--nz-primary) !important;
+  background: var(--nz-hover) !important;
+  color: var(--nz-text) !important;
 }
 body:has(.admin-layout) .swal2-radio input[type="radio"]:checked + label,
 body:has(.admin-layout) .swal2-radio label:has(input:checked) {
   background: rgba(157, 38, 255, 0.15) !important;
   border-color: rgba(157, 38, 255, 0.6) !important;
-  color: #f4f4f5 !important;
+  color: var(--nz-text) !important;
 }
 body:has(.admin-layout) .swal2-radio input[type="radio"] {
   display: none !important;
@@ -944,23 +1052,23 @@ body:has(.admin-layout) .swal2-radio input[type="radio"] {
 /* ============ AKHIR BLOK SWEETALERT2 ADMIN THEME ============ */
 
 body:has(.admin-layout) .excel-table {
-  background: #13121D !important;
-  color: #f4f4f5 !important;
+  background: var(--nz-surface) !important;
+  color: var(--nz-text) !important;
 }
 
 body:has(.admin-layout) .excel-table th {
-  background: #1E1C2E !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #cbd5e1 !important;
+  background: var(--nz-hover) !important;
+  border-color: var(--nz-border) !important;
+  color: var(--nz-muted) !important;
 }
 
 body:has(.admin-layout) .excel-table td {
-  border-color: rgba(255, 255, 255, 0.08) !important;
-  color: #e4e4e7 !important;
+  border-color: var(--nz-border) !important;
+  color: var(--nz-text) !important;
 }
 
 body:has(.admin-layout) .excel-table tr:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: var(--nz-hover) !important;
 }
 
 body:has(.admin-layout) .excel-table tr.selected {
@@ -968,7 +1076,7 @@ body:has(.admin-layout) .excel-table tr.selected {
 }
 
 body:has(.admin-layout) .col-name {
-  color: #ffffff !important;
+  color: var(--nz-text) !important;
 }
 
 .filter-input, .filter-select {
@@ -978,9 +1086,9 @@ body:has(.admin-layout) .col-name {
 
 .admin-layout .filter-input,
 .admin-layout .filter-select {
-  background-color: #1E1C2E !important;
-  color: #f4f4f5 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: var(--nz-hover) !important;
+  color: var(--nz-text) !important;
+  border-color: var(--nz-border) !important;
 }
 
 .filter-input:focus, .filter-select:focus {
@@ -1008,9 +1116,9 @@ body:has(.admin-layout) .col-name {
 }
 
 .admin-layout .table-status-select {
-  background-color: #1E1C2E !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: var(--nz-hover) !important;
+  color: var(--nz-text) !important;
+  border-color: var(--nz-border) !important;
 }
 
 .table-status-select:hover {
@@ -1028,10 +1136,10 @@ body:has(.admin-layout) .col-name {
   }
 }
 
-/* Custom Sleek Dark Scrollbar */
+/* Custom Sleek Scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgb(var(--nz-muted-rgb) / 0.35) transparent;
 }
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -1041,11 +1149,11 @@ body:has(.admin-layout) .col-name {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(var(--nz-muted-rgb) / 0.35);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgb(var(--nz-muted-rgb) / 0.55);
 }
 
 /* Admin Login Keyframes (transform/opacity only) */
@@ -1081,3 +1189,54 @@ body:has(.admin-layout) .col-name {
 
 
 
+
+/* =========================================================================
+   LIGHT MODE OVERRIDES ([data-theme="light"])
+   ========================================================================= */
+[data-theme="light"] .bg-pattern-noize-text,
+[data-theme="light"] .bg-pattern-lines-a,
+[data-theme="light"] .bg-pattern-schedule,
+[data-theme="light"] .bg-pattern-music {
+  background-color: var(--nz-bg);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(157, 38, 255, 0.11) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='28' x2='28' y2='0' stroke='rgba(157,38,255,0.11)' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] .bg-pattern-lines-b,
+[data-theme="light"] .bg-pattern-faq {
+  background-color: var(--nz-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 60%, rgba(157, 38, 255, 0.10) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='0' x2='24' y2='24' stroke='rgba(28,25,48,0.09)' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] .bg-pattern-dots {
+  background-color: var(--nz-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(157, 38, 255, 0.10) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='1.4' fill='rgba(28,25,48,0.12)'/%3E%3Ccircle cx='0' cy='0' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='36' cy='0' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='0' cy='36' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3Ccircle cx='36' cy='36' r='1.0' fill='rgba(157,38,255,0.28)'/%3E%3C/svg%3E");
+}
+
+/* Light mode: replace neon glow with subtle purple shadow */
+[data-theme="light"] .shadow-neon,
+[data-theme="light"] .neon-glow {
+  box-shadow: 0 4px 12px rgba(157, 38, 255, 0.25) !important;
+  text-shadow: none !important;
+}
+
+/* Light mode: Status badges */
+[data-theme="light"] .status-unchecked {
+  color: #B45309 !important;
+  background-color: rgba(180, 83, 9, 0.12) !important;
+}
+
+[data-theme="light"] .status-checked {
+  color: var(--nz-cyan) !important;
+  background-color: rgba(11, 127, 163, 0.12) !important;
+}
+
+[data-theme="light"] .status-completed {
+  color: #7A12CC !important;
+  background-color: rgba(122, 18, 204, 0.12) !important;
+}

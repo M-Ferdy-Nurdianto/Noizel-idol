@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { FaArrowRight, FaTshirt, FaShoppingBag, FaKey } from 'react-icons/fa'
 import api from '../../lib/api'
@@ -12,12 +12,12 @@ const renderCategoryPlaceholderIcon = (item, isSmall = false) => {
   const isAccessory = cat.includes('acc') || cat.includes('keychain') || cat.includes('gantungan') || name.includes('keychain') || name.includes('pin') || name.includes('sticker') || name.includes('gantungan')
 
   if (isBag) {
-    return <FaShoppingBag className={`${isSmall ? 'text-base' : 'text-2xl mb-1'} text-[#24C6F5] opacity-80`} />
+    return <FaShoppingBag className={`${isSmall ? 'text-base' : 'text-2xl mb-1'} text-nz-cyan opacity-80`} />
   }
   if (isAccessory) {
-    return <FaKey className={`${isSmall ? 'text-base' : 'text-xl mb-1'} text-[#FF1CE3] opacity-80`} />
+    return <FaKey className={`${isSmall ? 'text-base' : 'text-xl mb-1'} text-nz-magenta opacity-80`} />
   }
-  return <FaTshirt className={`${isSmall ? 'text-base' : 'text-2xl mb-1'} text-[#9D26FF] opacity-80`} />
+  return <FaTshirt className={`${isSmall ? 'text-base' : 'text-2xl mb-1'} text-nz-primary opacity-80`} />
 }
 
 // Sub-component for product image with category fallback placeholder
@@ -30,7 +30,7 @@ const ProductImage = ({ item, getAssetPath, isSmall = false }) => {
       <div className="w-full h-full bg-[#181426] flex flex-col items-center justify-center p-1 text-center select-none">
         {renderCategoryPlaceholderIcon(item, isSmall)}
         {!isSmall && (
-          <span className="text-[9px] font-bold text-zinc-400 font-mono tracking-wider">NOIZE</span>
+          <span className="text-[9px] font-bold text-nz-muted font-mono tracking-wider">NOIZE</span>
         )}
       </div>
     )
@@ -185,7 +185,7 @@ const ShopPreviewSection = ({
     if (b === 'SOLD OUT') {
       return 'bg-rose-500 text-white shadow-rose-500/40'
     }
-    return 'bg-zinc-800 text-zinc-200 border border-zinc-700'
+    return 'bg-nz-hover text-zinc-200 border border-nz-border'
   }
 
   const rawGrupPrice = configData?.harga_cheki_grup ?? siteConfig?.harga_cheki_grup
@@ -205,23 +205,23 @@ const ShopPreviewSection = ({
   const featuredBadge = featuredProduct && featuredProduct.stok <= 0 ? 'SOLD OUT' : null
 
   return (
-    <section className="py-6 sm:py-8 lg:py-6 bg-pattern-dots text-white relative overflow-hidden border-t border-[#272438]">
+    <section className="py-6 sm:py-8 lg:py-6 bg-pattern-dots text-nz-text relative overflow-hidden border-t border-nz-border">
       <div className="container mx-auto max-w-7xl px-4 relative z-10">
 
         {/* Section Header (Compact & Crisp) */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 lg:mb-5 gap-3">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight uppercase">
-              OFFICIAL <span className="text-[#9D26FF]">MERCH</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-nz-text tracking-tight uppercase">
+              OFFICIAL <span className="text-nz-primary">MERCH</span>
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5 max-w-md">
+            <p className="text-xs text-nz-muted mt-0.5 max-w-md">
               Cheki member dan apparel resmi NOIZE.
             </p>
           </div>
 
           <button 
             onClick={() => navigate('/shop')}
-            className="text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-2 px-4 py-2 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] hover:bg-[#1a1829] transition-all shadow-sm shrink-0"
+            className="text-xs font-bold text-nz-text/80 hover:text-nz-text flex items-center gap-2 px-4 py-2 rounded-xl border border-nz-border hover:border-[#9D26FF] bg-nz-surface hover:bg-[#1a1829] transition-all shadow-sm shrink-0"
           >
             <span>Kunjungi Shop Lengkap</span>
             <FaArrowRight size={10} />
@@ -238,25 +238,25 @@ const ShopPreviewSection = ({
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
             onClick={() => navigate('/shop?tab=cheki')}
-            className="group bg-[#13121D] rounded-2xl sm:rounded-3xl border border-[#272438] hover:border-[#9D26FF] transition-all duration-300 p-4 sm:p-5 lg:p-5 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] h-full"
+            className="group bg-nz-surface rounded-2xl sm:rounded-3xl border border-nz-border hover:border-[#9D26FF] transition-all duration-300 p-4 sm:p-5 lg:p-5 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] h-full"
           >
             <div>
               {/* Header Card */}
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#9D26FF]/30 bg-[#9D26FF]/10 text-[#9D26FF]">
+                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#9D26FF]/30 bg-nz-primary/10 text-nz-primary">
                   CHEKI COLLECTION
                 </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight mb-1 group-hover:text-[#9D26FF] transition-colors">
+              <h3 className="text-lg sm:text-xl font-black text-nz-text uppercase tracking-tight mb-1 group-hover:text-nz-primary transition-colors">
                 MEMBER & GROUP CHEKI
               </h3>
-              <p className="text-xs text-zinc-400 mb-3.5 line-clamp-1">
+              <p className="text-xs text-nz-muted mb-3.5 line-clamp-1">
                 2-Shot Polaroid bertandatangan & frame Group Cheki resmi seluruh member.
               </p>
 
               {/* Visual Display: Layered Polaroid Showcase (Compact Height) */}
-              <div className="relative h-40 sm:h-44 md:h-48 lg:h-[185px] w-full bg-[#09090B] rounded-xl border border-[#272438] overflow-hidden p-2 sm:p-3 flex items-center justify-between">
+              <div className="relative h-40 sm:h-44 md:h-48 lg:h-[185px] w-full bg-nz-bg rounded-xl border border-nz-border overflow-hidden p-2 sm:p-3 flex items-center justify-between">
                 
                 {/* Background Logo Backdrop */}
                 <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity flex items-center justify-center pointer-events-none">
@@ -270,7 +270,7 @@ const ShopPreviewSection = ({
                 {/* SISI KIRI: 1 POLAROID GROUP (Perkecil 10-15%, Seimbang Atas & Bawah ~16px) */}
                 <div className="relative z-10 w-1/2 flex flex-col items-center justify-center pr-1 sm:pr-2">
                   <div className="polaroid-card w-20 sm:w-24 md:w-[108px] lg:w-[110px] bg-white p-1 rounded-xs shadow-md transform -rotate-3 group-hover:-rotate-6 group-hover:scale-105 transition-all duration-300">
-                    <div className="w-full aspect-[4/5] bg-zinc-900 overflow-hidden rounded-xs">
+                    <div className="w-full aspect-[4/5] bg-nz-surface overflow-hidden rounded-xs">
                       <img 
                         src={getGroupPhoto()} 
                         alt="GROUP CHEKI" 
@@ -296,7 +296,7 @@ const ShopPreviewSection = ({
                     {/* Polaroid 1 (Belakang Kiri - Mengintip Keluar di Kondisi Diam) */}
                     {memberLeft && (
                       <div className={`polaroid-card absolute w-[72px] sm:w-[88px] md:w-[94px] lg:w-[96px] bg-white p-1 rounded-xs shadow-md transform -rotate-12 -translate-x-4 sm:-translate-x-5 ${shouldReduceMotion ? '' : 'group-hover:-rotate-16 group-hover:-translate-x-7 sm:group-hover:-translate-x-8'} transition-all duration-500 z-10 brightness-90 opacity-90`}>
-                        <div className="w-full aspect-[4/5] bg-zinc-900 overflow-hidden rounded-xs">
+                        <div className="w-full aspect-[4/5] bg-nz-surface overflow-hidden rounded-xs">
                           <img 
                             src={getShopPhoto(memberLeft, 'left')} 
                             alt={memberLeft.nama_panggung || 'Member'} 
@@ -318,7 +318,7 @@ const ShopPreviewSection = ({
                     {/* Polaroid 3 (Belakang Kanan - Mengintip Keluar di Kondisi Diam) */}
                     {memberRight && (
                       <div className={`polaroid-card absolute w-[72px] sm:w-[88px] md:w-[94px] lg:w-[96px] bg-white p-1 rounded-xs shadow-md transform rotate-12 translate-x-4 sm:translate-x-5 ${shouldReduceMotion ? '' : 'group-hover:rotate-16 group-hover:translate-x-7 sm:group-hover:translate-x-8'} transition-all duration-500 z-10 brightness-90 opacity-90`}>
-                        <div className="w-full aspect-[4/5] bg-zinc-900 overflow-hidden rounded-xs">
+                        <div className="w-full aspect-[4/5] bg-nz-surface overflow-hidden rounded-xs">
                           <img 
                             src={getShopPhoto(memberRight, 'right')} 
                             alt={memberRight.nama_panggung || 'Member'} 
@@ -340,7 +340,7 @@ const ShopPreviewSection = ({
                     {/* Polaroid 2 (Depan Tengah - Fokus Utama, Teks Sejajar dengan Group) */}
                     {memberCenter && (
                       <div className={`polaroid-card absolute w-20 sm:w-24 md:w-[104px] lg:w-[106px] bg-white p-1 rounded-xs shadow-xl transform rotate-0 ${shouldReduceMotion ? '' : 'group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(157,38,255,0.35)]'} transition-all duration-500 z-20 brightness-100`}>
-                        <div className="w-full aspect-[4/5] bg-zinc-900 overflow-hidden rounded-xs">
+                        <div className="w-full aspect-[4/5] bg-nz-surface overflow-hidden rounded-xs">
                           <img 
                             src={getShopPhoto(memberCenter, 'center')} 
                             alt="2-SHOT MEMBER" 
@@ -367,21 +367,21 @@ const ShopPreviewSection = ({
               {/* Harga (Tepat di bawah visual) */}
               <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-3">
                 {/* Cheki Grup + Harga */}
-                <div className="p-2 sm:p-2.5 rounded-xl bg-[#09090B] border border-[#272438] group-hover:border-[#9D26FF]/50 transition-colors flex flex-col justify-center">
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider font-mono mb-0.5">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-nz-bg border border-nz-border group-hover:border-[#9D26FF]/50 transition-colors flex flex-col justify-center">
+                  <span className="text-[10px] font-bold text-nz-muted uppercase tracking-wider font-mono mb-0.5">
                     Cheki Grup
                   </span>
-                  <div className="text-sm sm:text-base font-black text-[#9D26FF] tracking-tight">
+                  <div className="text-sm sm:text-base font-black text-nz-primary tracking-tight">
                     {formattedHargaGrup}
                   </div>
                 </div>
 
                 {/* Cheki Member + Harga */}
-                <div className="p-2 sm:p-2.5 rounded-xl bg-[#09090B] border border-[#272438] group-hover:border-[#24C6F5]/50 transition-colors flex flex-col justify-center">
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider font-mono mb-0.5">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-nz-bg border border-nz-border group-hover:border-[#24C6F5]/50 transition-colors flex flex-col justify-center">
+                  <span className="text-[10px] font-bold text-nz-muted uppercase tracking-wider font-mono mb-0.5">
                     Cheki Member
                   </span>
-                  <div className="text-sm sm:text-base font-black text-[#24C6F5] tracking-tight">
+                  <div className="text-sm sm:text-base font-black text-nz-cyan tracking-tight">
                     {formattedHargaMember}
                   </div>
                 </div>
@@ -389,11 +389,11 @@ const ShopPreviewSection = ({
             </div>
 
             {/* Action Footer */}
-            <div className="pt-3 mt-3 border-t border-[#272438] flex items-center justify-between">
-              <span className="text-xs font-bold text-zinc-400 group-hover:text-white transition-colors">
+            <div className="pt-3 mt-3 border-t border-nz-border flex items-center justify-between">
+              <span className="text-xs font-bold text-nz-muted group-hover:text-nz-text transition-colors">
                 Pilih Member / Group Cheki
               </span>
-              <div className="px-4 py-2 rounded-xl bg-[#9D26FF] group-hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-[#9D26FF]/25">
+              <div className="px-4 py-2 rounded-xl bg-nz-primary group-hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-[#9D26FF]/25">
                 <span>Order Cheki</span>
                 <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
               </div>
@@ -407,52 +407,52 @@ const ShopPreviewSection = ({
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.1 }}
             onClick={() => navigate('/shop?tab=merch')}
-            className="group bg-[#13121D] rounded-2xl sm:rounded-3xl border border-[#272438] hover:border-[#24C6F5]/80 transition-all duration-300 p-4 sm:p-5 lg:p-5 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] h-full"
+            className="group bg-nz-surface rounded-2xl sm:rounded-3xl border border-nz-border hover:border-[#24C6F5]/80 transition-all duration-300 p-4 sm:p-5 lg:p-5 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)] h-full"
           >
             <div>
               {/* 1. Header Card: Badge */}
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#24C6F5]/30 bg-[#24C6F5]/10 text-[#24C6F5]">
+                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#24C6F5]/30 bg-[#24C6F5]/10 text-nz-cyan">
                   APPAREL & MERCH
                 </span>
               </div>
 
               {/* 2. Judul */}
-              <h3 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight mb-1 group-hover:text-[#24C6F5] transition-colors">
+              <h3 className="text-lg sm:text-xl font-black text-nz-text uppercase tracking-tight mb-1 group-hover:text-nz-cyan transition-colors">
                 OFFICIAL APPAREL
               </h3>
 
               {/* 3. Deskripsi Singkat */}
-              <p className="text-xs text-zinc-400 mb-3.5 line-clamp-1">
+              <p className="text-xs text-nz-muted mb-3.5 line-clamp-1">
                 Tee, hoodie, tote bag, dan aksesoris resmi NOIZE.
               </p>
 
               {/* 4. Layout Baru: 1 Produk Unggulan + 3 Produk Lain */}
               {loadingProducts ? (
                 <div className="h-40 sm:h-44 md:h-48 lg:h-[251px] flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-stretch animate-pulse">
-                  <div className="w-full sm:w-[55%] rounded-xl bg-[#09090B] border border-[#272438] p-2.5 flex flex-col justify-between">
-                    <div className="w-full h-32 bg-zinc-800 rounded-lg"></div>
+                  <div className="w-full sm:w-[55%] rounded-xl bg-nz-bg border border-nz-border p-2.5 flex flex-col justify-between">
+                    <div className="w-full h-32 bg-nz-hover rounded-lg"></div>
                     <div className="mt-2">
-                      <div className="h-3 bg-zinc-800 rounded w-3/4 mb-1"></div>
-                      <div className="h-3 bg-zinc-800 rounded w-1/3"></div>
+                      <div className="h-3 bg-nz-hover rounded w-3/4 mb-1"></div>
+                      <div className="h-3 bg-nz-hover rounded w-1/3"></div>
                     </div>
                   </div>
                   <div className="w-full sm:w-[45%] flex flex-col justify-between gap-2">
                     {[1, 2, 3].map(i => (
-                      <div key={i} className="flex-1 rounded-xl bg-[#09090B] border border-[#272438] p-2 flex items-center gap-2">
-                        <div className="w-12 h-12 bg-zinc-800 rounded-lg shrink-0"></div>
+                      <div key={i} className="flex-1 rounded-xl bg-nz-bg border border-nz-border p-2 flex items-center gap-2">
+                        <div className="w-12 h-12 bg-nz-hover rounded-lg shrink-0"></div>
                         <div className="flex-1">
-                          <div className="h-2.5 bg-zinc-800 rounded w-3/4 mb-1"></div>
-                          <div className="h-2.5 bg-zinc-800 rounded w-1/3"></div>
+                          <div className="h-2.5 bg-nz-hover rounded w-3/4 mb-1"></div>
+                          <div className="h-2.5 bg-nz-hover rounded w-1/3"></div>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : products.length === 0 ? (
-                <div className="h-40 sm:h-44 md:h-48 lg:h-[251px] w-full bg-[#09090B] rounded-xl border border-[#272438] flex flex-col items-center justify-center text-center p-4">
+                <div className="h-40 sm:h-44 md:h-48 lg:h-[251px] w-full bg-nz-bg rounded-xl border border-nz-border flex flex-col items-center justify-center text-center p-4">
                   <FaTshirt className="text-2xl text-zinc-600 mb-2" />
-                  <p className="text-xs text-zinc-400 font-medium">Merch segera hadir</p>
+                  <p className="text-xs text-nz-muted font-medium">Merch segera hadir</p>
                 </div>
               ) : (
                 <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 h-auto sm:h-[251px] items-stretch">
@@ -465,10 +465,10 @@ const ShopPreviewSection = ({
                           e.stopPropagation()
                           navigate('/shop')
                         }}
-                        className="group/featured relative p-2.5 rounded-xl bg-[#09090B] border border-[#272438] hover:border-[#24C6F5]/70 hover:shadow-[0_0_20px_rgba(36,198,245,0.18)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden"
+                        className="group/featured relative p-2.5 rounded-xl bg-nz-bg border border-nz-border hover:border-[#24C6F5]/70 hover:shadow-[0_0_20px_rgba(36,198,245,0.18)] transition-all duration-300 flex flex-col justify-between h-full cursor-pointer overflow-hidden"
                       >
                         {/* Foto Produk Besar (Rasio ~4:5, Sudut Membulat) */}
-                        <div className="relative w-full h-[142px] sm:h-[152px] rounded-lg overflow-hidden bg-zinc-950 flex items-center justify-center shrink-0">
+                        <div className="relative w-full h-[142px] sm:h-[152px] rounded-lg overflow-hidden bg-nz-bg flex items-center justify-center shrink-0">
                           <ProductImage item={featuredProduct} getAssetPath={getAssetPath} />
                           {featuredBadge && (
                             <div className="absolute top-1.5 left-1.5 z-10">
@@ -482,12 +482,12 @@ const ShopPreviewSection = ({
                         {/* Di Bawah Foto: Nama Produk (2 baris max, tidak terpotong) & Harga Besar Bold Cyan */}
                         <div className="mt-2 flex flex-col justify-end">
                           <h4 
-                            className="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug group-hover/featured:text-[#24C6F5] transition-colors"
+                            className="text-xs sm:text-sm font-bold text-nz-text line-clamp-2 leading-snug group-hover/featured:text-nz-cyan transition-colors"
                             title={featuredProduct.nama}
                           >
                             {featuredProduct.nama}
                           </h4>
-                          <div className="mt-1 text-sm sm:text-base font-black text-[#24C6F5] font-mono tracking-tight">
+                          <div className="mt-1 text-sm sm:text-base font-black text-nz-cyan font-mono tracking-tight">
                             {formatPrice(featuredProduct.harga)}
                           </div>
                         </div>
@@ -507,10 +507,10 @@ const ShopPreviewSection = ({
                               e.stopPropagation()
                               navigate('/shop')
                             }}
-                            className="group/item flex-1 min-h-[64px] sm:min-h-0 flex items-center gap-2.5 p-2 rounded-xl bg-[#09090B] border border-[#272438] hover:border-[#24C6F5]/80 hover:bg-[#12111d] transition-all duration-300 cursor-pointer"
+                            className="group/item flex-1 min-h-[64px] sm:min-h-0 flex items-center gap-2.5 p-2 rounded-xl bg-nz-bg border border-nz-border hover:border-[#24C6F5]/80 hover:bg-[#12111d] transition-all duration-300 cursor-pointer"
                           >
                             {/* Thumbnail Kotak Kecil di Kiri */}
-                            <div className="relative aspect-square h-[50px] sm:h-full max-h-[58px] rounded-lg overflow-hidden bg-zinc-950 shrink-0 border border-[#272438]/50">
+                            <div className="relative aspect-square h-[50px] sm:h-full max-h-[58px] rounded-lg overflow-hidden bg-nz-bg shrink-0 border border-nz-border/50">
                               <ProductImage item={item} getAssetPath={getAssetPath} isSmall={true} />
                             </div>
 
@@ -518,7 +518,7 @@ const ShopPreviewSection = ({
                             <div className="flex-1 min-w-0 flex flex-col justify-center">
                               <div className="flex items-start justify-between gap-1">
                                 <h4 
-                                  className="text-xs font-bold text-white line-clamp-2 leading-tight group-hover/item:text-[#24C6F5] transition-colors"
+                                  className="text-xs font-bold text-nz-text line-clamp-2 leading-tight group-hover/item:text-nz-cyan transition-colors"
                                   title={item.nama}
                                 >
                                   {item.nama}
@@ -529,7 +529,7 @@ const ShopPreviewSection = ({
                                   </span>
                                 )}
                               </div>
-                              <div className="mt-1 text-xs font-black text-[#24C6F5] font-mono tracking-tight">
+                              <div className="mt-1 text-xs font-black text-nz-cyan font-mono tracking-tight">
                                 {formatPrice(item.harga)}
                               </div>
                             </div>
@@ -545,7 +545,7 @@ const ShopPreviewSection = ({
 
             {/* 5. Action Footer: Hanya satu tombol CTA Shop Apparel */}
             {products.length > 0 && (
-              <div className="pt-3 mt-3 border-t border-[#272438] flex items-center justify-end">
+              <div className="pt-3 mt-3 border-t border-nz-border flex items-center justify-end">
                 <div className="px-5 py-2 rounded-xl bg-[#24C6F5] hover:bg-[#1db3de] text-[#09090B] text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-[#24C6F5]/25">
                   <span>Shop Apparel</span>
                   <FaArrowRight size={10} className={shouldReduceMotion ? '' : 'group-hover:translate-x-1 transition-transform'} />

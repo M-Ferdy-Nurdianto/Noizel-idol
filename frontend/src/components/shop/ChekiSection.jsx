@@ -43,9 +43,9 @@ const getInitials = (name) => {
   return trimmed.slice(0, 2)
 }
 
-/* ─────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
    KARTU MEMBER (Produk Utama)
-   ───────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */
 const ChekiCard = ({
   name,
   imageUrl,
@@ -63,12 +63,12 @@ const ChekiCard = ({
 
   return (
     <div
-      className={`group relative bg-[#13121D] rounded-2xl border p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-300 overflow-hidden ${
+      className={`group relative bg-nz-surface rounded-2xl border p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-300 overflow-hidden ${
         !isAttending
-          ? 'border-[#272438]/50 opacity-75'
+          ? 'border-nz-border/50 opacity-75'
           : inCartQty > 0
           ? 'border-[#9D26FF]/60 shadow-[0_0_15px_rgba(157,38,255,0.15)] hover:-translate-y-1 hover:shadow-xl'
-          : 'border-[#272438] hover:border-[#9D26FF]/40 hover:-translate-y-1 hover:shadow-xl'
+          : 'border-nz-border hover:border-[#9D26FF]/40 hover:-translate-y-1 hover:shadow-xl'
       }`}
       style={isAttending && inCartQty > 0 && accentColor ? { borderColor: `${accentColor}80` } : {}}
     >
@@ -102,7 +102,7 @@ const ChekiCard = ({
 
           {/* Badge "Not Attending" jika member tidak hadir di lineup */}
           {!isAttending && (
-            <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 border border-white/20 text-zinc-300 text-[10px] font-bold font-mono tracking-wider backdrop-blur-md shadow-lg select-none">
+            <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/85 border border-nz-border text-nz-text/80 text-[10px] font-bold font-mono tracking-wider backdrop-blur-md shadow-lg select-none">
               Not Attending
             </div>
           )}
@@ -110,7 +110,7 @@ const ChekiCard = ({
 
         {/* Info Member: Nama minimal 16px bold */}
         <h4 className={`text-base sm:text-[17px] font-bold uppercase tracking-tight truncate leading-snug transition-colors ${
-          isAttending ? 'text-white group-hover:text-[#9D26FF]' : 'text-zinc-400'
+          isAttending ? 'text-nz-text group-hover:text-nz-primary' : 'text-nz-muted'
         }`}>
           {name}
         </h4>
@@ -119,7 +119,7 @@ const ChekiCard = ({
         <div className={`mt-1.5 mb-3 space-y-1 ${!isAttending ? 'opacity-40' : ''}`}>
           {/* Baris 1: PO */}
           <div className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 leading-none w-7">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-nz-muted leading-none w-7">
               PO
             </span>
             <span
@@ -133,10 +133,10 @@ const ChekiCard = ({
           {/* Baris 2: OTS (Hanya tampil jika ada di CMS) */}
           {otsPrice && (
             <div className="flex items-baseline gap-1.5 flex-wrap">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 leading-none w-7">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-nz-muted leading-none w-7">
                 OTS
               </span>
-              <span className="text-[13px] sm:text-[14px] font-semibold text-[#24C6F5] leading-none">
+              <span className="text-[13px] sm:text-[14px] font-semibold text-nz-cyan leading-none">
                 IDR {Number(otsPrice).toLocaleString('id-ID')}
               </span>
             </div>
@@ -150,27 +150,27 @@ const ChekiCard = ({
           <button
             type="button"
             disabled
-            className="w-full h-10 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-500 flex items-center justify-center font-bold text-xs uppercase tracking-wider cursor-not-allowed select-none"
+            className="w-full h-10 rounded-xl bg-white/[0.03] border border-nz-border text-nz-muted flex items-center justify-center font-bold text-xs uppercase tracking-wider cursor-not-allowed select-none"
           >
             Not Attending
           </button>
         ) : inCartQty > 0 ? (
-          <div className="w-full h-10 rounded-xl bg-[#1E1C2E] border border-[#272438] flex items-center justify-between p-1">
+          <div className="w-full h-10 rounded-xl bg-nz-hover border border-nz-border flex items-center justify-between p-1">
             <button
               type="button"
               onClick={() => onUpdateQty(-1)}
-              className="w-10 h-full flex items-center justify-center rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="w-10 h-full flex items-center justify-center rounded-lg hover:bg-nz-hover text-nz-muted hover:text-nz-text transition-colors cursor-pointer"
               title="Kurangi"
             >
               <FaMinus className="text-[9px]" />
             </button>
-            <span className="text-sm font-bold text-white font-mono px-2">
+            <span className="text-sm font-bold text-nz-text font-mono px-2">
               {inCartQty}
             </span>
             <button
               type="button"
               onClick={() => onUpdateQty(1)}
-              className="w-10 h-full flex items-center justify-center rounded-lg hover:bg-white/10 text-[#9D26FF] hover:text-white transition-colors cursor-pointer"
+              className="w-10 h-full flex items-center justify-center rounded-lg hover:bg-nz-hover text-nz-primary hover:text-nz-text transition-colors cursor-pointer"
               style={accentColor ? { color: accentColor } : {}}
               title="Tambah"
             >
@@ -182,7 +182,7 @@ const ChekiCard = ({
             type="button"
             aria-label={`Tambah Cheki ${name}`}
             onClick={onAdd}
-            className="w-full h-10 rounded-xl bg-[#1E1C2E] border border-[#272438] hover:border-[#9D26FF] hover:bg-[#9D26FF] hover:text-white text-zinc-200 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-sm"
+            className="w-full h-10 rounded-xl bg-nz-hover border border-nz-border hover:border-[#9D26FF] hover:bg-nz-primary hover:text-nz-text text-zinc-200 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm transition-all active:scale-98 cursor-pointer shadow-sm"
           >
             <FaPlus className="text-[10px]" />
             <span>Tambah</span>
@@ -193,9 +193,9 @@ const ChekiCard = ({
   )
 }
 
-/* ─────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
    KARTU GROUP CHEKI (Horizontal Card Selebar Grid)
-   ───────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */
 const GroupChekiHorizontalCard = ({
   name = 'Group Cheki',
   imageUrl,
@@ -211,7 +211,7 @@ const GroupChekiHorizontalCard = ({
 
   return (
     <div
-      className={`w-full group relative bg-[#13121D] rounded-2xl border overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch hover:-translate-y-0.5 transition-all duration-300 ${
+      className={`w-full group relative bg-nz-surface rounded-2xl border overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch hover:-translate-y-0.5 transition-all duration-300 ${
         inCartQty > 0
           ? 'border-[#9D26FF]/70 shadow-[0_0_32px_rgba(157,38,255,0.28)]'
           : 'border-[#9D26FF]/35 hover:border-[#9D26FF]/70 shadow-[0_0_28px_rgba(157,38,255,0.14)] hover:shadow-[0_0_38px_rgba(157,38,255,0.24)]'
@@ -243,22 +243,22 @@ const GroupChekiHorizontalCard = ({
           </div>
         )}
         {/* Gradient fade ke arah konten (bawah di mobile, kanan di desktop) */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#13121D] via-[#13121D]/20 to-transparent md:hidden" />
-        <div className="hidden md:block absolute inset-0 pointer-events-none bg-gradient-to-l from-[#13121D] via-[#13121D]/25 to-transparent" />
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-nz-surface via-nz-surface/20 to-transparent md:hidden" />
+        <div className="hidden md:block absolute inset-0 pointer-events-none bg-gradient-to-l from-nz-surface via-nz-surface/25 to-transparent" />
       </div>
 
       {/* Kanan: Konten (Badge + Judul + Deskripsi + Chip Harga + Tombol Full Width) */}
       <div className="relative z-10 p-4 sm:p-6 flex flex-col justify-between gap-4">
         <div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#9D26FF]/40 bg-[#9D26FF]/15 text-[#9D26FF] mb-2">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border border-[#9D26FF]/40 bg-nz-primary/15 text-nz-primary mb-2">
             ALL MEMBER
           </span>
 
-          <h4 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight leading-tight group-hover:text-[#9D26FF] transition-colors">
+          <h4 className="text-2xl sm:text-3xl font-black text-nz-text uppercase tracking-tight leading-tight group-hover:text-nz-primary transition-colors">
             {name}
           </h4>
 
-          <p className="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-nz-muted mt-1.5 leading-relaxed">
             Tiket Cheki eksklusif bersama seluruh member NOIZE dalam satu sesi. Abadikan momen spesial bareng semua member!
           </p>
         </div>
@@ -268,7 +268,7 @@ const GroupChekiHorizontalCard = ({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {/* PO */}
             <div className="flex items-baseline gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 leading-none">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-nz-muted leading-none">
                 PO
               </span>
               <span
@@ -282,12 +282,12 @@ const GroupChekiHorizontalCard = ({
             {/* OTS (Hanya jika ada di CMS) */}
             {otsPrice && (
               <>
-                <span className="hidden sm:block w-px h-4 bg-white/10" />
+                <span className="hidden sm:block w-px h-4 bg-nz-hover" />
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 leading-none">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-nz-muted leading-none">
                     OTS
                   </span>
-                  <span className="text-sm sm:text-base font-semibold text-[#24C6F5] leading-none tracking-tight">
+                  <span className="text-sm sm:text-base font-semibold text-nz-cyan leading-none tracking-tight">
                     IDR {Number(otsPrice).toLocaleString('id-ID')}
                   </span>
                 </div>
@@ -298,22 +298,22 @@ const GroupChekiHorizontalCard = ({
           {/* Stepper / Tombol + Tambah Full Width */}
           <div className="w-full">
             {inCartQty > 0 ? (
-              <div className="w-full h-11 rounded-xl bg-[#1E1C2E] border border-[#9D26FF]/40 flex items-center justify-between p-1">
+              <div className="w-full h-11 rounded-xl bg-nz-hover border border-[#9D26FF]/40 flex items-center justify-between p-1">
                 <button
                   type="button"
                   onClick={() => onUpdateQty(-1)}
-                  className="w-11 h-full flex items-center justify-center rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className="w-11 h-full flex items-center justify-center rounded-lg hover:bg-nz-hover text-nz-muted hover:text-nz-text transition-colors cursor-pointer"
                   title="Kurangi"
                 >
                   <FaMinus className="text-[10px]" />
                 </button>
-                <span className="text-sm font-bold text-white font-mono px-3">
+                <span className="text-sm font-bold text-nz-text font-mono px-3">
                   {inCartQty}
                 </span>
                 <button
                   type="button"
                   onClick={() => onUpdateQty(1)}
-                  className="w-11 h-full flex items-center justify-center rounded-lg hover:bg-white/10 text-[#9D26FF] hover:text-white transition-colors cursor-pointer"
+                  className="w-11 h-full flex items-center justify-center rounded-lg hover:bg-nz-hover text-nz-primary hover:text-nz-text transition-colors cursor-pointer"
                   style={accentColor ? { color: accentColor } : {}}
                   title="Tambah"
                 >
@@ -325,7 +325,7 @@ const GroupChekiHorizontalCard = ({
                 type="button"
                 aria-label={`Tambah ${name}`}
                 onClick={onAdd}
-                className="w-full h-11 rounded-xl bg-[#9D26FF] hover:bg-[#8A1AD6] text-white flex items-center justify-center gap-2 font-black text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer shadow-[0_6px_20px_rgba(157,38,255,0.35)] hover:shadow-[0_8px_25px_rgba(157,38,255,0.45)]"
+                className="w-full h-11 rounded-xl bg-nz-primary hover:bg-[#8A1AD6] text-white flex items-center justify-center gap-2 font-black text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer shadow-[0_6px_20px_rgba(157,38,255,0.35)] hover:shadow-[0_8px_25px_rgba(157,38,255,0.45)]"
               >
                 <FaPlus className="text-[10px]" />
                 <span>Tambah</span>
@@ -338,9 +338,9 @@ const GroupChekiHorizontalCard = ({
   )
 }
 
-/* ─────────────────────────────────────────────────────────────
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
    KOMPONEN UTAMA CHEKI SECTION
-   ───────────────────────────────────────────────────────────── */
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */
 const ChekiSection = ({
   loading = false,
   events = [],
@@ -418,7 +418,7 @@ const ChekiSection = ({
         <Skeleton className="w-full h-20 rounded-2xl" />
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="aspect-square rounded-2xl bg-[#13121D] border border-[#272438] p-3">
+            <div key={i} className="aspect-square rounded-2xl bg-nz-surface border border-nz-border p-3">
               <Skeleton className="w-full h-full rounded-xl" />
             </div>
           ))}
@@ -430,7 +430,7 @@ const ChekiSection = ({
   // Jika tidak ada event
   if (sortedEvents.length === 0) {
     return (
-      <div className="w-full py-16 text-center text-zinc-500 font-medium">
+      <div className="w-full py-16 text-center text-nz-muted font-medium">
         Belum ada event cheki.
       </div>
     )
@@ -460,20 +460,20 @@ const ChekiSection = ({
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           EVENT BAR: SATU BAR SELEBAR GRID (Tanggal + Info + Selector)
-          ───────────────────────────────────────────────────────────── */}
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
       {currentEvent && (
         <div ref={dropdownRef} className="relative w-full">
-          <div className="w-full bg-[#13121D] border border-[#272438] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-md">
+          <div className="w-full bg-nz-surface border border-nz-border rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-md">
             {/* Kiri & Tengah: Blok Tanggal + Info Event */}
             <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
               {/* Blok Tanggal (Angka Tanggal Besar, Bulan Singkat di Bawah) */}
               <div 
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#1E1C2E] border flex flex-col items-center justify-center shrink-0 shadow-inner"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-nz-hover border flex flex-col items-center justify-center shrink-0 shadow-inner"
                 style={{ borderColor: isSpecial ? `${themeColor}50` : '#272438' }}
               >
-                <span className="text-base sm:text-lg font-black text-white leading-none font-mono">
+                <span className="text-base sm:text-lg font-black text-nz-text leading-none font-mono">
                   {dateParts.day}
                 </span>
                 <span 
@@ -486,11 +486,11 @@ const ChekiSection = ({
 
               {/* Tengah: Nama Event + Baris Meta */}
               <div className="min-w-0">
-                <h3 className="text-base sm:text-lg font-black text-white truncate leading-snug">
+                <h3 className="text-base sm:text-lg font-black text-nz-text truncate leading-snug">
                   {currentEvent.nama}
                 </h3>
                 {metaParts.length > 0 && (
-                  <div className="flex items-center text-xs sm:text-[13px] text-zinc-300 font-medium flex-wrap gap-x-2 gap-y-0.5 mt-0.5">
+                  <div className="flex items-center text-xs sm:text-[13px] text-nz-text/80 font-medium flex-wrap gap-x-2 gap-y-0.5 mt-0.5">
                     {metaParts.map((part, index) => (
                       <React.Fragment key={index}>
                         {index > 0 && <span className="text-zinc-600">·</span>}
@@ -523,11 +523,11 @@ const ChekiSection = ({
                   <button
                     type="button"
                     onClick={() => setIsDropdownOpen(prev => !prev)}
-                    className="flex-1 sm:flex-initial flex items-center justify-between sm:justify-center gap-2 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-xl bg-[#1E1C2E] border border-[#272438] hover:border-white/20 text-xs font-bold text-zinc-300 hover:text-white transition-all cursor-pointer shadow-sm active:scale-[0.98]"
+                    className="flex-1 sm:flex-initial flex items-center justify-between sm:justify-center gap-2 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-xl bg-nz-hover border border-nz-border hover:border-nz-border text-xs font-bold text-nz-text/80 hover:text-nz-text transition-all cursor-pointer shadow-sm active:scale-[0.98]"
                     aria-label="Pilih Event Lain"
                   >
                     <span>Pilih Event Lain</span>
-                    <FaChevronDown className={`text-[10px] transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-white' : ''}`} />
+                    <FaChevronDown className={`text-[10px] transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-nz-text' : ''}`} />
                   </button>
                 )}
               </div>
@@ -538,9 +538,9 @@ const ChekiSection = ({
           {isDropdownOpen && sortedEvents.length > 1 && (
             <div
               role="listbox"
-              className="absolute z-40 top-full mt-2 left-0 right-0 bg-[#13121D] border border-[#272438] rounded-xl shadow-2xl p-1.5 max-h-64 overflow-y-auto space-y-1 backdrop-blur-md"
+              className="absolute z-40 top-full mt-2 left-0 right-0 bg-nz-surface border border-nz-border rounded-xl shadow-2xl p-1.5 max-h-64 overflow-y-auto space-y-1 backdrop-blur-md"
             >
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500 border-b border-[#272438]/80 mb-1">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-nz-muted border-b border-nz-border/80 mb-1">
                 Pilih Jadwal Event Lain
               </div>
               {sortedEvents.map((ev) => {
@@ -564,16 +564,16 @@ const ChekiSection = ({
                     }}
                     className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer text-left ${
                       isSelected
-                        ? 'bg-[#9D26FF]/20 text-white border border-[#9D26FF]/50'
-                        : 'hover:bg-white/5 text-zinc-300 hover:text-white border border-transparent'
+                        ? 'bg-nz-primary/20 text-nz-text border border-[#9D26FF]/50'
+                        : 'hover:bg-nz-hover/60 text-nz-text/80 hover:text-nz-text border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-mono font-bold text-xs text-zinc-300 shrink-0">
+                      <span className="font-mono font-bold text-xs text-nz-text/80 shrink-0">
                         {evDateParts.day} {evDateParts.month}
                       </span>
                       <span className="text-zinc-600">|</span>
-                      <span className="font-bold text-white truncate max-w-[150px] sm:max-w-[220px]">
+                      <span className="font-bold text-nz-text truncate max-w-[150px] sm:max-w-[220px]">
                         {ev.nama}
                       </span>
                       {isEvSpecial && (
@@ -593,14 +593,14 @@ const ChekiSection = ({
                     <div className="flex items-center gap-2 shrink-0">
                       {cartCount > 0 && (
                         <span 
-                          className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-mono font-black text-white shrink-0 shadow-sm"
+                          className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-mono font-black text-nz-text shrink-0 shadow-sm"
                           style={{ backgroundColor: evThemeColor }}
                           title={`${cartCount} item di keranjang`}
                         >
                           {cartCount}
                         </span>
                       )}
-                      {isSelected && <FaCheck className="text-[10px] text-[#9D26FF]" />}
+                      {isSelected && <FaCheck className="text-[10px] text-nz-primary" />}
                     </div>
                   </button>
                 )
@@ -610,12 +610,12 @@ const ChekiSection = ({
         </div>
       )}
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           GRID KARTU MEMBER (Produk Utama: 4 Kolom Desktop, 2 Mobile)
           Member yang tidak hadir di lineup tetap mengisi posisinya
-          ───────────────────────────────────────────────────────────── */}
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
       {members.length === 0 ? (
-        <div className="w-full py-12 text-center text-zinc-500 font-medium bg-[#13121D] border border-[#272438] rounded-2xl">
+        <div className="w-full py-12 text-center text-nz-muted font-medium bg-nz-surface border border-nz-border rounded-2xl">
           Belum ada member tersedia.
         </div>
       ) : (
@@ -664,9 +664,9 @@ const ChekiSection = ({
         </div>
       )}
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           GROUP CHEKI (Kartu Horizontal Selebar Grid di Bawah Member)
-          ───────────────────────────────────────────────────────────── */}
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
       {(() => {
         if (!currentEvent || groupMember?.hadir === false) return null
         const inCartGroup = cart?.find(

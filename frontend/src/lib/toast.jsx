@@ -59,11 +59,11 @@ const CustomToast = ({ message, type = 'info', customIcon, customColor }) => {
   const color = customColor || style.color
 
   return (
-    <div className="flex items-center gap-2.5 px-4 py-3.5 bg-[#13121D] border border-white/10 rounded-2xl shadow-xl w-[92vw] sm:w-auto sm:min-w-[280px] sm:max-w-[380px] mx-auto">
+    <div className="flex items-center gap-2.5 px-4 py-3 bg-nz-surface border border-nz-border rounded-2xl shadow-xl w-[92vw] sm:w-auto sm:min-w-[260px] sm:max-w-[380px] mx-auto">
       <span style={{ color }} className="text-[17px] shrink-0">
         {icon}
       </span>
-      <p className="text-[13px] font-normal text-[#f0efec] leading-snug truncate sm:whitespace-normal">
+      <p className="text-[13px] font-medium text-nz-text leading-snug truncate sm:whitespace-normal">
         {message}
       </p>
     </div>
@@ -72,7 +72,7 @@ const CustomToast = ({ message, type = 'info', customIcon, customColor }) => {
 
 const toastOptions = (id) => ({
   toastId: id,
-  position: 'bottom-center',
+  position: 'top-center',
   autoClose: 2200,
   className: '!bg-transparent !p-0 !shadow-none min-h-0',
   bodyClassName: '!p-0 !m-0',
@@ -108,9 +108,9 @@ export const showToast = {
   cart: (message, emoji = '🛒') => {
     const id = `cart-${message}`
     const content = (
-      <div className="flex items-center gap-2.5 px-4 py-3.5 bg-[#13121D] border border-white/10 rounded-2xl shadow-xl w-[92vw] sm:w-auto sm:min-w-[280px] sm:max-w-[380px] mx-auto">
+      <div className="flex items-center gap-2.5 px-4 py-3 bg-nz-surface border border-nz-border rounded-2xl shadow-xl w-[92vw] sm:w-auto sm:min-w-[260px] sm:max-w-[380px] mx-auto">
         <span className="text-[17px] shrink-0">{emoji}</span>
-        <p className="text-[13px] font-normal text-[#f0efec] leading-snug truncate sm:whitespace-normal">
+        <p className="text-[13px] font-medium text-nz-text leading-snug truncate sm:whitespace-normal">
           {message}
         </p>
       </div>

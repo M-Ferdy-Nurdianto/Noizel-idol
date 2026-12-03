@@ -3,7 +3,7 @@ import { FaDownload, FaTimes, FaEye, FaPlus, FaMinus, FaTrash, FaSave, FaMoneyBi
 import { showToast } from '../../../lib/toast'
 import api from '../../../lib/api'
 
-const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrderUpdated }) => {
+const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrderUpdated, onDeleteOrder }) => {
   const [editName, setEditName] = useState('')
   const [editPayment, setEditPayment] = useState('Cash')
   const [editItems, setEditItems] = useState([])
@@ -265,21 +265,21 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#13121D] border border-white/10 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar text-white">
-        <div className="p-5 border-b border-white/10 flex justify-between items-center bg-[#161f33] sticky top-0 z-10">
+      <div className="bg-nz-surface border border-nz-border rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar text-nz-text">
+        <div className="p-5 border-b border-nz-border flex justify-between items-center bg-nz-surface sticky top-0 z-10">
           <div className="flex items-center gap-3">
-            <h3 className="text-base md:text-lg font-bold text-white">
+            <h3 className="text-base md:text-lg font-bold text-nz-text">
               {order.is_ots ? 'Edit Order OTS' : 'Detail Order'}
             </h3>
             <button
               onClick={generateReceipt}
-              className="bg-[#9D26FF]/20 hover:bg-[#9D26FF]/30 text-[#9D26FF] border border-[#9D26FF]/30 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 transition-colors"
+              className="bg-nz-primary/20 hover:bg-nz-primary/30 text-nz-primary border border-[#9D26FF]/30 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 transition-colors"
               title="Download Nota"
             >
               <FaDownload /> Nota
             </button>
           </div>
-          <button onClick={onClose} className="text-zinc-400 hover:text-white text-lg transition-colors p-1">
+          <button onClick={onClose} className="text-nz-muted hover:text-nz-text text-lg transition-colors p-1">
             <FaTimes />
           </button>
         </div>
@@ -287,26 +287,26 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
         {order.is_ots ? (
           <form onSubmit={handleSaveOts} className="p-6 space-y-5">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 mb-1.5">Nama Pembeli</label>
+              <label className="block text-xs font-bold text-nz-text/80 mb-1.5">Nama Pembeli</label>
               <input
                 type="text"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 text-white text-sm rounded-xl focus:border-[#9D26FF] focus:outline-none"
+                className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border text-nz-text text-sm rounded-xl focus:border-[#9D26FF] focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-300 mb-1.5">Metode Pembayaran</label>
+              <label className="block text-xs font-bold text-nz-text/80 mb-1.5">Metode Pembayaran</label>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => setEditPayment('Cash')}
                   className={`py-2.5 px-3 rounded-xl font-bold text-xs border flex items-center justify-center gap-2 transition-all ${
                     editPayment === 'Cash'
-                      ? 'bg-[#9D26FF] text-white border-[#9D26FF]'
-                      : 'bg-[#1E1C2E] text-zinc-400 border-white/10 hover:border-white/20'
+                      ? 'bg-nz-primary text-white border-[#9D26FF]'
+                      : 'bg-nz-hover text-nz-muted border-nz-border hover:border-nz-border'
                   }`}
                 >
                   <FaMoneyBillWave /> Cash
@@ -316,8 +316,8 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                   onClick={() => setEditPayment('QR')}
                   className={`py-2.5 px-3 rounded-xl font-bold text-xs border flex items-center justify-center gap-2 transition-all ${
                     editPayment === 'QR'
-                      ? 'bg-[#9D26FF] text-white border-[#9D26FF]'
-                      : 'bg-[#1E1C2E] text-zinc-400 border-white/10 hover:border-white/20'
+                      ? 'bg-nz-primary text-white border-[#9D26FF]'
+                      : 'bg-nz-hover text-nz-muted border-nz-border hover:border-nz-border'
                   }`}
                 >
                   <FaQrcode /> QRIS
@@ -326,13 +326,13 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-300 mb-2">Item Pesanan</label>
+              <label className="block text-xs font-bold text-nz-text/80 mb-2">Item Pesanan</label>
               <div className="space-y-2">
                 {editItems.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between gap-2 bg-[#181625] border border-white/10 p-3 rounded-xl">
+                  <div key={idx} className="flex items-center justify-between gap-2 bg-nz-surface border border-nz-border p-3 rounded-xl">
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-white truncate">{item.item_name}</div>
-                      <div className="text-[11px] text-[#9D26FF] font-mono">
+                      <div className="text-xs font-bold text-nz-text truncate">{item.item_name}</div>
+                      <div className="text-[11px] text-nz-primary font-mono">
                         Rp {(Number(item.price) || 0).toLocaleString('id-ID')}
                       </div>
                     </div>
@@ -340,15 +340,15 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                       <button
                         type="button"
                         onClick={() => handleUpdateQty(idx, -1)}
-                        className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center"
+                        className="w-7 h-7 rounded-lg bg-nz-hover hover:bg-nz-hover text-nz-text/85 flex items-center justify-center"
                       >
                         <FaMinus className="text-[9px]" />
                       </button>
-                      <span className="text-xs font-bold text-white px-2 font-mono">{item.quantity}</span>
+                      <span className="text-xs font-bold text-nz-text px-2 font-mono">{item.quantity}</span>
                       <button
                         type="button"
                         onClick={() => handleUpdateQty(idx, 1)}
-                        className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center"
+                        className="w-7 h-7 rounded-lg bg-nz-hover hover:bg-nz-hover text-nz-text/85 flex items-center justify-center"
                       >
                         <FaPlus className="text-[9px]" />
                       </button>
@@ -368,47 +368,59 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="font-bold text-sm text-zinc-300">Total Harga:</span>
-              <span className="font-black text-2xl text-[#9D26FF]">
+            <div className="pt-4 border-t border-nz-border flex items-center justify-between">
+              <span className="font-bold text-sm text-nz-text/80">Total Harga:</span>
+              <span className="font-black text-2xl text-nz-primary">
                 Rp {editItems.reduce((sum, i) => sum + ((Number(i.price) || 0) * (i.quantity || 1)), 0).toLocaleString('id-ID')}
               </span>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-bold transition"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs font-bold transition disabled:opacity-50"
-              >
-                <FaSave /> {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+              {onDeleteOrder ? (
+                <button
+                  type="button"
+                  onClick={() => onDeleteOrder(order.id)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 dark:text-red-400 border border-red-500/20 text-xs font-bold transition"
+                >
+                  <FaTrash className="text-xs" /> Hapus Order
+                </button>
+              ) : <div />}
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover text-nz-text/80 text-xs font-bold transition"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-xs font-bold transition disabled:opacity-50"
+                >
+                  <FaSave /> {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
+                </button>
+              </div>
             </div>
           </form>
         ) : (
         <div className="p-6 space-y-5">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-[#161f33]/60 p-4 rounded-xl border border-white/5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-nz-surface p-4 rounded-xl border border-nz-border/60">
             <div>
-              <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Nama Lengkap</p>
-              <p className="font-bold text-white text-sm mt-0.5">{order.nama_lengkap}</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase tracking-wider">Nama Lengkap</p>
+              <p className="font-bold text-nz-text text-sm mt-0.5">{order.nama_lengkap}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">WhatsApp</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase tracking-wider">WhatsApp</p>
               <p className="font-bold text-[#00e5e5] text-sm mt-0.5">{order.whatsapp}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Instagram</p>
-              <p className="font-semibold text-zinc-300 text-sm mt-0.5">{order.instagram || '-'}</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase tracking-wider">Instagram</p>
+              <p className="font-semibold text-nz-text/80 text-sm mt-0.5">{order.instagram || '-'}</p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Tipe Order</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase tracking-wider">Tipe Order</p>
               <p className="font-semibold text-xs mt-0.5">
                 <span className={`px-2 py-0.5 rounded-md font-bold ${order.is_ots ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20'}`}>
                   {order.is_ots ? 'OTS' : 'Pre-Order'}
@@ -416,11 +428,11 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Metode Bayar</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase tracking-wider">Metode Bayar</p>
               <p className="font-semibold text-xs mt-0.5">
                 <span className={`px-2 py-0.5 rounded-md font-bold ${
                   order.is_ots
-                    ? (order.payment_proof_url === 'QR' ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'bg-[#24C6F5]/15 text-[#24C6F5] border border-[#24C6F5]/30')
+                    ? (order.payment_proof_url === 'QR' ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'bg-[#24C6F5]/15 text-nz-cyan border border-[#24C6F5]/30')
                     : (order.payment_method === 'qris' ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30')
                 }`}>
                   {order.is_ots
@@ -432,13 +444,13 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
           </div>
 
           <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-300 mb-3">Order Items</h4>
+            <h4 className="font-bold text-xs uppercase tracking-wider text-nz-text/80 mb-3">Order Items</h4>
             <div className="space-y-4">
               {itemsByEvent.map((group, gIdx) => (
-                <div key={gIdx} className="bg-[#181625] border border-white/10 rounded-xl p-3.5 space-y-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                <div key={gIdx} className="bg-nz-surface border border-nz-border rounded-xl p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between pb-2 border-b border-nz-border">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-nz-text">
                         {group.eventName}
                       </span>
                       {group.isSpecial && (
@@ -455,7 +467,7 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                       )}
                     </div>
                     {group.eventDate && (
-                      <span className="text-[11px] text-zinc-400 font-mono">
+                      <span className="text-[11px] text-nz-muted font-mono">
                         {group.eventDate}
                       </span>
                     )}
@@ -463,11 +475,11 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
 
                   <div className="space-y-2">
                     {group.items.map((item, index) => (
-                      <div key={index} className="flex justify-between items-center bg-[#12111A] border border-white/5 p-2.5 rounded-lg">
-                        <span className="text-xs font-medium text-zinc-200">
-                          {item.item_name} <span className="text-[#9D26FF] font-bold ml-1">x{item.quantity}</span>
+                      <div key={index} className="flex justify-between items-center bg-nz-surface border border-nz-border/60 p-2.5 rounded-lg">
+                        <span className="text-xs font-medium text-nz-text/85">
+                          {item.item_name} <span className="text-nz-primary font-bold ml-1">x{item.quantity}</span>
                         </span>
-                        <span className="font-bold text-[#9D26FF] text-xs font-mono">
+                        <span className="font-bold text-nz-primary text-xs font-mono">
                           Rp {((item.price || 0) * (item.quantity || 1)).toLocaleString('id-ID')}
                         </span>
                       </div>
@@ -476,16 +488,16 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
-              <span className="font-bold text-sm text-zinc-300">Total Harga:</span>
-              <span className="font-black text-2xl text-[#9D26FF]">
+            <div className="mt-4 pt-4 border-t border-nz-border flex justify-between items-center">
+              <span className="font-bold text-sm text-nz-text/80">Total Harga:</span>
+              <span className="font-black text-2xl text-nz-primary">
                 Rp {order.total_harga?.toLocaleString('id-ID')}
               </span>
             </div>
           </div>
 
           {order.catatan && (
-            <div className="border-t border-white/10 pt-4">
+            <div className="border-t border-nz-border pt-4">
               <h4 className="font-bold text-xs uppercase tracking-wider text-amber-400 mb-2">Catatan Order</h4>
               <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
                 <p className="text-xs text-amber-200 whitespace-pre-wrap">{order.catatan}</p>
@@ -494,8 +506,8 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
           )}
 
           {order.payment_proof_url && (
-            <div className="border-t border-white/10 pt-4">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-300 mb-3">Bukti Pembayaran</h4>
+            <div className="border-t border-nz-border pt-4">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-nz-text/80 mb-3">Bukti Pembayaran</h4>
               <a
                 href={order.payment_proof_url}
                 target="_blank"
@@ -505,7 +517,7 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                 <img
                   src={order.payment_proof_url}
                   alt="Payment Proof"
-                  className="w-full max-w-md mx-auto rounded-xl border border-white/10 shadow-xl hover:opacity-90 transition-opacity cursor-pointer max-h-80 object-contain bg-black/40"
+                  className="w-full max-w-md mx-auto rounded-xl border border-nz-border shadow-xl hover:opacity-90 transition-opacity cursor-pointer max-h-80 object-contain bg-black/40"
                 />
               </a>
               <div className="text-center mt-2">
@@ -518,6 +530,25 @@ const OrderDetailModal = ({ isOpen = false, order, events = [], onClose, onOrder
                   <FaEye /> Lihat Bukti Ukuran Penuh
                 </a>
               </div>
+            </div>
+          )}
+
+          {onDeleteOrder && (
+            <div className="border-t border-nz-border pt-4 flex items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onClick={() => onDeleteOrder(order.id)}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 dark:text-red-400 border border-red-500/20 text-xs font-bold transition"
+              >
+                <FaTrash className="text-xs" /> Hapus Order
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover text-nz-text/80 text-xs font-bold transition"
+              >
+                Tutup
+              </button>
             </div>
           )}
         </div>

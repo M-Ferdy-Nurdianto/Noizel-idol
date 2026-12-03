@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaYoutube, FaPlay, FaExternalLinkAlt, FaTimes } from 'react-icons/fa'
 
@@ -24,7 +24,7 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
   const [activeVideoModal, setActiveVideoModal] = useState(null)
 
   return (
-    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-[#272438]">
+    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
       {/* Section Header */}
       <div className="text-center mb-10 sm:mb-12">
         {customText.youtube_badge && (
@@ -32,7 +32,7 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
             {customText.youtube_badge}
           </p>
         )}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
           {(() => {
             const title = customText.youtube_title || 'OFFICIAL VIDEOS'
             const parts = title.trim().split(' ')
@@ -43,7 +43,7 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
             return title
           })()}
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-lg mx-auto">
+        <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
           {customText.youtube_subtitle || 'Tonton dokumentasi panggung, visualizer single, dan video musik resmi NOIZE.'}
         </p>
       </div>
@@ -57,13 +57,13 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
-            className="bg-[#13121D] rounded-2xl border border-[#272438] hover:border-[#FF0000] transition-all overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
+            className="bg-nz-surface rounded-2xl border border-nz-border hover:border-[#FF0000] transition-all overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
           >
             <div>
               {/* Thumbnail with Play Trigger */}
               <div 
                 onClick={() => setActiveVideoModal(video)}
-                className="relative aspect-video w-full bg-[#09090B] overflow-hidden cursor-pointer"
+                className="relative aspect-video w-full bg-nz-bg overflow-hidden cursor-pointer"
               >
                 <img 
                   src={video.thumbnail_url} 
@@ -75,27 +75,27 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
                     <FaPlay size={18} />
                   </span>
                 </div>
-                <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/80 text-white border border-white/10">
+                <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/80 text-nz-text border border-nz-border">
                   HD
                 </span>
               </div>
 
               {/* Info */}
               <div className="p-4 sm:p-5">
-                <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#FF0000] transition-colors line-clamp-2 mb-1">
+                <h3 className="text-sm sm:text-base font-bold text-nz-text group-hover:text-[#FF0000] transition-colors line-clamp-2 mb-1">
                   {video.title}
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider block">
+                <span className="text-[11px] font-mono text-nz-muted uppercase tracking-wider block">
                   YouTube ID: {video.video_id}
                 </span>
               </div>
             </div>
 
             {/* Action Bar */}
-            <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-2 border-t border-[#272438] flex items-center justify-between">
+            <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-2 border-t border-nz-border flex items-center justify-between">
               <button
                 onClick={() => setActiveVideoModal(video)}
-                className="text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                className="text-xs font-bold text-nz-text/80 hover:text-nz-text flex items-center gap-1.5 transition-colors"
               >
                 <FaPlay size={10} className="text-[#FF0000]" />
                 <span>Putar Video</span>
@@ -122,15 +122,15 @@ const YouTubeSection = ({ videos = [], customText = {} }) => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#13121D] border border-[#272438] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col"
+              className="bg-nz-surface border border-nz-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col"
             >
-              <div className="p-4 bg-[#09090B] border-b border-[#272438] flex items-center justify-between">
-                <span className="text-xs font-bold text-white truncate max-w-md">
+              <div className="p-4 bg-nz-bg border-b border-nz-border flex items-center justify-between">
+                <span className="text-xs font-bold text-nz-text truncate max-w-md">
                   {activeVideoModal.title}
                 </span>
                 <button
                   onClick={() => setActiveVideoModal(null)}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all"
+                  className="w-8 h-8 rounded-full bg-nz-hover/60 hover:bg-nz-hover text-nz-text flex items-center justify-center transition-all"
                 >
                   <FaTimes size={13} />
                 </button>

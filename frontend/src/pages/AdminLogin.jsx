@@ -9,7 +9,7 @@ import { touchAdminSession } from '../lib/authSession'
 const LOGIN_BG = 'A'
 
 // Flat SVG patterns (tanpa gradient)
-const PATTERN_WATERMARK_A = `url("data:image/svg+xml,%3Csvg width='240' height='120' viewBox='0 0 240 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='18' y='52' transform='rotate(-15 18 52)' fill='rgba(157,38,255,0.055)' font-family='sans-serif' font-weight='900' font-size='22' letter-spacing='4'%3ENOIZE%3C/text%3E%3Ctext x='132' y='44' transform='rotate(-15 132 44)' fill='rgba(36,198,245,0.045)' font-family='sans-serif' font-weight='900' font-size='18' letter-spacing='3'%3ENOIZE%3C/text%3E%3Ctext x='72' y='104' transform='rotate(-15 72 104)' fill='rgba(157,38,255,0.045)' font-family='sans-serif' font-weight='900' font-size='20' letter-spacing='4'%3ENOIZE%3C/text%3E%3Ctext x='180' y='98' transform='rotate(-15 180 98)' fill='rgba(255,255,255,0.04)' font-family='sans-serif' font-weight='900' font-size='16' letter-spacing='3'%3ENOIZE%3C/text%3E%3C/svg%3E")`
+const PATTERN_WATERMARK_A = `url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='28' x2='28' y2='0' stroke='rgba(255,255,255,0.04)' stroke-width='1.2'/%3E%3C/svg%3E")`
 
 const PATTERN_DIAGONAL_B = `url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='28' x2='28' y2='0' stroke='rgba(255,255,255,0.035)' stroke-width='1'/%3E%3C/svg%3E")`
 
@@ -18,16 +18,16 @@ const PATTERN_DOTS_SUBTLE = `url("data:image/svg+xml,%3Csvg width='24' height='2
 const PATTERN_SCANLINES_E = `url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='4' height='1' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E")`
 
 const EQ_BARS = [
-  { h: '28%', color: 'bg-[#9D26FF]/20', delay: '0s', dur: '2.1s' },
+  { h: '28%', color: 'bg-nz-primary/20', delay: '0s', dur: '2.1s' },
   { h: '52%', color: 'bg-[#FF1CE3]/15', delay: '0.3s', dur: '1.8s' },
   { h: '38%', color: 'bg-[#24C6F5]/20', delay: '0.6s', dur: '2.4s' },
-  { h: '70%', color: 'bg-[#9D26FF]/20', delay: '0.15s', dur: '1.9s' },
+  { h: '70%', color: 'bg-nz-primary/20', delay: '0.15s', dur: '1.9s' },
   { h: '44%', color: 'bg-[#24C6F5]/15', delay: '0.45s', dur: '2.3s' },
   { h: '64%', color: 'bg-[#FF1CE3]/20', delay: '0.8s', dur: '2.0s' },
-  { h: '32%', color: 'bg-[#9D26FF]/15', delay: '0.25s', dur: '2.5s' },
+  { h: '32%', color: 'bg-nz-primary/15', delay: '0.25s', dur: '2.5s' },
   { h: '58%', color: 'bg-[#24C6F5]/20', delay: '0.55s', dur: '1.7s' },
   { h: '40%', color: 'bg-[#FF1CE3]/15', delay: '0.9s', dur: '2.2s' },
-  { h: '74%', color: 'bg-[#9D26FF]/20', delay: '0.1s', dur: '2.0s' },
+  { h: '74%', color: 'bg-nz-primary/20', delay: '0.1s', dur: '2.0s' },
   { h: '48%', color: 'bg-[#24C6F5]/15', delay: '0.7s', dur: '2.3s' },
   { h: '34%', color: 'bg-[#FF1CE3]/20', delay: '0.4s', dur: '1.9s' },
 ]
@@ -38,7 +38,7 @@ const LeftPanelBackground = ({ variant }) => {
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: PATTERN_WATERMARK_A, backgroundRepeat: 'repeat', backgroundSize: '240px 120px' }}
+        style={{ backgroundImage: PATTERN_WATERMARK_A, backgroundRepeat: 'repeat', backgroundSize: '28px 28px' }}
       />
     )
   }
@@ -155,17 +155,8 @@ const AdminLogin = () => {
   useEffect(() => {
     const prevTitle = document.title
     document.title = 'Admin | NOIZE'
-    document.documentElement.classList.add('dark')
-    document.body.classList.add('dark-theme')
     return () => {
       document.title = prevTitle
-      const savedTheme = localStorage.getItem('noize-theme')
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark')
-        document.documentElement.classList.add('light')
-        document.body.classList.remove('dark-theme')
-        document.body.classList.add('light-theme')
-      }
     }
   }, [])
 
@@ -254,7 +245,7 @@ const AdminLogin = () => {
             <div className="text-xl md:text-4xl font-black tracking-tight uppercase text-white leading-none">
               NOIZE
             </div>
-            <div className="text-[10px] md:text-xs font-bold text-[#9D26FF] uppercase tracking-[0.35em] mt-1 md:mt-2.5">
+            <div className="text-[10px] md:text-xs font-bold text-nz-primary uppercase tracking-[0.35em] mt-1 md:mt-2.5">
               ADMIN
             </div>
           </div>
@@ -263,7 +254,7 @@ const AdminLogin = () => {
         {/* State setelah login berhasil: morph menjadi Sidebar Admin (w-64) */}
         <div
           aria-hidden={!loginSuccess}
-          className={`hidden md:flex absolute inset-0 z-20 bg-[#09090B] p-6 flex-col justify-between transition-opacity duration-300 delay-150 motion-reduce:transition-none ${
+          className={`hidden md:flex absolute inset-0 z-20 bg-nz-bg p-6 flex-col justify-between transition-opacity duration-300 delay-150 motion-reduce:transition-none ${
             loginSuccess ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
@@ -272,15 +263,15 @@ const AdminLogin = () => {
               <img src={getAssetPath('/noize-logo.png')} alt="" className="w-8 h-8 object-contain" />
               <div>
                 <div className="text-xl font-black text-white tracking-tight uppercase">
-                  NOI<span className="text-[#9D26FF]">ZE</span>
+                  NOI<span className="text-nz-primary">ZE</span>
                 </div>
-                <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5">
+                <div className="text-[10px] font-bold text-nz-muted uppercase tracking-widest mt-0.5">
                   ADMIN
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <div className="h-11 rounded-xl bg-[#9D26FF]" />
+              <div className="h-11 rounded-xl bg-nz-primary" />
               <div className="h-11 rounded-xl bg-white/[0.04]" />
               <div className="h-11 rounded-xl bg-white/[0.04]" />
               <div className="h-11 rounded-xl bg-white/[0.04]" />
@@ -312,7 +303,7 @@ const AdminLogin = () => {
             <div className="relative">
               <FaUser
                 aria-hidden="true"
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm pointer-events-none"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-nz-muted text-sm pointer-events-none"
               />
               <input
                 type="text"
@@ -322,7 +313,7 @@ const AdminLogin = () => {
                   setFormData({ ...formData, username: e.target.value })
                   if (errorMsg) setErrorMsg('')
                 }}
-                className="w-full pl-11 pr-4 py-3.5 bg-[#0a0a0f] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-sm transition-all duration-200 focus:outline-none focus:border-[#9D26FF] focus:ring-2 focus:ring-[#9D26FF]/30"
+                className="w-full pl-11 pr-4 py-3.5 bg-[#0a0a0f] border border-nz-border text-white rounded-xl placeholder-zinc-500 text-sm transition-all duration-200 focus:outline-none focus:border-[#9D26FF] focus:ring-2 focus:ring-[#9D26FF]/30"
                 placeholder="Username"
                 autoComplete="username"
                 required
@@ -332,7 +323,7 @@ const AdminLogin = () => {
             <div className="relative">
               <FaLock
                 aria-hidden="true"
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm pointer-events-none"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-nz-muted text-sm pointer-events-none"
               />
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -342,7 +333,7 @@ const AdminLogin = () => {
                   setFormData({ ...formData, password: e.target.value })
                   if (errorMsg) setErrorMsg('')
                 }}
-                className="w-full pl-11 pr-12 py-3.5 bg-[#0a0a0f] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-sm transition-all duration-200 focus:outline-none focus:border-[#9D26FF] focus:ring-2 focus:ring-[#9D26FF]/30"
+                className="w-full pl-11 pr-12 py-3.5 bg-[#0a0a0f] border border-nz-border text-white rounded-xl placeholder-zinc-500 text-sm transition-all duration-200 focus:outline-none focus:border-[#9D26FF] focus:ring-2 focus:ring-[#9D26FF]/30"
                 placeholder="Password"
                 autoComplete="current-password"
                 required
@@ -351,7 +342,7 @@ const AdminLogin = () => {
                 type="button"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors p-1 focus:outline-none focus:text-[#9D26FF]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-nz-muted hover:text-nz-text transition-colors p-1 focus:outline-none focus:text-nz-primary"
                 tabIndex={-1}
               >
                 {showPassword ? <FaEyeSlash className="text-base" /> : <FaEye className="text-base" />}
@@ -371,7 +362,7 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#9D26FF] hover:bg-[#AA42FF] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_6px_0_rgba(74,14,128,0.55)] flex justify-center items-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+              className="w-full bg-nz-primary hover:bg-[#AA42FF] text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_6px_0_rgba(74,14,128,0.55)] flex justify-center items-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             >
               {loading ? (
                 <>
@@ -388,7 +379,7 @@ const AdminLogin = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="group text-zinc-400 hover:text-white font-medium text-xs transition-colors inline-flex items-center gap-2 focus:outline-none focus:text-white"
+              className="group text-nz-muted hover:text-nz-text font-medium text-xs transition-colors inline-flex items-center gap-2 focus:outline-none focus:text-nz-text"
             >
               <FaArrowLeft className="text-[10px] transition-transform duration-200 group-hover:-translate-x-1" />
               <span>Ke website</span>

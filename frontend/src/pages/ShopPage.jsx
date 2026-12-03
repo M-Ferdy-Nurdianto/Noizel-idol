@@ -478,12 +478,12 @@ const ShopPage = () => {
   const isSpecialEvent = Boolean(activeEvent?.is_special || activeEvent?.type === 'special' || activeEvent?.theme_name)
   const themeColor = isSpecialEvent ? (activeEvent?.theme_color || '#FF6B9D') : '#9D26FF'
 
-  const mainPadding = step === 1 ? 'pb-36 sm:pb-44' : 'pb-8 lg:pb-16'
+  const mainPadding = step === 1 ? 'pb-28 lg:pb-36' : 'pb-8 lg:pb-16'
 
   return (
     <div
-      className={`min-h-screen text-white transition-colors duration-500 relative ${
-        activeTab === 'merch' ? 'bg-[#070B14]' : 'bg-[#0D0814]'
+      className={`min-h-screen text-nz-text transition-colors duration-500 relative bg-nz-bg ${
+        activeTab === 'merch' ? 'dark:bg-[#070B14]' : 'dark:bg-[#0D0814]'
       }`}
     >
       {/* Tab-specific Backgrounds (Pure CSS, respects reduced motion) */}
@@ -521,27 +521,27 @@ const ShopPage = () => {
       <main className={`relative z-10 pt-28 sm:pt-32 ${mainPadding} max-w-6xl mx-auto px-4 sm:px-6`}>
         {step === 1 ? (
           <div>
-            {/* ─────────────────────────────────────────────────────────────
+            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
                 HEADER HALAMAN: Judul Dua Warna + Switcher
-                ───────────────────────────────────────────────────────────── */}
+                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
             <div className="flex flex-col items-center text-center mb-6 sm:mb-7">
               {/* Judul besar dua warna: NOIZE putih + CHEKI ungu / MERCH cyan */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase mb-4 leading-none">
-                <span className="text-white">NOIZE</span>{' '}
-                <span className={activeTab === 'merch' ? 'text-[#24C6F5]' : 'text-[#9D26FF]'}>
+                <span className="text-nz-text">NOIZE</span>{' '}
+                <span className={activeTab === 'merch' ? 'text-nz-cyan' : 'text-nz-primary'}>
                   {activeTab === 'merch' ? 'MERCH' : 'CHEKI'}
                 </span>
               </h1>
 
               {/* 3. Switcher tab (CHEKI | MERCH) di bawah judul (tinggi ~48px) */}
-              <div className="inline-flex h-12 p-1 rounded-2xl bg-[#13121D]/90 backdrop-blur-xl border border-[#272438] shadow-lg">
+              <div className="inline-flex h-12 p-1 rounded-2xl bg-nz-surface/90 backdrop-blur-xl border border-nz-border shadow-lg">
                 <button
                   type="button"
                   onClick={() => handleTabChange('cheki')}
                   className={`px-7 sm:px-9 h-full rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center ${
                     activeTab === 'cheki'
-                      ? 'bg-[#9D26FF]/25 text-white border border-[#9D26FF]/50 shadow-sm'
-                      : 'text-zinc-400 hover:text-white border border-transparent'
+                      ? 'bg-nz-primary/25 text-nz-primary dark:text-white border border-[#9D26FF]/50 shadow-sm'
+                      : 'text-nz-muted hover:text-nz-text border border-transparent'
                   }`}
                 >
                   Cheki
@@ -551,8 +551,8 @@ const ShopPage = () => {
                   onClick={() => handleTabChange('merch')}
                   className={`px-7 sm:px-9 h-full rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center ${
                     activeTab === 'merch'
-                      ? 'bg-[#24C6F5]/20 text-[#24C6F5] border border-[#24C6F5]/40 shadow-sm'
-                      : 'text-zinc-400 hover:text-white border border-transparent'
+                      ? 'bg-[#24C6F5]/20 text-nz-cyan border border-[#24C6F5]/40 shadow-sm'
+                      : 'text-nz-muted hover:text-nz-text border border-transparent'
                   }`}
                 >
                   Merch
@@ -560,9 +560,9 @@ const ShopPage = () => {
               </div>
             </div>
 
-            {/* ─────────────────────────────────────────────────────────────
+            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
                 MAIN CONTENT GRID (Cheki / Merch)
-                ───────────────────────────────────────────────────────────── */}
+                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
             <div className="w-full">
               <AnimatePresence mode="wait">
                 {activeTab === 'merch' ? (
@@ -609,54 +609,78 @@ const ShopPage = () => {
               </AnimatePresence>
             </div>
 
-            {/* ─────────────────────────────────────────────────────────────
+            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
                 FLOATING BOTTOM CART BAR (Tengah Bawah Layar, Jelas & Berisi)
-                ───────────────────────────────────────────────────────────── */}
+                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
             <AnimatePresence>
               {(cartHook.cart.length > 0 || cartHook.merchCart.length > 0) && (
-                <motion.div
-                  initial={{ y: 50, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 50, opacity: 0 }}
-                  className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-lg"
-                >
-                  <div
-                    onClick={() => setIsCartDrawerOpen(prev => !prev)}
-                    className="p-3 sm:p-3.5 rounded-2xl bg-[#13121D]/95 border border-[#9D26FF]/40 text-white shadow-[0_15px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl flex items-center justify-between gap-3 hover:border-[#9D26FF] transition-all cursor-pointer ring-1 ring-white/10"
+                <>
+                  {/* Desktop: Floating Bottom Center Bar */}
+                  <motion.div
+                    initial={{ y: 50, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 50, opacity: 0 }}
+                    className="hidden lg:flex fixed bottom-5 inset-x-0 z-40 justify-center px-4 pointer-events-none"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#9D26FF] flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(157,38,255,0.5)] shrink-0">
-                        <FaShoppingCart />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-[13px] text-zinc-300 font-bold block leading-tight truncate">
-                          {cartHook.cart.length + cartHook.merchCart.length} Item di Keranjang
-                        </span>
-                        <span className="text-sm sm:text-base font-black text-white block leading-tight mt-0.5">
-                          IDR {(cartHook.totalHarga + cartHook.totalMerchHarga).toLocaleString('id-ID')}
-                        </span>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setIsCartDrawerOpen(prev => !prev)
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shrink-0 cursor-pointer"
+                    <div
+                      onClick={() => setIsCartDrawerOpen(prev => !prev)}
+                      className="pointer-events-auto w-full max-w-lg p-3.5 rounded-2xl bg-nz-surface border border-[#9D26FF]/40 text-nz-text shadow-xl dark:shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3 hover:border-[#9D26FF] transition-all cursor-pointer ring-1 ring-nz-border"
                     >
-                      <span>Lihat Keranjang</span>
-                      <FaChevronRight className="text-[10px]" />
-                    </button>
-                  </div>
-                </motion.div>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-nz-primary flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(157,38,255,0.5)] shrink-0">
+                          <FaShoppingCart />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-[13px] text-nz-text/80 font-bold block leading-tight truncate">
+                            {cartHook.cart.length + cartHook.merchCart.length} Item di Keranjang
+                          </span>
+                          <span className="text-base font-black text-nz-text block leading-tight mt-0.5">
+                            IDR {(cartHook.totalHarga + cartHook.totalMerchHarga).toLocaleString('id-ID')}
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setIsCartDrawerOpen(prev => !prev)
+                        }}
+                        className="px-4 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shrink-0 cursor-pointer"
+                      >
+                        <span>Lihat Keranjang</span>
+                        <FaChevronRight className="text-[10px]" />
+                      </button>
+                    </div>
+                  </motion.div>
+
+                  {/* Mobile: Compact Mini Pill di Pojok Kanan Bawah */}
+                  <motion.button
+                    type="button"
+                    initial={{ scale: 0.85, opacity: 0, y: 16 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.85, opacity: 0, y: 16 }}
+                    onClick={() => setIsCartDrawerOpen(prev => !prev)}
+                    className="lg:hidden fixed bottom-24 right-4 z-40 flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full bg-nz-surface border border-[#9D26FF]/50 text-nz-text shadow-xl dark:shadow-[0_10px_28px_rgba(0,0,0,0.75)] active:scale-95 transition-transform"
+                  >
+                    <span className="relative w-8 h-8 rounded-full bg-nz-primary flex items-center justify-center text-white text-xs shrink-0">
+                      <FaShoppingCart />
+                      <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center">
+                        {cartHook.cart.length + cartHook.merchCart.length}
+                      </span>
+                    </span>
+                    <span className="text-xs font-black tracking-tight">
+                      IDR {(cartHook.totalHarga + cartHook.totalMerchHarga).toLocaleString('id-ID')}
+                    </span>
+                    <FaChevronRight className="text-[10px] text-nz-primary" />
+                  </motion.button>
+                </>
               )}
             </AnimatePresence>
 
-            {/* ─────────────────────────────────────────────────────────────
+            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
                 SLIDE-OVER CART DRAWER
-                ───────────────────────────────────────────────────────────── */}
+                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
             <CartDrawer
               isOpen={isCartDrawerOpen}
               onClose={() => setIsCartDrawerOpen(false)}

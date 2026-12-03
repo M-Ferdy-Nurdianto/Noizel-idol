@@ -524,19 +524,19 @@ const MembersTab = ({ members = [], onRefresh }) => {
   // =========================================================
   if (viewMode === 'editor') {
     return (
-      <div className="space-y-6 animate-fade-in text-white pb-16">
+      <div className="space-y-6 animate-fade-in text-nz-text pb-16">
         {/* Full Page Navigation Header */}
-        <div className="bg-[#13121D] border border-white/10 p-4 md:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+        <div className="bg-nz-surface border border-nz-border p-4 md:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handleCloseEditor}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold transition"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-text/80 hover:text-nz-text text-xs font-bold transition"
             >
               <FaArrowLeft /> Kembali ke Daftar Member
             </button>
 
-            <div className="h-6 w-px bg-white/10 hidden md:block" />
+            <div className="h-6 w-px bg-nz-hover hidden md:block" />
 
             <div className="flex items-center gap-2.5">
               <div
@@ -544,10 +544,10 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 style={{ backgroundColor: formData.color }}
               />
               <div>
-                <h2 className="text-base md:text-xl font-black uppercase tracking-tight text-white flex items-center gap-2">
+                <h2 className="text-base md:text-xl font-black uppercase tracking-tight text-nz-text flex items-center gap-2">
                   {isEditing ? (isGroup ? 'Edit Profil & Banner Grup' : `Edit Member: ${editingMember.nama_panggung}`) : 'Tambah Member Baru'}
                 </h2>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-nz-muted">
                   {isGroup ? 'Pengaturan visual banner utama & paket Cheki grup' : 'Pengaturan profil, foto, dan identitas idol'}
                 </p>
               </div>
@@ -559,7 +559,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
               type="button"
               onClick={handleCloseEditor}
               disabled={saving}
-              className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold transition"
+              className="px-4 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-text/80 hover:text-nz-text text-xs font-bold transition"
             >
               Batal
             </button>
@@ -567,7 +567,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
               type="button"
               onClick={handleSaveMember}
               disabled={saving}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
             >
               <FaSave /> {saving ? 'Menyimpan...' : (isEditing ? 'Simpan Perubahan' : 'Tambah Member')}
             </button>
@@ -575,10 +575,10 @@ const MembersTab = ({ members = [], onRefresh }) => {
         </div>
 
         {isGroup && (
-          <div className="bg-[#24C6F5]/10 border border-[#24C6F5]/30 rounded-2xl p-4 flex items-start gap-3 text-[#24C6F5] text-xs">
-            <FaInfoCircle className="mt-0.5 text-base shrink-0 text-[#24C6F5]" />
+          <div className="bg-[#24C6F5]/10 border border-[#24C6F5]/30 rounded-2xl p-4 flex items-start gap-3 text-nz-cyan text-xs">
+            <FaInfoCircle className="mt-0.5 text-base shrink-0 text-nz-cyan" />
             <div>
-              <span className="font-bold block text-sm text-[#24C6F5] mb-0.5">Mode Pengaturan Entitas Grup (Noize)</span>
+              <span className="font-bold block text-sm text-nz-cyan mb-0.5">Mode Pengaturan Entitas Grup (Noize)</span>
               Foto profil ini digunakan sebagai <strong>Banner Utama</strong> di halaman Member publik (*Meet The Members*) dan foto Cheki Group di halaman Shop.
             </div>
           </div>
@@ -589,12 +589,12 @@ const MembersTab = ({ members = [], onRefresh }) => {
           {/* Left Column: Visual Assets (Avatar / Banner, Shop / Portrait, Color) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Foto Utama Card */}
-            <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
+            <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                <label className="text-xs font-bold text-nz-text/80 uppercase tracking-wider">
                   Foto {isGroup ? 'Grup Landscape (16:9)' : 'Profil Member'}
                 </label>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#24C6F5]/10 text-[#24C6F5] border border-[#24C6F5]/20">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#24C6F5]/10 text-nz-cyan border border-[#24C6F5]/20">
                   {isGroup ? '1200 × 675 px (16:9)' : '800 × 800 px (1:1)'}
                 </span>
               </div>
@@ -606,8 +606,8 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); const f = e.dataTransfer?.files?.[0]; if (f) handleAvatarChange(f); }}
                 className={`flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl border-2 transition-all ${
                   dragTarget === 'avatar'
-                    ? 'border-[#9D26FF] bg-[#9D26FF]/20 shadow-[0_0_25px_rgba(157,38,255,0.4)] ring-2 ring-[#9D26FF]'
-                    : 'bg-[#1E1C2E] border-white/5'
+                    ? 'border-[#9D26FF] bg-nz-primary/20 shadow-[0_0_25px_rgba(157,38,255,0.4)] ring-2 ring-[#9D26FF]'
+                    : 'bg-nz-hover border-nz-border/60'
                 }`}
               >
                 <div
@@ -630,23 +630,23 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       }}
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-zinc-500 p-2 text-center">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-nz-muted p-2 text-center">
                       <FaCamera className="text-3xl mb-1" />
                       <span className="text-[10px]">Pilih Foto</span>
                     </div>
                   )}
                   <div className={`absolute inset-0 bg-black/60 flex items-center justify-center transition-opacity text-white text-xs font-semibold gap-1.5 ${
-                    dragTarget === 'avatar' ? 'opacity-100 bg-[#9D26FF]/60' : 'opacity-0 group-hover:opacity-100'
+                    dragTarget === 'avatar' ? 'opacity-100 bg-nz-primary/60' : 'opacity-0 group-hover:opacity-100'
                   }`}>
                     <FaUpload className={dragTarget === 'avatar' ? 'animate-bounce' : ''} /> {dragTarget === 'avatar' ? 'Lepaskan Foto' : 'Ganti Foto'}
                   </div>
                 </div>
 
                 <div className="space-y-2 text-center sm:text-left">
-                  <p className="text-xs text-zinc-300 font-medium">
+                  <p className="text-xs text-nz-text/80 font-medium">
                     {avatarFile ? avatarFile.name : (formData.image_url ? (isGroup ? 'Foto banner landscape aktif' : 'Foto profil aktif') : 'Belum ada foto yang dipilih')}
                   </p>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-nz-muted">
                     {isGroup 
                       ? 'Banner Utama Meet The Members & Tiket Cheki Group Landscape di /shop. Otomatis WebP 16:9.' 
                       : 'Format JPG, PNG, WEBP. Drag & drop atau klik untuk upload. Otomatis WebP 800×800 px.'}
@@ -661,7 +661,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   <button
                     type="button"
                     onClick={() => avatarInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-bold text-white transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nz-hover hover:bg-nz-border/50 border border-nz-border text-xs font-bold text-nz-text transition"
                   >
                     <FaUpload /> {isGroup ? 'Unggah Foto Landscape' : 'Unggah Foto Baru'}
                   </button>
@@ -670,9 +670,9 @@ const MembersTab = ({ members = [], onRefresh }) => {
             </div>
 
             {/* Foto Kedua: Foto Tiket Cheki Shop / Arsip Portrait Group */}
-            <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
+            <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                <label className="text-xs font-bold text-nz-text/80 uppercase tracking-wider">
                   {isGroup ? 'Foto Grup Portrait (3:4)' : 'Foto Pajangan Shop (Tiket Cheki)'}
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -693,7 +693,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 className={`flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl border-2 transition-all ${
                   dragTarget === 'shopAvatar'
                     ? 'border-[#24C6F5] bg-[#24C6F5]/20 shadow-[0_0_25px_rgba(36,198,245,0.4)] ring-2 ring-[#24C6F5]'
-                    : 'bg-[#1E1C2E] border-white/5'
+                    : 'bg-nz-hover border-nz-border/60'
                 }`}
               >
                 <div
@@ -714,8 +714,8 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       }}
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-zinc-500 p-2 text-center">
-                      <FaCamera className="text-3xl mb-1 text-[#24C6F5]/60" />
+                    <div className="w-full h-full flex flex-col items-center justify-center text-nz-muted p-2 text-center">
+                      <FaCamera className="text-3xl mb-1 text-nz-cyan/60" />
                       <span className="text-[10px]">Pilih Foto</span>
                     </div>
                   )}
@@ -724,16 +724,16 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   }`}>
                     <FaUpload className={dragTarget === 'shopAvatar' ? 'animate-bounce' : ''} /> {dragTarget === 'shopAvatar' ? 'Lepaskan Foto' : 'Ganti Foto'}
                   </div>
-                  <span className="absolute bottom-1 right-1 px-1.5 py-0.5 bg-black/80 text-[#24C6F5] rounded text-[9px] font-bold">
+                  <span className="absolute bottom-1 right-1 px-1.5 py-0.5 bg-black/80 text-nz-cyan rounded text-[9px] font-bold">
                     {isGroup ? 'PORTRAIT' : 'Tiket Cheki'}
                   </span>
                 </div>
 
                 <div className="space-y-2 text-center sm:text-left">
-                  <p className="text-xs text-zinc-300 font-medium">
+                  <p className="text-xs text-nz-text/80 font-medium">
                     {shopAvatarFile ? shopAvatarFile.name : (formData.shop_image_url ? (isGroup ? 'Foto portrait grup aktif' : 'Foto tiket shop aktif') : 'Belum ada foto')}
                   </p>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-nz-muted">
                     {isGroup
                       ? 'Arsip foto grup vertikal/portrait (3:4) untuk poster, promo medsos, atau kebutuhan grafis tegak.'
                       : 'Foto idol vertikal untuk kartu Tiket Cheki 2-Shot di /shop. Drag & drop atau klik untuk upload. Otomatis crop 3:4.'}
@@ -748,7 +748,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   <button
                     type="button"
                     onClick={() => shopAvatarInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#24C6F5]/20 hover:bg-[#24C6F5]/30 border border-[#24C6F5]/40 text-xs font-bold text-[#24C6F5] transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#24C6F5]/20 hover:bg-[#24C6F5]/30 border border-[#24C6F5]/40 text-xs font-bold text-nz-cyan transition"
                   >
                     <FaUpload /> {isGroup ? 'Unggah Foto Portrait' : 'Unggah Foto Shop Baru'}
                   </button>
@@ -761,14 +761,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
           {isGroup ? (
             <div className="lg:col-span-7 space-y-6">
               {/* Card 1: Fitur On/Off Cheki Group di Shop */}
-              <div className="bg-[#13121D] border border-[#9D26FF]/30 rounded-2xl p-5 shadow-lg space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/5">
+              <div className="bg-nz-surface border border-[#9D26FF]/30 rounded-2xl p-5 shadow-lg space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-nz-border/60">
                   <div>
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <FaUsers className="text-[#9D26FF]" />
+                    <h3 className="text-xs font-bold text-nz-text uppercase tracking-wider flex items-center gap-2">
+                      <FaUsers className="text-nz-primary" />
                       Fitur Cheki Group di Toko (/shop)
                     </h3>
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                    <p className="text-[11px] text-nz-muted mt-0.5">
                       Kontrol kemunculan kartu Cheki Group (All Members) di halaman Shop
                     </p>
                   </div>
@@ -777,7 +777,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       type="button"
                       onClick={() => setFormData({ ...formData, hadir: !formData.hadir })}
                       className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        formData.hadir ? 'bg-[#9D26FF]' : 'bg-zinc-700'
+                        formData.hadir ? 'bg-nz-primary' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -791,8 +791,8 @@ const MembersTab = ({ members = [], onRefresh }) => {
 
                 <div className={`p-4 rounded-xl border transition-all ${
                   formData.hadir 
-                    ? 'bg-[#9D26FF]/10 border-[#9D26FF]/40 text-white' 
-                    : 'bg-zinc-800/30 border-white/5 text-zinc-400'
+                    ? 'bg-nz-primary/10 border-[#9D26FF]/40 text-nz-text' 
+                    : 'bg-nz-hover/30 border-nz-border/60 text-nz-muted'
                 }`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
@@ -801,7 +801,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                         <span className="font-bold text-xs block">
                           {formData.hadir ? 'CHEKI GROUP DIAKTIFKAN' : 'CHEKI GROUP DINONAKTIFKAN'}
                         </span>
-                        <span className="text-[11px] text-zinc-400">
+                        <span className="text-[11px] text-nz-muted">
                           {formData.hadir 
                             ? 'Kartu Cheki Group tampil dan bisa dipesan di halaman /shop pada setiap event' 
                             : 'Kartu Cheki Group disembunyikan dari halaman /shop'}
@@ -811,7 +811,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black tracking-wider uppercase border shrink-0 ${
                       formData.hadir 
                         ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20' 
-                        : 'bg-zinc-700/40 text-zinc-400 border-zinc-600'
+                        : 'bg-nz-hover/40 text-nz-muted border-zinc-600'
                     }`}>
                       {formData.hadir ? 'ON' : 'OFF'}
                     </span>
@@ -820,23 +820,23 @@ const MembersTab = ({ members = [], onRefresh }) => {
               </div>
 
               {/* Card 2: Informasi Grup NOIZE */}
-              <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider pb-2 border-b border-white/5">
+              <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
+                <h3 className="text-xs font-bold text-nz-text/80 uppercase tracking-wider pb-2 border-b border-nz-border/60">
                   Informasi Grup NOIZE
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-muted uppercase tracking-wider mb-1.5">
                       Nama Panggung / Entitas
                     </label>
-                    <div className="flex items-center px-4 py-2.5 bg-[#1E1C2E]/70 border border-white/10 text-zinc-200 rounded-xl text-xs font-bold select-none">
+                    <div className="flex items-center px-4 py-2.5 bg-nz-hover/70 border border-nz-border text-nz-text/85 rounded-xl text-xs font-bold select-none">
                       <span>NOIZE</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                       Tagline / Catchphrase (Opsional)
                     </label>
                     <input
@@ -844,14 +844,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       value={formData.tagline}
                       onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
                       placeholder="Contoh: Music Project"
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
                     />
-                    <span className="text-[10px] text-zinc-500 mt-1 block">Boleh dikosongkan. Jika kosong, tampil bersih tanpa tagline.</span>
+                    <span className="text-[10px] text-nz-muted mt-1 block">Boleh dikosongkan. Jika kosong, tampil bersih tanpa tagline.</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                     Instagram Resmi Grup
                   </label>
                   <div className="relative flex items-center">
@@ -877,7 +877,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                         }
                       }}
                       placeholder="@username atau tempel link IG"
-                      className="w-full pl-9 pr-9 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] transition"
+                      className="w-full pl-9 pr-9 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] transition"
                     />
                     {parseInstagram(formData.instagram).isValid && (
                       <a
@@ -885,13 +885,13 @@ const MembersTab = ({ members = [], onRefresh }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Buka profil Instagram"
-                        className="absolute right-2.5 w-6 h-6 rounded-lg bg-white/5 hover:bg-[#24C6F5]/20 text-zinc-400 hover:text-[#24C6F5] flex items-center justify-center text-xs transition"
+                        className="absolute right-2.5 w-6 h-6 rounded-lg bg-nz-hover/60 hover:bg-[#24C6F5]/20 text-nz-muted hover:text-nz-cyan flex items-center justify-center text-xs transition"
                       >
                         ↗
                       </a>
                     )}
                   </div>
-                  <span className="text-[10px] text-zinc-500 mt-1 block">
+                  <span className="text-[10px] text-nz-muted mt-1 block">
                     Link atau handle Instagram resmi project NOIZE
                   </span>
                 </div>
@@ -902,14 +902,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 <button
                   type="button"
                   onClick={handleCloseEditor}
-                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold transition"
+                  className="px-5 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-text/80 hover:text-nz-text text-xs font-bold transition"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
+                  className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
                 >
                   <FaSave /> {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
@@ -918,14 +918,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
           ) : (
             <div className="lg:col-span-7 space-y-6">
               {/* Identity Card */}
-              <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider pb-2 border-b border-white/5">
+              <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
+                <h3 className="text-xs font-bold text-nz-text/80 uppercase tracking-wider pb-2 border-b border-nz-border/60">
                   Identitas Panggung
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                       Nama Panggung <span className="text-pink-500">*</span>
                     </label>
                     <input
@@ -934,12 +934,12 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       onChange={(e) => setFormData({ ...formData, nama_panggung: e.target.value })}
                       placeholder="Contoh: Member 1"
                       required
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                       Member ID / Slug <span className="text-pink-500">*</span>
                     </label>
                     <input
@@ -949,14 +949,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       placeholder="Contoh: member1"
                       required
                       disabled={isEditing && isGroup}
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] disabled:opacity-40"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] disabled:opacity-40"
                     />
-                    <span className="text-[10px] text-zinc-500 mt-1 block">ID unik huruf kecil tanpa spasi (e.g. member1).</span>
+                    <span className="text-[10px] text-nz-muted mt-1 block">ID unik huruf kecil tanpa spasi (e.g. member1).</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                     Tagline / Catchphrase (Opsional)
                   </label>
                   <input
@@ -964,15 +964,15 @@ const MembersTab = ({ members = [], onRefresh }) => {
                     value={formData.tagline}
                     onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
                     placeholder="Opsional - kosongkan jika tanpa tagline"
-                    className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
+                    className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
                   />
-                  <span className="text-[10px] text-zinc-500 mt-1 block">Boleh dikosongkan. Jika kosong, kartu & profil member tampil bersih tanpa tagline/subtitle.</span>
+                  <span className="text-[10px] text-nz-muted mt-1 block">Boleh dikosongkan. Jika kosong, kartu & profil member tampil bersih tanpa tagline/subtitle.</span>
                 </div>
               </div>
 
               {/* Jikoshoukai Card */}
-              <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-3">
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider">
+              <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-3">
+                <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider">
                   Salam Perkenalan / Deskripsi Profil (Jikoshoukai)
                 </label>
                 <textarea
@@ -980,42 +980,42 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   value={formData.jikoshoukai}
                   onChange={(e) => setFormData({ ...formData, jikoshoukai: e.target.value })}
                   placeholder="Contoh: Salam kenal semuanya! Atau deskripsi singkat profil panggung member."
-                  className="w-full px-4 py-3 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] leading-relaxed"
+                  className="w-full px-4 py-3 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] leading-relaxed"
                 />
-                <p className="text-[10px] text-zinc-400">Pesan sapaan atau bio singkat yang tampil di halaman profil member.</p>
+                <p className="text-[10px] text-nz-muted">Pesan sapaan atau bio singkat yang tampil di halaman profil member.</p>
               </div>
 
               {/* Biodata & Social Card */}
-              <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider pb-2 border-b border-white/5">
+              <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
+                <h3 className="text-xs font-bold text-nz-text/80 uppercase tracking-wider pb-2 border-b border-nz-border/60">
                   Biodata & Media Sosial
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Tanggal Lahir</label>
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">Tanggal Lahir</label>
                     <input
                       type="text"
                       value={formData.tanggal_lahir}
                       onChange={(e) => setFormData({ ...formData, tanggal_lahir: e.target.value })}
                       placeholder="e.g. 12 Oktober"
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Hobi</label>
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">Hobi</label>
                     <input
                       type="text"
                       value={formData.hobi}
                       onChange={(e) => setFormData({ ...formData, hobi: e.target.value })}
                       placeholder="e.g. Memasak, menyanyi"
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                       Instagram
                     </label>
                     <div className="relative flex items-center">
@@ -1041,7 +1041,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                           }
                         }}
                         placeholder="@username atau tempel link IG"
-                        className="w-full pl-9 pr-9 py-2.5 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] transition"
+                        className="w-full pl-9 pr-9 py-2.5 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-zinc-500 text-xs focus:outline-none focus:border-[#9D26FF] transition"
                       />
                       {parseInstagram(formData.instagram).isValid && (
                         <a
@@ -1049,13 +1049,13 @@ const MembersTab = ({ members = [], onRefresh }) => {
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Buka profil Instagram"
-                          className="absolute right-2.5 w-6 h-6 rounded-lg bg-white/5 hover:bg-[#24C6F5]/20 text-zinc-400 hover:text-[#24C6F5] flex items-center justify-center text-xs transition"
+                          className="absolute right-2.5 w-6 h-6 rounded-lg bg-nz-hover/60 hover:bg-[#24C6F5]/20 text-nz-muted hover:text-nz-cyan flex items-center justify-center text-xs transition"
                         >
                           ↗
                         </a>
                       )}
                     </div>
-                    <span className="text-[10px] text-zinc-500 mt-1 block">
+                    <span className="text-[10px] text-nz-muted mt-1 block">
                       Otomatis: tempel link IG atau ketik @username
                     </span>
                   </div>
@@ -1063,23 +1063,23 @@ const MembersTab = ({ members = [], onRefresh }) => {
               </div>
 
               {/* CMS Sorting & Status Settings */}
-              <div className="bg-[#13121D] border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider pb-2 border-b border-white/5">
+              <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
+                <h3 className="text-xs font-bold text-nz-text/80 uppercase tracking-wider pb-2 border-b border-nz-border/60">
                   Pengaturan Tampilan & Status
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-nz-text/80 uppercase tracking-wider mb-1.5">
                       Urutan Tampil
                     </label>
                     <input
                       type="number"
                       value={formData.order_index}
                       onChange={(e) => setFormData({ ...formData, order_index: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 text-white text-xs rounded-xl focus:border-[#9D26FF] focus:outline-none"
+                      className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border text-nz-text text-xs rounded-xl focus:border-[#9D26FF] focus:outline-none"
                     />
-                    <span className="text-[10px] text-zinc-500 mt-1 block">Urutan kemunculan kartu member di halaman website</span>
+                    <span className="text-[10px] text-nz-muted mt-1 block">Urutan kemunculan kartu member di halaman website</span>
                   </div>
 
                   <div className="flex items-center gap-3 pt-4">
@@ -1087,7 +1087,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       type="button"
                       onClick={() => setFormData({ ...formData, hadir: !formData.hadir })}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        formData.hadir ? 'bg-[#9D26FF]' : 'bg-zinc-700'
+                        formData.hadir ? 'bg-nz-primary' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -1097,10 +1097,10 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       />
                     </button>
                     <div>
-                      <span className="text-xs font-bold text-white block">
+                      <span className="text-xs font-bold text-nz-text block">
                         {formData.hadir ? 'Status Aktif (Tampil)' : 'Nonaktif (Sembunyi)'}
                       </span>
-                      <span className="text-[10px] text-zinc-400">
+                      <span className="text-[10px] text-nz-muted">
                         {formData.hadir ? 'Member aktif di halaman publik dan shop' : 'Member disembunyikan sementara'}
                       </span>
                     </div>
@@ -1113,14 +1113,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 <button
                   type="button"
                   onClick={handleCloseEditor}
-                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-xs font-bold transition"
+                  className="px-5 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-nz-text/80 hover:text-nz-text text-xs font-bold transition"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
+                  className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[#9D26FF]/30 disabled:opacity-50"
                 >
                   <FaSave /> {saving ? 'Menyimpan...' : (isEditing ? 'Simpan Perubahan' : 'Tambah Member')}
                 </button>
@@ -1161,14 +1161,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
   })
 
   return (
-    <div className="space-y-6 animate-fade-in text-white pb-12">
+    <div className="space-y-6 animate-fade-in text-nz-text pb-12">
       {/* Top Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#13121D] border border-white/10 p-4 md:p-6 rounded-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-nz-surface border border-nz-border p-4 md:p-6 rounded-2xl">
         <div>
           <h2 className="text-lg md:text-xl font-black uppercase tracking-wider">
             Manajemen Member & Grup
           </h2>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-nz-muted mt-1">
             Daftar member & profil idol.
           </p>
         </div>
@@ -1176,14 +1176,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={onRefresh}
-            className="p-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-zinc-300 hover:text-white transition"
+            className="p-2.5 bg-nz-hover/60 hover:bg-nz-hover border border-nz-border rounded-xl text-nz-text/80 hover:text-nz-text transition"
             title="Muat Ulang Data"
           >
             <FaSync />
           </button>
           <button
             onClick={() => handleOpenEditor(null)}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#9D26FF] hover:bg-[#8215db] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition shadow-[0_0_15px_rgba(157,38,255,0.3)] active:scale-95"
+            className="flex items-center gap-2 px-5 py-2.5 bg-nz-primary hover:bg-nz-primary-hover text-white rounded-xl text-xs font-bold uppercase tracking-wider transition shadow-[0_0_15px_rgba(157,38,255,0.3)] active:scale-95"
           >
             <FaPlus /> Tambah Member
           </button>
@@ -1191,13 +1191,13 @@ const MembersTab = ({ members = [], onRefresh }) => {
       </div>
 
       {/* Fixed Group Profile / Banner Section */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#9D26FF]/40 bg-gradient-to-r from-[#13121D] via-[#1A162B] to-[#13121D] p-5 md:p-6 shadow-2xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#9D26FF]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-60 h-60 bg-[#9D26FF]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl border border-[#9D26FF]/30 dark:border-[#9D26FF]/40 bg-gradient-to-r from-[#F7F3FF] via-[#EFE7FF] to-[#F7F3FF] dark:from-[#13121D] dark:via-[#1A162B] dark:to-[#13121D] p-5 md:p-6 shadow-lg dark:shadow-2xl">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-nz-primary/10 dark:bg-nz-primary/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 w-60 h-60 bg-nz-primary/5 dark:bg-nz-primary/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
           <div className="flex items-center gap-4">
-            <div className="relative w-28 h-18 sm:w-36 sm:h-22 aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#9D26FF] shadow-lg shrink-0 bg-black/50">
+            <div className="relative w-28 h-18 sm:w-36 sm:h-22 aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#9D26FF] shadow-lg shrink-0 bg-nz-hover dark:bg-black/50">
               <img
                 src={resolveMemberImage(groupEntity.image_url, 'group', 'Noize')}
                 alt="Noize Group"
@@ -1211,31 +1211,31 @@ const MembersTab = ({ members = [], onRefresh }) => {
 
             <div>
               <div className="inline-flex items-center gap-2 mb-1.5 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#9D26FF]/20 text-[#24C6F5] text-[10px] font-black tracking-widest uppercase border border-[#9D26FF]/40">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-nz-primary/15 dark:bg-nz-primary/20 text-nz-cyan text-[10px] font-black tracking-widest uppercase border border-[#9D26FF]/30 dark:border-[#9D26FF]/40">
                   <FaUsers className="text-xs" /> ENTITAS GRUP (FIXED)
                 </span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
                   groupEntity.hadir !== false
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : 'bg-zinc-800 text-zinc-400 border-zinc-700'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                    : 'bg-nz-hover text-nz-muted border-nz-border'
                 }`}>
                   {groupEntity.hadir !== false ? 'Cheki Group: Aktif' : 'Cheki Group: Nonaktif'}
                 </span>
               </div>
-              <h3 className="text-lg md:text-2xl font-black text-white uppercase tracking-tight">
+              <h3 className="text-lg md:text-2xl font-black text-nz-text uppercase tracking-tight">
                 {groupEntity.nama_panggung || 'NOIZE'}
               </h3>
               {groupEntity.tagline ? (
-                <p className="text-xs text-zinc-300 max-w-xl line-clamp-2 mt-0.5 font-medium">
+                <p className="text-xs text-nz-text/80 max-w-xl line-clamp-2 mt-0.5 font-medium">
                   "{groupEntity.tagline}"
                 </p>
               ) : (
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-nz-muted mt-0.5">
                   Foto Banner Landscape & Tiket Cheki Group
                 </p>
               )}
-              <div className="flex items-center gap-3 mt-2 text-[11px] text-zinc-400 font-mono">
-                <span className="text-[#9D26FF] font-bold">Entitas Grup Resmi</span>
+              <div className="flex items-center gap-3 mt-2 text-[11px] text-nz-muted font-mono">
+                <span className="text-nz-primary font-bold">Entitas Grup Resmi</span>
                 <span>•</span>
                 <span>{individualMembers.filter(m => m.hadir !== false).length} Member Aktif</span>
               </div>
@@ -1245,7 +1245,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
           <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
             <button
               onClick={() => handleOpenEditor(groupEntity)}
-              className="flex items-center gap-2 px-5 py-3 bg-[#9D26FF] hover:bg-[#8215db] text-white border border-[#9D26FF]/60 rounded-xl text-xs font-black uppercase tracking-wider transition shadow-[0_0_20px_rgba(157,38,255,0.4)] active:scale-95"
+              className="flex items-center gap-2 px-5 py-3 bg-nz-primary hover:bg-nz-primary-hover text-white border border-[#9D26FF]/60 rounded-xl text-xs font-black uppercase tracking-wider transition shadow-[0_0_20px_rgba(157,38,255,0.4)] active:scale-95"
             >
               <FaEdit className="text-sm" /> Edit Banner & Profil Grup
             </button>
@@ -1254,36 +1254,36 @@ const MembersTab = ({ members = [], onRefresh }) => {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#13121D] border border-white/10 p-3.5 rounded-xl">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-nz-surface border border-nz-border p-3.5 rounded-xl">
         <div className="relative w-full sm:w-72">
-          <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs" />
+          <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted text-xs" />
           <input
             type="text"
             placeholder="Cari nama, slug, atau tagline..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 bg-[#1E1C2E] border border-white/10 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#9D26FF]"
+            className="w-full pl-9 pr-3.5 py-2 bg-nz-hover border border-nz-border rounded-lg text-xs text-nz-text placeholder-zinc-500 focus:outline-none focus:border-[#9D26FF]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <span className="text-[11px] text-zinc-400">Filter:</span>
-          <div className="inline-flex rounded-lg bg-[#1E1C2E] p-0.5 border border-white/10 text-xs">
+          <span className="text-[11px] text-nz-muted">Filter:</span>
+          <div className="inline-flex rounded-lg bg-nz-hover p-0.5 border border-nz-border text-xs">
             <button
               onClick={() => setFilterStatus('all')}
-              className={`px-3 py-1 rounded-md transition ${filterStatus === 'all' ? 'bg-[#9D26FF] text-white font-bold' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition ${filterStatus === 'all' ? 'bg-nz-primary text-white font-bold' : 'text-nz-muted hover:text-white'}`}
             >
               Semua ({individualMembers.length})
             </button>
             <button
               onClick={() => setFilterStatus('active')}
-              className={`px-3 py-1 rounded-md transition ${filterStatus === 'active' ? 'bg-[#9D26FF] text-white font-bold' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition ${filterStatus === 'active' ? 'bg-nz-primary text-white font-bold' : 'text-nz-muted hover:text-white'}`}
             >
               Aktif ({individualMembers.filter(m => m.hadir !== false).length})
             </button>
             <button
               onClick={() => setFilterStatus('inactive')}
-              className={`px-3 py-1 rounded-md transition ${filterStatus === 'inactive' ? 'bg-[#9D26FF] text-white font-bold' : 'text-zinc-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition ${filterStatus === 'inactive' ? 'bg-nz-primary text-white font-bold' : 'text-nz-muted hover:text-white'}`}
             >
               Nonaktif ({individualMembers.filter(m => m.hadir === false).length})
             </button>
@@ -1293,9 +1293,9 @@ const MembersTab = ({ members = [], onRefresh }) => {
 
       {/* Individual Members Grid */}
       {filteredMembers.length === 0 ? (
-        <div className="text-center py-16 bg-[#13121D] border border-white/10 rounded-2xl p-6">
+        <div className="text-center py-16 bg-nz-surface border border-nz-border rounded-2xl p-6">
           <FaUsers className="mx-auto text-4xl text-zinc-600 mb-2" />
-          <p className="text-zinc-400 text-sm">Tidak ada member yang sesuai filter.</p>
+          <p className="text-nz-muted text-sm">Tidak ada member yang sesuai filter.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1306,7 +1306,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
             return (
               <div
                 key={member.id}
-                className="bg-[#13121D] border border-white/10 hover:border-white/20 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-xl group"
+                className="bg-nz-surface border border-nz-border hover:border-nz-border rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-xl group"
                 style={{
                   boxShadow: `0 8px 24px -10px ${memberColor}25`
                 }}
@@ -1317,7 +1317,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                     <div className="flex items-center gap-2 shrink-0">
                       {/* Avatar Profil */}
                       <div
-                        className="relative w-16 h-20 rounded-xl overflow-hidden border-2 shrink-0 shadow-md bg-zinc-900 group/img"
+                        className="relative w-16 h-20 rounded-xl overflow-hidden border-2 shrink-0 shadow-md bg-nz-surface group/img"
                         style={{ borderColor: memberColor }}
                         title="Foto Profil Member (Meet The Members)"
                       >
@@ -1330,14 +1330,14 @@ const MembersTab = ({ members = [], onRefresh }) => {
                             e.target.src = resolveMemberImage('', member.member_id, member.nama_panggung)
                           }}
                         />
-                        <span className="absolute bottom-0 inset-x-0 bg-black/75 text-[8px] font-bold text-center text-zinc-300 py-0.5">
+                        <span className="absolute bottom-0 inset-x-0 bg-black/75 text-[8px] font-bold text-center text-white/80 py-0.5">
                           PROFIL
                         </span>
                       </div>
 
                       {/* Foto Pajangan Shop */}
                       <div
-                        className="relative w-14 h-20 rounded-xl overflow-hidden border border-teal-500/40 shrink-0 shadow-md bg-zinc-900 group/shop"
+                        className="relative w-14 h-20 rounded-xl overflow-hidden border border-teal-500/40 shrink-0 shadow-md bg-nz-surface group/shop"
                         title="Foto Pajangan Shop (Tiket Cheki)"
                       >
                         <img
@@ -1358,7 +1358,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <h4 className="font-bold text-base text-white truncate group-hover:text-[#24C6F5] transition-colors">
+                          <h4 className="font-bold text-base text-nz-text truncate group-hover:text-nz-cyan transition-colors">
                             {member.nama_panggung}
                           </h4>
                           {member.is_secret && (
@@ -1375,10 +1375,10 @@ const MembersTab = ({ members = [], onRefresh }) => {
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-zinc-400 font-mono">@{member.member_id}</p>
+                      <p className="text-[11px] text-nz-muted font-mono">@{member.member_id}</p>
                       
                       {member.tagline && (
-                        <p className="text-xs text-zinc-300 italic line-clamp-2 mt-1">
+                        <p className="text-xs text-nz-text/80 italic line-clamp-2 mt-1">
                           "{member.tagline}"
                         </p>
                       )}
@@ -1386,21 +1386,21 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   </div>
 
                   {/* Member Details */}
-                  <div className="mt-3.5 pt-3 border-t border-white/5 space-y-1 text-xs text-zinc-300">
+                  <div className="mt-3.5 pt-3 border-t border-nz-border/60 space-y-1 text-xs text-nz-text/80">
                     {member.tanggal_lahir && (
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-zinc-500">Lahir:</span>
-                        <span className="text-zinc-300 font-medium">{member.tanggal_lahir}</span>
+                        <span className="text-nz-muted">Lahir:</span>
+                        <span className="text-nz-text/80 font-medium">{member.tanggal_lahir}</span>
                       </div>
                     )}
                     {member.instagram && (
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-zinc-500 flex items-center gap-1"><FaInstagram /> IG:</span>
+                        <span className="text-nz-muted flex items-center gap-1"><FaInstagram /> IG:</span>
                         <a
                           href={parseInstagram(member.instagram).url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#24C6F5] hover:underline font-mono truncate max-w-[140px]"
+                          className="text-nz-cyan hover:underline font-mono truncate max-w-[140px]"
                         >
                           {parseInstagram(member.instagram).display}
                         </a>
@@ -1410,15 +1410,15 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 </div>
 
                 {/* Card Footer: Status & Actions */}
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-nz-border flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleToggleHadir(member)}
                       disabled={togglingId === member.id}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition disabled:opacity-60 disabled:cursor-not-allowed ${
                         member.hadir !== false
-                          ? 'bg-[#24C6F5]/15 text-[#24C6F5] hover:bg-[#24C6F5]/25 border border-[#24C6F5]/30'
-                          : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 border border-zinc-700'
+                          ? 'bg-[#24C6F5]/15 text-nz-cyan hover:bg-[#24C6F5]/25 border border-[#24C6F5]/30'
+                          : 'bg-nz-hover text-nz-muted hover:bg-nz-hover border border-nz-border'
                       }`}
                       title="Klik untuk toggle status aktif/hadir"
                     >
@@ -1428,20 +1428,20 @@ const MembersTab = ({ members = [], onRefresh }) => {
                       }
                       {member.hadir !== false ? 'Aktif' : 'Nonaktif'}
                     </button>
-                    <span className="text-[10px] text-zinc-500">Urutan: #{member.order_index}</span>
+                    <span className="text-[10px] text-nz-muted">Urutan: #{member.order_index}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => handleOpenEditor(member)}
-                      className="p-2 bg-white/5 hover:bg-[#9D26FF]/20 hover:text-[#24C6F5] text-zinc-300 border border-white/10 rounded-lg text-xs transition"
+                      className="p-2 bg-nz-hover/60 hover:bg-nz-primary/20 hover:text-nz-cyan text-nz-text/80 border border-nz-border rounded-lg text-xs transition"
                       title="Edit Member"
                     >
                       <FaEdit />
                     </button>
                     <button
                       onClick={() => handleDeleteMember(member)}
-                      className="p-2 bg-white/5 hover:bg-red-600/20 hover:text-red-400 text-zinc-400 border border-white/10 rounded-lg text-xs transition"
+                      className="p-2 bg-nz-hover/60 hover:bg-red-600/20 hover:text-red-400 text-nz-muted border border-nz-border rounded-lg text-xs transition"
                       title="Hapus Member"
                     >
                       <FaTrash />

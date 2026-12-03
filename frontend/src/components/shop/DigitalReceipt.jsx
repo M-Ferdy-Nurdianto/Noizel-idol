@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react'
+﻿import React, { useRef, useState, useEffect } from 'react'
 import { FaDownload, FaChevronLeft, FaExclamationTriangle, FaWhatsapp } from 'react-icons/fa'
 import { toPng } from 'html-to-image'
 import { useSocialLinks } from '../../hooks/useSocialLinks'
@@ -134,8 +134,8 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
       
       {/* Glow Effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#9D26FF]/20 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#9D26FF]/15 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-nz-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-nz-primary/15 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div 
         className="relative z-10 transition-transform duration-300"
@@ -314,7 +314,7 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
             <FaExclamationTriangle className="text-xs" />
             <p>Catatan Pengambilan {isMerch ? 'Merchandise' : 'Solo/Spesial Cheki'}</p>
           </div>
-          <p className="text-[10px] text-gray-500 uppercase font-bold leading-relaxed px-4">
+          <p className="text-[10px] text-nz-muted uppercase font-bold leading-relaxed px-4">
             {isMerch ? 'Merchandise' : 'Solo/Spesial Cheki'} bisa diambil di next event jika tidak datang, atau bisa dikirim dengan catatan ongkir ditanggung pembeli (Konfirmasi via Admin).
           </p>
         </div>
@@ -327,7 +327,7 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
           <p className="text-sm font-bold italic" style={{ color: accentColor }}>
             Terima kasih telah berbelanja
           </p>
-          <p className="text-xs font-bold text-gray-500 flex items-center justify-center gap-2">
+          <p className="text-xs font-bold text-nz-muted flex items-center justify-center gap-2">
             <span>IG: <span style={{ color: accentColor }}>@noize.official</span></span>
             {waChannelUrl && (
               <>
@@ -336,7 +336,7 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
                   href={waChannelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#9D26FF] hover:text-[#9D26FF] transition-colors flex items-center gap-1"
+                  className="text-nz-primary hover:text-nz-primary transition-colors flex items-center gap-1"
                 >
                   <FaWhatsapp className="text-xs" /> WA Channel
                 </a>
@@ -349,9 +349,9 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
         <div className={`receipt-actions flex flex-col gap-4 w-full mt-auto ${isPreview ? 'pt-4 pb-2' : 'pt-8 pb-4'} px-4 print:hidden`}>
           <button 
             onClick={() => setMaskEnabled(!maskEnabled)}
-            className={`w-full py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${maskEnabled ? 'bg-[#1E1C2E] text-[#9D26FF] border border-[#272438]' : 'bg-gray-50 text-gray-400 border border-gray-100'}`}
+            className={`w-full py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${maskEnabled ? 'bg-nz-hover text-nz-primary border border-nz-border' : 'bg-gray-50 text-nz-muted border border-gray-100'}`}
           >
-            <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${maskEnabled ? 'bg-[#9D26FF] border-[#9D26FF]' : 'border-gray-300'}`}>
+            <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${maskEnabled ? 'bg-nz-primary border-[#9D26FF]' : 'border-gray-300'}`}>
               {maskEnabled && <div className="w-1 h-1 bg-white rounded-full"></div>}
             </div>
             {maskEnabled ? 'Kontak Disamarkan' : 'Samarkan Kontak'}

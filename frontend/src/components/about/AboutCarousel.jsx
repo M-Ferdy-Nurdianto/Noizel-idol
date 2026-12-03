@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+﻿import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
@@ -40,7 +40,7 @@ const DEFAULT_SLIDES = [
 const cleanText = (str) => {
   if (!str) return ''
   return str
-    .replace(/Â€¢|â€¢|Ã¢â‚¬Â¢/g, '•')
+    .replace(/Ã‚â‚¬¢|Ã¢â‚¬¢|Ã¢Ã¢â€š¬Â¢/g, '•')
     .replace(/Â/g, '')
     .trim()
 }
@@ -214,10 +214,10 @@ const AboutCarousel = ({ slides = [] }) => {
                 pointerEvents: visuals.pointerEvents,
                 cursor: visuals.cursor
               }}
-              className={`absolute w-[88vw] sm:w-[520px] md:w-[650px] lg:w-[720px] aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl transition-shadow duration-500 bg-[#09090B] ${
+              className={`absolute w-[88vw] sm:w-[520px] md:w-[650px] lg:w-[720px] aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl transition-shadow duration-500 bg-nz-bg ${
                 isCenter 
                   ? 'border-2 border-[#9D26FF] shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(157,38,255,0.45)]' 
-                  : 'border border-white/10 hover:border-[#9D26FF]/50'
+                  : 'border border-nz-border hover:border-[#9D26FF]/50'
               }`}
             >
               {/* Slide Image (16:9 Cover) */}
@@ -228,7 +228,7 @@ const AboutCarousel = ({ slides = [] }) => {
                 onError={(e) => {
                   e.target.onerror = null
                   e.target.src = getAssetPath('/noize-logo.png')
-                  e.target.className = "w-full h-full object-contain p-10 opacity-70 bg-[#13121D]"
+                  e.target.className = "w-full h-full object-contain p-10 opacity-70 bg-nz-surface"
                 }}
               />
 
@@ -248,7 +248,7 @@ const AboutCarousel = ({ slides = [] }) => {
                 </h4>
 
                 {slide.caption && (
-                  <p className="text-xs sm:text-sm md:text-base text-zinc-300 font-medium line-clamp-1 mt-0.5 sm:mt-1">
+                  <p className="text-xs sm:text-sm md:text-base text-nz-text/80 font-medium line-clamp-1 mt-0.5 sm:mt-1">
                     {cleanText(slide.caption)}
                   </p>
                 )}
@@ -261,14 +261,14 @@ const AboutCarousel = ({ slides = [] }) => {
         <button
           onClick={handlePrev}
           aria-label="Previous Slide"
-          className="absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#09090B]/85 hover:bg-[#9D26FF] text-white border border-[#272438] hover:border-[#9D26FF] flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group backdrop-blur-md"
+          className="absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-nz-bg/85 hover:bg-nz-primary text-white border border-nz-border hover:border-[#9D26FF] flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group backdrop-blur-md"
         >
           <FaChevronLeft className="text-xs sm:text-sm transition-transform group-hover:-translate-x-0.5" />
         </button>
         <button
           onClick={handleNext}
           aria-label="Next Slide"
-          className="absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#09090B]/85 hover:bg-[#9D26FF] text-white border border-[#272438] hover:border-[#9D26FF] flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group backdrop-blur-md"
+          className="absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-nz-bg/85 hover:bg-nz-primary text-white border border-nz-border hover:border-[#9D26FF] flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group backdrop-blur-md"
         >
           <FaChevronRight className="text-xs sm:text-sm transition-transform group-hover:translate-x-0.5" />
         </button>
@@ -283,8 +283,8 @@ const AboutCarousel = ({ slides = [] }) => {
             aria-label={`Go to slide ${idx + 1}`}
             className={`transition-all duration-500 rounded-full ${
               currentIndex === idx 
-                ? 'w-8 h-2 bg-[#9D26FF] shadow-[0_0_12px_#9D26FF]' 
-                : 'w-2 h-2 bg-white/20 hover:bg-white/50'
+                ? 'w-8 h-2 bg-nz-primary shadow-[0_0_12px_#9D26FF]' 
+                : 'w-2 h-2 bg-white/20 hover:bg-nz-hover/600'
             }`}
           />
         ))}

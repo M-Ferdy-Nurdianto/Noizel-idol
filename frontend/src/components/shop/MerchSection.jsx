@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+﻿import React, { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { FaPlus, FaBox } from 'react-icons/fa'
 import Skeleton from '../Skeleton'
@@ -34,7 +34,7 @@ const MerchSection = ({
     return (
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         {[...Array(8)].map((_, i) => (
-          <div key={i} className="aspect-[4/5] rounded-2xl bg-[#13121D] border border-[#272438] p-3">
+          <div key={i} className="aspect-[4/5] rounded-2xl bg-nz-surface border border-nz-border p-3">
             <Skeleton className="w-full h-full rounded-xl" />
           </div>
         ))}
@@ -44,7 +44,7 @@ const MerchSection = ({
 
   if (!loading && merch.length === 0) {
     return (
-      <div className="py-24 text-center text-sm text-zinc-400 font-medium">
+      <div className="py-24 text-center text-sm text-nz-muted font-medium">
         Belum ada produk.
       </div>
     )
@@ -60,8 +60,8 @@ const MerchSection = ({
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border shrink-0 ${
               selectedCategory === 'all'
-                ? 'bg-[#24C6F5]/20 text-[#24C6F5] border-[#24C6F5]/50'
-                : 'bg-[#13121D] text-zinc-400 border-[#272438] hover:text-white'
+                ? 'bg-[#24C6F5]/20 text-nz-cyan border-[#24C6F5]/50'
+                : 'bg-nz-surface text-nz-muted border-nz-border hover:text-nz-text'
             }`}
           >
             Semua
@@ -75,8 +75,8 @@ const MerchSection = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border shrink-0 ${
                   isAct
-                    ? 'bg-[#24C6F5]/20 text-[#24C6F5] border-[#24C6F5]/50'
-                    : 'bg-[#13121D] text-zinc-400 border-[#272438] hover:text-white'
+                    ? 'bg-[#24C6F5]/20 text-nz-cyan border-[#24C6F5]/50'
+                    : 'bg-nz-surface text-nz-muted border-nz-border hover:text-nz-text'
                 }`}
               >
                 {cat}
@@ -88,7 +88,7 @@ const MerchSection = ({
 
       {/* Grid produk: 4 kolom desktop, 3 tablet, 2 mobile */}
       {filteredMerch.length === 0 ? (
-        <div className="py-20 text-center text-sm text-zinc-400 font-medium">
+        <div className="py-20 text-center text-sm text-nz-muted font-medium">
           Belum ada produk.
         </div>
       ) : (
@@ -107,7 +107,7 @@ const MerchSection = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => !isSoldOut && setSelectedMerch(item)}
-                className={`group relative bg-[#13121D] rounded-2xl border border-[#272438] hover:border-[#24C6F5]/40 transition-all duration-300 p-3 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg cursor-pointer overflow-hidden ${
+                className={`group relative bg-nz-surface rounded-2xl border border-nz-border hover:border-[#24C6F5]/40 transition-all duration-300 p-3 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg cursor-pointer overflow-hidden ${
                   isSoldOut ? 'opacity-60 cursor-not-allowed' : ''
                 }`}
               >
@@ -130,17 +130,17 @@ const MerchSection = ({
 
                 {/* Nama produk & Harga ("IDR 185.000") */}
                 <div className="space-y-2 flex-1 flex flex-col justify-between">
-                  <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-tight leading-snug line-clamp-2 group-hover:text-[#24C6F5] transition-colors">
+                  <h4 className="text-xs sm:text-sm font-bold text-nz-text uppercase tracking-tight leading-snug line-clamp-2 group-hover:text-nz-cyan transition-colors">
                     {item.nama}
                   </h4>
 
-                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#272438]/50">
-                    <span className="text-xs sm:text-sm font-semibold text-white font-mono">
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-nz-border/50">
+                    <span className="text-xs sm:text-sm font-semibold text-nz-text font-mono">
                       IDR {Number(item.harga).toLocaleString('id-ID')}
                     </span>
 
                     {isSoldOut ? (
-                      <span className="text-[11px] font-bold text-zinc-500 font-mono">
+                      <span className="text-[11px] font-bold text-nz-muted font-mono">
                         Habis
                       </span>
                     ) : (
@@ -163,7 +163,7 @@ const MerchSection = ({
                             addToMerchCart(item)
                           }
                         }}
-                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#1E1C2E] border border-[#272438] hover:border-[#24C6F5] hover:bg-[#24C6F5] hover:text-black text-[#24C6F5] flex items-center justify-center transition-all shrink-0 active:scale-95 cursor-pointer"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-nz-hover border border-nz-border hover:border-[#24C6F5] hover:bg-[#24C6F5] hover:text-black text-nz-cyan flex items-center justify-center transition-all shrink-0 active:scale-95 cursor-pointer"
                       >
                         <FaPlus className="text-[10px]" />
                       </button>

@@ -154,9 +154,6 @@ const AdminPage = () => {
     checkAuth()
     fetchAll()
 
-    document.documentElement.classList.add('dark')
-    document.body.classList.add('dark-theme')
-
     let subscription = null
     if (supabase) {
       subscription = supabase
@@ -173,13 +170,6 @@ const AdminPage = () => {
     return () => {
       if (supabase && subscription) {
         supabase.removeChannel(subscription)
-      }
-      const savedTheme = localStorage.getItem('noize-theme')
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark')
-        document.documentElement.classList.add('light')
-        document.body.classList.remove('dark-theme')
-        document.body.classList.add('light-theme')
       }
     }
   }, [])
@@ -1049,16 +1039,16 @@ const AdminPage = () => {
   ]
 
   return (
-    <div className="admin-layout min-h-screen md:h-screen md:overflow-hidden bg-transparent text-white flex flex-col md:flex-row selection:bg-[#9D26FF] selection:text-white">
+    <div className="admin-layout min-h-screen md:h-screen md:overflow-hidden bg-transparent text-nz-text flex flex-col md:flex-row selection:bg-[#9D26FF] selection:text-white">
       {/* SIDEBAR — desktop only */}
-      <aside className="hidden md:flex w-64 md:sticky md:top-0 md:h-screen md:overflow-hidden bg-[#09090B]/90 backdrop-blur-xl border-r border-white/10 p-6 flex-col justify-between shadow-2xl z-20">
+      <aside className="hidden md:flex w-64 md:sticky md:top-0 md:h-screen md:overflow-hidden bg-nz-surface/90 backdrop-blur-xl border-r border-nz-border p-6 flex-col justify-between shadow-2xl z-20">
         <div>
           <div className="mb-10 px-2 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img src="/noize-logo.png" alt="Noize Logo" className="w-8 h-8 object-contain" />
               <div>
-                <h1 className="text-xl font-black text-white tracking-tight uppercase">NOI<span className="text-[#9D26FF]">ZE</span></h1>
-                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mt-0.5">Admin Dashboard</p>
+                <h1 className="text-xl font-black text-nz-text tracking-tight uppercase">NOIZE</h1>
+                <p className="text-[10px] font-bold text-nz-muted uppercase tracking-widest mt-0.5">Admin Dashboard</p>
               </div>
             </div>
           </div>
@@ -1080,11 +1070,11 @@ const AdminPage = () => {
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
                   activeTab === item.id 
-                    ? 'bg-[#9D26FF] text-white shadow-[0_0_20px_rgba(7,145,8,0.4)] translate-x-1' 
-                    : 'text-zinc-400 hover:bg-white/5 hover:text-white'
+                    ? 'bg-[#9D26FF] text-white shadow-[0_0_20px_rgba(157,38,255,0.35)] translate-x-1' 
+                    : 'text-nz-muted hover:bg-nz-hover hover:text-nz-text'
                 }`}
               >
-                <item.icon className={`text-lg ${activeTab === item.id ? 'text-white' : 'text-zinc-500'}`} />
+                <item.icon className={`text-lg ${activeTab === item.id ? 'text-white' : 'text-nz-muted'}`} />
                 {item.label}
               </button>
             ))}
@@ -1093,7 +1083,7 @@ const AdminPage = () => {
 
         <button 
           onClick={handleLogout} 
-          className="mt-8 w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 hover:text-red-300 transition-all duration-200"
+          className="mt-8 w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold text-red-500 dark:text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 hover:text-red-600 dark:hover:text-red-300 transition-all duration-200"
         >
           <FaSignOutAlt /> Logout
         </button>
@@ -1295,6 +1285,10 @@ const AdminPage = () => {
           order={selectedOrder}
           events={events}
           onOrderUpdated={() => fetchOrders(true)}
+          onDeleteOrder={(orderId) => {
+            setShowOrderDetailModal(false)
+            handleDeleteOrder(orderId)
+          }}
         />
       )}
 
@@ -1365,7 +1359,7 @@ const AdminPage = () => {
 
       {/* ── BOTTOM NAVBAR (mobile only) ── */}
       {!isOtsCartActive && (
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#09090B]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.6)]">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-nz-surface/95 backdrop-blur-xl border-t border-nz-border shadow-[0_-4px_24px_rgba(0,0,0,0.15)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.6)]">
           <div className="flex items-stretch">
             {bottomNavItems.map(item => (
               <button
@@ -1374,7 +1368,7 @@ const AdminPage = () => {
                 className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 text-[10px] font-bold transition-all ${
                   activeTab === item.id
                     ? 'text-[#9D26FF]'
-                    : 'text-zinc-500 hover:text-zinc-300'
+                    : 'text-nz-muted hover:text-nz-text'
                 }`}
               >
                 <item.icon className={`text-lg transition-all ${activeTab === item.id ? 'text-[#9D26FF] drop-shadow-[0_0_6px_#9D26FF]' : ''}`} />
@@ -1390,7 +1384,7 @@ const AdminPage = () => {
               className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 text-[10px] font-bold transition-all ${
                 showMoreDrawer || ['members','home','about','settings','guide'].includes(activeTab)
                   ? 'text-[#9D26FF]'
-                  : 'text-zinc-500 hover:text-zinc-300'
+                  : 'text-nz-muted hover:text-nz-text'
               }`}
             >
               <FaEllipsisH className={`text-lg ${showMoreDrawer || ['members','home','about','settings','guide'].includes(activeTab) ? 'text-[#9D26FF]' : ''}`} />
@@ -1409,8 +1403,8 @@ const AdminPage = () => {
             onClick={() => setShowMoreDrawer(false)}
           />
           {/* Drawer */}
-          <div className="md:hidden fixed bottom-[60px] left-0 right-0 z-40 bg-[#09090B]/98 backdrop-blur-xl border-t border-white/10 shadow-[0_-8px_32px_rgba(0,0,0,0.7)] rounded-t-2xl px-4 py-4 animate-fade-in">
-            <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4" />
+          <div className="md:hidden fixed bottom-[60px] left-0 right-0 z-40 bg-nz-surface/98 backdrop-blur-xl border-t border-nz-border shadow-[0_-8px_32px_rgba(0,0,0,0.2)] dark:shadow-[0_-8px_32px_rgba(0,0,0,0.7)] rounded-t-2xl px-4 py-4 animate-fade-in">
+            <div className="w-10 h-1 bg-nz-border rounded-full mx-auto mb-4" />
             <div className="space-y-2">
               {moreItems.map(item => (
                 <button
@@ -1419,7 +1413,7 @@ const AdminPage = () => {
                   className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
                     activeTab === item.id
                       ? 'bg-[#9D26FF]/20 text-[#9D26FF] border border-[#9D26FF]/40'
-                      : 'text-zinc-300 hover:bg-white/5'
+                      : 'text-nz-text hover:bg-nz-hover'
                   }`}
                 >
                   <item.icon className="text-base" />
@@ -1428,7 +1422,7 @@ const AdminPage = () => {
               ))}
               <button
                 onClick={() => { setShowMoreDrawer(false); handleLogout() }}
-                className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
+                className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold text-red-500 dark:text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
               >
                 <FaSignOutAlt /> Logout
               </button>

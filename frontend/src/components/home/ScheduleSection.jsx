@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera, FaStar, FaNewspaper } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
@@ -34,17 +34,17 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
     .slice(0, 3)
 
   return (
-    <section className="py-16 md:py-24 bg-pattern-lines-a text-white relative overflow-hidden border-t border-[#272438]">
+    <section className="py-16 md:py-24 bg-pattern-lines-a text-nz-text relative overflow-hidden border-t border-nz-border">
       <div className="container mx-auto max-w-7xl px-4 relative z-10">
 
         {/* 1. LATEST NEWS SECTION (4 Kotak 1x4) */}
         <div>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
-                LATEST <span className="text-[#9D26FF]">NEWS</span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
+                LATEST <span className="text-nz-primary">NEWS</span>
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-lg">
+              <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg">
                 Informasi resmi, rilisan karya musik, dan kabar terbaru seputar NOIZE.
               </p>
             </div>
@@ -52,7 +52,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
             {displayNews.length > 0 && (
               <button 
                 onClick={() => setSelectedNews(displayNews[0])}
-                className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] transition-all"
+                className="text-xs font-bold text-nz-muted hover:text-nz-text flex items-center gap-2 px-4 py-2.5 rounded-xl border border-nz-border hover:border-[#9D26FF] bg-nz-surface transition-all"
               >
                 <span>Semua Berita</span>
                 <FaArrowRight size={10} />
@@ -71,10 +71,10 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
                 onClick={() => setSelectedNews(item)}
-                className="group bg-[#13121D] rounded-2xl border border-[#272438] hover:border-[#9D26FF] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
+                className="group bg-nz-surface rounded-2xl border border-nz-border hover:border-[#9D26FF] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
               >
                 {/* Thumbnail Image */}
-                <div className="relative h-44 w-full overflow-hidden bg-[#09090B] shrink-0">
+                <div className="relative h-44 w-full overflow-hidden bg-nz-bg shrink-0">
                   <img 
                     src={item.image} 
                     alt={item.title} 
@@ -96,18 +96,18 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                 {/* Card Info */}
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-zinc-500 uppercase tracking-widest block mb-1.5">
+                    <span className="text-[11px] font-mono font-bold text-nz-muted uppercase tracking-widest block mb-1.5">
                       {item.date}
                     </span>
-                    <h3 className="text-sm font-bold text-white group-hover:text-[#9D26FF] transition-colors leading-snug line-clamp-2 mb-2">
+                    <h3 className="text-sm font-bold text-nz-text group-hover:text-nz-primary transition-colors leading-snug line-clamp-2 mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed font-normal">
+                    <p className="text-xs text-nz-muted line-clamp-2 leading-relaxed font-normal">
                       {item.summary}
                     </p>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-[#272438]/60 flex items-center justify-between text-xs font-bold text-zinc-400 group-hover:text-[#9D26FF] transition-colors">
+                  <div className="pt-3 mt-3 border-t border-nz-border/60 flex items-center justify-between text-xs font-bold text-nz-muted group-hover:text-nz-primary transition-colors">
                     <span>Baca Detail</span>
                     <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -116,14 +116,14 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
               ))}
             </div>
           ) : (
-            <div className="p-5 rounded-xl bg-[#13121D] border border-[#272438] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div className="p-5 rounded-xl bg-nz-surface border border-nz-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#9D26FF] shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-nz-hover flex items-center justify-center text-nz-primary shrink-0">
                   <FaNewspaper size={15} />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-white">Belum Ada Berita Terbaru</p>
-                  <p className="text-[11px] text-zinc-400">Informasi resmi, rilisan musik, dan kabar terbaru seputar NOIZE akan segera hadir di sini.</p>
+                  <p className="text-xs sm:text-sm font-bold text-nz-text">Belum Ada Berita Terbaru</p>
+                  <p className="text-[11px] text-nz-muted">Informasi resmi, rilisan musik, dan kabar terbaru seputar NOIZE akan segera hadir di sini.</p>
                 </div>
               </div>
             </div>
@@ -131,20 +131,20 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
         </div>
 
         {/* 2. UPCOMING EVENTS (Desain Simple & Rapi) */}
-        <div className="mt-14 sm:mt-18 pt-10 border-t border-[#272438]">
+        <div className="mt-14 sm:mt-18 pt-10 border-t border-nz-border">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-3">
             <div>
-              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight uppercase">
-                UPCOMING <span className="text-[#9D26FF]">EVENTS</span>
+              <h3 className="text-2xl sm:text-3xl font-black text-nz-text tracking-tight uppercase">
+                UPCOMING <span className="text-nz-primary">EVENTS</span>
               </h3>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-nz-muted mt-0.5">
                 Jadwal penampilan live dan panggung NOIZE berikutnya.
               </p>
             </div>
 
             <button 
               onClick={() => navigate('/schedule')}
-              className="text-xs font-bold text-zinc-400 hover:text-white flex items-center gap-2 px-4 py-2 rounded-xl border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] transition-all"
+              className="text-xs font-bold text-nz-muted hover:text-nz-text flex items-center gap-2 px-4 py-2 rounded-xl border border-nz-border hover:border-[#9D26FF] bg-nz-surface transition-all"
             >
               <span>Lihat Kalender Lengkap</span>
               <FaArrowRight size={10} />
@@ -179,10 +179,10 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                   <div 
                     key={event.id}
                     onClick={() => navigate('/schedule')}
-                    className={`group relative p-3.5 sm:p-4 rounded-2xl bg-[#13121D] border transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-0.5 ${
+                    className={`group relative p-3.5 sm:p-4 rounded-2xl bg-nz-surface border transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-0.5 ${
                       isSpecial 
                         ? 'border-opacity-60 hover:shadow-lg' 
-                        : 'border-[#272438] hover:border-[#9D26FF]/60 hover:shadow-[0_8px_25px_rgba(157,38,255,0.12)]'
+                        : 'border-nz-border hover:border-[#9D26FF]/60 hover:shadow-[0_8px_25px_rgba(157,38,255,0.12)]'
                     }`}
                     style={isSpecial ? {
                       borderColor: `${themeColor}60`,
@@ -209,7 +209,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                         borderColor: isSpecial ? `${themeColor}40` : '#272438'
                       }}
                     >
-                      <span className="text-lg sm:text-2xl font-black text-white leading-none font-mono">
+                      <span className="text-lg sm:text-2xl font-black text-nz-text leading-none font-mono">
                         {event.tanggal}
                       </span>
                       <span 
@@ -219,7 +219,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                         {String(event.bulan || '').slice(0, 3)}
                       </span>
                       {!isCurrentYear && (
-                        <span className="text-[8px] sm:text-[9px] font-bold text-zinc-500 mt-0.5 leading-none font-mono">
+                        <span className="text-[8px] sm:text-[9px] font-bold text-nz-muted mt-0.5 leading-none font-mono">
                           {event.tahun}
                         </span>
                       )}
@@ -230,7 +230,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                       {/* Sub-kiri: Nama & Meta Info */}
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
-                          <h4 className="font-bold text-sm sm:text-base md:text-lg text-white group-hover:text-white transition-colors truncate">
+                          <h4 className="font-bold text-sm sm:text-base md:text-lg text-nz-text group-hover:text-nz-text transition-colors truncate">
                             {event.nama}
                           </h4>
                           {isSpecial && (
@@ -249,23 +249,23 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                         </div>
 
                         {hasInfo && (
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-nz-muted">
                             {event.lokasi && (
                               <span className="flex items-center gap-1.5 min-w-0">
-                                <FaMapMarkerAlt size={10} className="text-zinc-500 shrink-0" />
+                                <FaMapMarkerAlt size={10} className="text-nz-muted shrink-0" />
                                 <span className="truncate">{event.lokasi}</span>
                               </span>
                             )}
                             {event.event_time && (
                               <span className="flex items-center gap-1.5 shrink-0">
-                                <FaClock size={10} className="text-zinc-500 shrink-0" />
+                                <FaClock size={10} className="text-nz-muted shrink-0" />
                                 <span>{event.event_time}</span>
                               </span>
                             )}
                             {event.cheki_time && (
                               <span className="flex items-center gap-1.5 shrink-0">
-                                <FaCamera size={10} className="text-[#9D26FF] shrink-0" />
-                                <span className="text-zinc-300 font-medium">Cheki: {event.cheki_time}</span>
+                                <FaCamera size={10} className="text-nz-primary shrink-0" />
+                                <span className="text-nz-text/80 font-medium">Cheki: {event.cheki_time}</span>
                               </span>
                             )}
                           </div>
@@ -274,15 +274,15 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
 
                       {/* Sub-kanan: Lineup Member */}
                       {lineupList.length > 0 && (
-                        <div className="flex items-center gap-2.5 shrink-0 pt-1.5 md:pt-0 border-t border-white/5 md:border-t-0">
-                          <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider hidden lg:inline">
+                        <div className="flex items-center gap-2.5 shrink-0 pt-1.5 md:pt-0 border-t border-nz-border/60 md:border-t-0">
+                          <span className="text-[10px] font-bold text-nz-muted uppercase tracking-wider hidden lg:inline">
                             LINEUP:
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {lineupList.map(member => (
                               <div 
                                 key={member.id}
-                                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-white/20 bg-[#181625] shrink-0 shadow-sm"
+                                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-nz-border bg-nz-surface shrink-0 shadow-sm"
                                 title={member.name}
                               >
                                 {member.image ? (
@@ -298,7 +298,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                                   />
                                 ) : null}
                                 <div 
-                                  className="w-full h-full items-center justify-center text-[8px] sm:text-[9px] font-black text-white shrink-0"
+                                  className="w-full h-full items-center justify-center text-[8px] sm:text-[9px] font-black text-nz-text shrink-0"
                                   style={{ 
                                     backgroundColor: member.color || '#9D26FF',
                                     display: member.image ? 'none' : 'flex' 
@@ -309,7 +309,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                               </div>
                             ))}
                           </div>
-                          <span className="text-xs text-zinc-300 font-medium truncate max-w-[180px] sm:max-w-xs">
+                          <span className="text-xs text-nz-text/80 font-medium truncate max-w-[180px] sm:max-w-xs">
                             {lineupList.map(m => m.name).join(' · ')}
                           </span>
                         </div>
@@ -318,7 +318,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
 
                     {/* 3. Kanan: Tombol Aksi */}
                     <div 
-                      className="px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 group-hover:border-[#9D26FF] group-hover:bg-[#9D26FF] text-xs font-bold text-zinc-300 group-hover:text-white transition-all shrink-0 flex items-center gap-2"
+                      className="px-3 sm:px-4 py-2 rounded-xl bg-nz-hover/60 border border-nz-border group-hover:border-[#9D26FF] group-hover:bg-nz-primary text-xs font-bold text-nz-text/80 group-hover:text-nz-text transition-all shrink-0 flex items-center gap-2"
                     >
                       <span className="hidden sm:inline">Jadwal</span>
                       <FaArrowRight size={10} className="group-hover:translate-x-0.5 transition-transform" />
@@ -328,19 +328,19 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
               })}
             </div>
           ) : (
-            <div className="p-5 rounded-xl bg-[#13121D] border border-[#272438] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div className="p-5 rounded-xl bg-nz-surface border border-nz-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1E1C2E] flex items-center justify-center text-[#9D26FF] shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-nz-hover flex items-center justify-center text-nz-primary shrink-0">
                   <FaCalendarAlt size={15} />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-white">Belum Ada Jadwal Event Mendatang</p>
-                  <p className="text-[11px] text-zinc-400">Jadwal panggung berikutnya akan diumumkan melalui News & Media sosial.</p>
+                  <p className="text-xs sm:text-sm font-bold text-nz-text">Belum Ada Jadwal Event Mendatang</p>
+                  <p className="text-[11px] text-nz-muted">Jadwal panggung berikutnya akan diumumkan melalui News & Media sosial.</p>
                 </div>
               </div>
               <button 
                 onClick={() => navigate('/schedule')}
-                className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all shrink-0"
+                className="px-4 py-2 rounded-lg bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text transition-all shrink-0"
               >
                 Lihat Riwayat Jadwal
               </button>
@@ -358,10 +358,10 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#13121D] border border-[#272438] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col"
+              className="bg-nz-surface border border-nz-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col"
             >
               {/* Modal Header Image */}
-              <div className="relative h-48 w-full bg-[#09090B]">
+              <div className="relative h-48 w-full bg-nz-bg">
                 <img 
                   src={selectedNews.image} 
                   alt={selectedNews.title} 
@@ -374,7 +374,7 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                 />
                 <button 
                   onClick={() => setSelectedNews(null)}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all border border-white/10"
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-nz-text flex items-center justify-center transition-all border border-nz-border"
                 >
                   <FaTimes size={13} />
                 </button>
@@ -385,19 +385,19 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
 
               {/* Modal Body */}
               <div className="p-5 sm:p-6 space-y-3">
-                <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-widest block">
+                <span className="text-xs font-mono font-bold text-nz-muted uppercase tracking-widest block">
                   {selectedNews.date}
                 </span>
-                <h3 className="text-lg sm:text-xl font-black text-white leading-snug">
+                <h3 className="text-lg sm:text-xl font-black text-nz-text leading-snug">
                   {selectedNews.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-nz-text/80 leading-relaxed font-normal">
                   {selectedNews.content}
                 </p>
-                <div className="pt-4 border-t border-[#272438] flex justify-end">
+                <div className="pt-4 border-t border-nz-border flex justify-end">
                   <button 
                     onClick={() => setSelectedNews(null)}
-                    className="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition-all"
+                    className="px-5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text transition-all"
                   >
                     Tutup
                   </button>

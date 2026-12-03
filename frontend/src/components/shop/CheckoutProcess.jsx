@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+﻿import { motion, AnimatePresence } from 'framer-motion'
 import { 
   FaChevronRight, FaPlus, FaMinus, FaCamera, 
   FaUniversity, FaRegCopy, FaCheckCircle, FaTrash, 
@@ -59,12 +59,12 @@ const InternalPaymentInfo = ({
   // Fallback jika tidak ada metode yang aktif
   if (!isTransferAvailable && !isQrisAvailable) {
     return (
-      <div className="bg-[#181625] border border-amber-500/30 rounded-xl p-4 text-center space-y-2">
+      <div className="bg-nz-surface border border-amber-500/30 rounded-xl p-4 text-center space-y-2">
         <div className="flex items-center justify-center gap-2 text-amber-400 font-bold text-xs">
           <FaExclamationTriangle />
           <span>Metode Pembayaran Belum Diaktifkan</span>
         </div>
-        <p className="text-[11px] text-zinc-400 leading-relaxed">
+        <p className="text-[11px] text-nz-muted leading-relaxed">
           Admin belum mengaktifkan metode pembayaran atau melengkapi nomor rekening / QRIS resmi untuk {title}. Silakan hubungi admin official NOIZE.
         </p>
       </div>
@@ -72,17 +72,17 @@ const InternalPaymentInfo = ({
   }
 
   return (
-    <div className="bg-[#181625] border border-[#272438] rounded-xl p-4 transition-all space-y-4">
+    <div className="bg-nz-surface border border-nz-border rounded-xl p-4 transition-all space-y-4">
       {/* 1. Header Segmented Tabs (Hanya jika KEDUA metode aktif) */}
       {isTransferAvailable && isQrisAvailable && (
-        <div className="flex bg-[#12111A] p-1 rounded-xl border border-[#272438]">
+        <div className="flex bg-nz-surface p-1 rounded-xl border border-nz-border">
           <button
             type="button"
             onClick={() => setSelectedMethod('transfer')}
             className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               selectedMethod === 'transfer'
-                ? 'bg-[#9D26FF] text-white shadow-md shadow-[#9D26FF]/20'
-                : 'text-zinc-400 hover:text-white'
+                ? 'bg-nz-primary text-white shadow-md shadow-[#9D26FF]/20'
+                : 'text-nz-muted hover:text-nz-text'
             }`}
           >
             <FaUniversity className="text-xs" />
@@ -93,8 +93,8 @@ const InternalPaymentInfo = ({
             onClick={() => setSelectedMethod('qris')}
             className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               selectedMethod === 'qris'
-                ? 'bg-[#9D26FF] text-white shadow-md shadow-[#9D26FF]/20'
-                : 'text-zinc-400 hover:text-white'
+                ? 'bg-nz-primary text-white shadow-md shadow-[#9D26FF]/20'
+                : 'text-nz-muted hover:text-nz-text'
             }`}
           >
             <FaQrcode className="text-xs" />
@@ -104,17 +104,17 @@ const InternalPaymentInfo = ({
       )}
 
       {/* 2. Total yang Harus Dibayar (Jelas & Besar untuk kedua metode) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#272438]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-nz-border">
         <div>
-          <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-nz-muted uppercase tracking-wider block">
             Total Pembayaran {title && `(${title})`}:
           </span>
-          <span className="text-[10px] text-zinc-500">
+          <span className="text-[10px] text-nz-muted">
             {selectedMethod === 'qris' ? 'Scan dan transfer sesuai nominal persis di samping' : 'Transfer tepat sesuai nominal berikut'}
           </span>
         </div>
         <div className="text-left sm:text-right">
-          <span className="text-lg sm:text-xl font-black font-mono text-[#24C6F5] tracking-wide">
+          <span className="text-lg sm:text-xl font-black font-mono text-nz-cyan tracking-wide">
             IDR {(total || 0).toLocaleString('id-ID')}
           </span>
         </div>
@@ -125,23 +125,23 @@ const InternalPaymentInfo = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-6 h-6 rounded-md bg-[#9D26FF]/20 border border-[#9D26FF]/40 flex items-center justify-center shrink-0">
-                <FaUniversity className="text-[#9D26FF] dark:text-[#24C6F5] text-xs" />
+              <div className="w-6 h-6 rounded-md bg-nz-primary/20 border border-[#9D26FF]/40 flex items-center justify-center shrink-0">
+                <FaUniversity className="text-nz-primary dark:text-nz-cyan text-xs" />
               </div>
-              <span className="text-xs font-black uppercase text-white tracking-wide">
+              <span className="text-xs font-black uppercase text-nz-text tracking-wide">
                 {displayBank}
               </span>
-              <span className="text-[10px] text-zinc-400 font-medium">
+              <span className="text-[10px] text-nz-muted font-medium">
                 · {displayMethod}
               </span>
             </div>
-            <p className="text-xs text-zinc-300">
-              a.n. <span className="font-semibold text-white">{displayAtasNama}</span>
+            <p className="text-xs text-nz-text/80">
+              a.n. <span className="font-semibold text-nz-text">{displayAtasNama}</span>
             </p>
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-2 bg-[#12111A] border border-[#272438] rounded-lg px-3 py-2">
-            <span className="font-mono text-sm sm:text-base font-bold text-white tracking-wider">
+          <div className="flex items-center justify-between sm:justify-end gap-2 bg-nz-surface border border-nz-border rounded-lg px-3 py-2">
+            <span className="font-mono text-sm sm:text-base font-bold text-nz-text tracking-wider">
               {displayRekening}
             </span>
             <button
@@ -150,8 +150,8 @@ const InternalPaymentInfo = ({
               aria-label="Salin nomor rekening"
               className={`w-7 h-7 rounded-md flex items-center justify-center transition-all cursor-pointer ${
                 copied
-                  ? 'bg-[#9D26FF] text-white'
-                  : 'bg-[#1E1C2E] text-zinc-300 hover:text-white hover:bg-[#272438]'
+                  ? 'bg-nz-primary text-white'
+                  : 'bg-nz-hover text-nz-text/80 hover:text-nz-text hover:bg-[#272438]'
               }`}
               title="Salin nomor rekening"
             >
@@ -167,7 +167,7 @@ const InternalPaymentInfo = ({
           {/* Card Berlatar Putih dengan Padding (QR terbaca murni tanpa filter) */}
           <div 
             onClick={onOpenQrisModal}
-            className="w-full max-w-[280px] bg-white rounded-2xl p-4 shadow-xl border border-white/20 cursor-pointer group relative flex flex-col items-center"
+            className="w-full max-w-[280px] bg-white rounded-2xl p-4 shadow-xl border border-nz-border cursor-pointer group relative flex flex-col items-center"
             title="Klik untuk perbesar gambar QRIS"
           >
             <div className="w-full max-w-[240px] aspect-square flex items-center justify-center overflow-hidden">
@@ -177,7 +177,7 @@ const InternalPaymentInfo = ({
                 className="w-full h-full object-contain pointer-events-none"
               />
             </div>
-            <div className="mt-2 text-[10px] font-bold text-zinc-500 uppercase tracking-wider group-hover:text-zinc-800 transition-colors flex items-center gap-1">
+            <div className="mt-2 text-[10px] font-bold text-nz-muted uppercase tracking-wider group-hover:text-zinc-800 transition-colors flex items-center gap-1">
               <FaExpand className="text-[9px]" />
               <span>Ketuk untuk memperbesar</span>
             </div>
@@ -188,12 +188,12 @@ const InternalPaymentInfo = ({
             <button
               type="button"
               onClick={handleDownloadQris}
-              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shadow-md"
+              className="w-full py-2.5 px-4 rounded-xl bg-nz-hover hover:bg-nz-hover border border-white/15 text-nz-text text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shadow-md"
             >
-              <FaDownload className="text-xs text-[#24C6F5]" />
+              <FaDownload className="text-xs text-nz-cyan" />
               <span>Simpan Gambar QRIS</span>
             </button>
-            <p className="text-[10px] text-zinc-400 leading-tight">
+            <p className="text-[10px] text-nz-muted leading-tight">
               Bisa dibayar lewat semua aplikasi mobile banking & e-wallet (BCA, Mandiri, GoPay, OVO, Dana, ShopeePay, dll).
             </p>
           </div>
@@ -220,11 +220,11 @@ const InternalCartSummary = ({
   return (
     <div className="flex flex-col">
       {/* Header ringkas */}
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#272438]">
-        <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+      <div className="flex items-center justify-between mb-4 pb-3 border-b border-nz-border">
+        <span className="text-xs font-bold text-nz-muted uppercase tracking-wider">
           Ringkasan Pesanan
         </span>
-        <span className="text-[11px] font-bold text-[#9D26FF] bg-[#9D26FF]/15 px-2.5 py-0.5 rounded-full border border-[#9D26FF]/30">
+        <span className="text-[11px] font-bold text-nz-primary bg-nz-primary/15 px-2.5 py-0.5 rounded-full border border-[#9D26FF]/30">
           {items?.length || 0} item
         </span>
       </div>
@@ -247,10 +247,10 @@ const InternalCartSummary = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   key={itemId}
-                  className="p-3 rounded-xl bg-[#181625] border border-[#272438] flex flex-col gap-2.5"
+                  className="p-3 rounded-xl bg-nz-surface border border-nz-border flex flex-col gap-2.5"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#12111A] overflow-hidden flex-shrink-0 border border-[#272438]">
+                    <div className="w-10 h-10 rounded-lg bg-nz-surface overflow-hidden flex-shrink-0 border border-nz-border">
                       {itemImg ? (
                         <img
                           src={itemImg}
@@ -258,21 +258,21 @@ const InternalCartSummary = ({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[10px] text-zinc-400 font-bold">
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-nz-muted font-bold">
                           NZ
                         </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-white truncate leading-tight" title={itemTitle}>
+                      <p className="text-xs font-bold text-nz-text truncate leading-tight" title={itemTitle}>
                         {itemTitle}
                       </p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[11px] font-mono font-bold text-[#9D26FF] dark:text-[#24C6F5]">
+                        <span className="text-[11px] font-mono font-bold text-nz-primary dark:text-nz-cyan">
                           IDR {Number(item.price || item.harga || 0).toLocaleString('id-ID')}
                         </span>
                         {item.size && (
-                          <span className="text-[9px] bg-[#1E1C2E] border border-[#272438] px-1.5 py-0.2 rounded text-zinc-300 font-bold uppercase font-mono">
+                          <span className="text-[9px] bg-nz-hover border border-nz-border px-1.5 py-0.2 rounded text-nz-text/80 font-bold uppercase font-mono">
                             {item.size}
                           </span>
                         )}
@@ -281,23 +281,23 @@ const InternalCartSummary = ({
                   </div>
 
                   {/* Kontrol Qty (+ / -) & Subtotal */}
-                  <div className="flex items-center justify-between pt-2 border-t border-[#272438]/80">
-                    <div className="flex items-center bg-[#12111A] rounded-lg border border-[#272438] p-0.5">
+                  <div className="flex items-center justify-between pt-2 border-t border-nz-border/80">
+                    <div className="flex items-center bg-nz-surface rounded-lg border border-nz-border p-0.5">
                       <button
                         type="button"
                         onClick={() => onUpdateQty && onUpdateQty(item, -1)}
-                        className="w-6 h-6 flex items-center justify-center hover:bg-white/10 rounded text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                        className="w-6 h-6 flex items-center justify-center hover:bg-nz-hover rounded text-nz-muted hover:text-nz-text transition-colors cursor-pointer"
                         title="Kurangi"
                       >
                         <FaMinus className="text-[8px]" />
                       </button>
-                      <span className="w-7 text-center text-xs font-mono font-bold text-white">
+                      <span className="w-7 text-center text-xs font-mono font-bold text-nz-text">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => onUpdateQty && onUpdateQty(item, 1)}
-                        className="w-6 h-6 flex items-center justify-center hover:bg-white/10 rounded text-[#9D26FF] dark:text-[#24C6F5] transition-colors cursor-pointer"
+                        className="w-6 h-6 flex items-center justify-center hover:bg-nz-hover rounded text-nz-primary dark:text-nz-cyan transition-colors cursor-pointer"
                         title="Tambah"
                       >
                         <FaPlus className="text-[8px]" />
@@ -305,13 +305,13 @@ const InternalCartSummary = ({
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] text-zinc-400 font-mono">
+                      <span className="text-[11px] text-nz-muted font-mono">
                         IDR {((item.price || item.harga || 0) * item.quantity).toLocaleString('id-ID')}
                       </span>
                       <button
                         type="button"
                         onClick={() => onRemoveItem && onRemoveItem(item)}
-                        className="p-1.5 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-nz-muted hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                         title="Hapus item"
                       >
                         <FaTrash className="text-[10px]" />
@@ -323,14 +323,14 @@ const InternalCartSummary = ({
             })}
           </AnimatePresence>
         ) : (
-          <div className="py-8 px-4 text-center rounded-xl border border-dashed border-[#272438]">
-            <p className="text-xs font-medium text-zinc-400 mb-2">
+          <div className="py-8 px-4 text-center rounded-xl border border-dashed border-nz-border">
+            <p className="text-xs font-medium text-nz-muted mb-2">
               Keranjang kamu kosong
             </p>
             <button
               type="button"
               onClick={onBackToShop}
-              className="text-[11px] font-bold uppercase tracking-wider text-[#9D26FF] dark:text-[#24C6F5] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-bold uppercase tracking-wider text-nz-primary dark:text-nz-cyan hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
               + Tambah Pesanan
             </button>
@@ -339,11 +339,11 @@ const InternalCartSummary = ({
       </div>
 
       {/* Total */}
-      <div className="flex items-center justify-between pt-3 border-t border-[#272438] mb-4">
-        <span className="text-xs font-semibold text-zinc-400">
+      <div className="flex items-center justify-between pt-3 border-t border-nz-border mb-4">
+        <span className="text-xs font-semibold text-nz-muted">
           Total
         </span>
-        <span className="text-base font-bold text-white font-mono">
+        <span className="text-base font-bold text-nz-text font-mono">
           IDR {(total || 0).toLocaleString('id-ID')}
         </span>
       </div>
@@ -353,7 +353,7 @@ const InternalCartSummary = ({
         type="button"
         onClick={onConfirm}
         disabled={isDisabled || !hasItems}
-        className="w-full bg-[#9D26FF] hover:bg-[#8215db] text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center transition-all disabled:opacity-50 active:scale-95 shadow-md shadow-[#9D26FF]/20 cursor-pointer"
+        className="w-full bg-nz-primary hover:bg-nz-primary-hover text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center transition-all disabled:opacity-50 active:scale-95 shadow-md shadow-[#9D26FF]/20 cursor-pointer"
       >
         Konfirmasi Pesanan
       </button>
@@ -431,13 +431,13 @@ const CheckoutProcess = ({
     
     return (
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-[700px] mx-auto text-center space-y-5 pt-4 pb-12 px-4">
-        <div className="w-14 h-14 rounded-full bg-[#9D26FF] flex items-center justify-center text-white text-xl shadow-lg shadow-[#9D26FF]/40 mx-auto">
+        <div className="w-14 h-14 rounded-full bg-nz-primary flex items-center justify-center text-white text-xl shadow-lg shadow-[#9D26FF]/40 mx-auto">
           <FaCheckCircle />
         </div>
         
         <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">Terima Kasih!</h2>
-          <p className="text-xs text-zinc-400 font-medium">Pesanan kamu sudah diterima oleh <span className="text-[#9D26FF] font-bold">NOIZE</span>.</p>
+          <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-nz-text">Terima Kasih!</h2>
+          <p className="text-xs text-nz-muted font-medium">Pesanan kamu sudah diterima oleh <span className="text-nz-primary font-bold">NOIZE</span>.</p>
         </div>
 
         <div className="space-y-4">
@@ -456,7 +456,7 @@ const CheckoutProcess = ({
                   <FaWhatsapp className="text-base" />
                   <span>Gabung Channel WhatsApp</span>
                 </a>
-                <p className="text-[10px] text-zinc-400">
+                <p className="text-[10px] text-nz-muted">
                   Info jadwal & pengambilan akan dibagikan via WhatsApp Channel & Instagram
                 </p>
               </div>
@@ -468,12 +468,12 @@ const CheckoutProcess = ({
                 href="https://instagram.com/noize.official"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#181625] hover:bg-[#201d32] border border-[#272438] text-white py-3 px-6 rounded-xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2.5 active:scale-98 transition-all"
+                className="w-full bg-nz-surface hover:bg-[#201d32] border border-nz-border text-nz-text py-3 px-6 rounded-xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2.5 active:scale-98 transition-all"
               >
                 <FaInstagram className="text-base text-pink-500" />
                 <span>Post Nota ke IG Story</span>
               </a>
-              <p className="text-[10px] text-zinc-500">
+              <p className="text-[10px] text-nz-muted">
                 Tag @noize.official dan dukung oshimu!
               </p>
             </div>
@@ -481,8 +481,8 @@ const CheckoutProcess = ({
         </div>
 
         {step === 3 && merchCart?.length > 0 && (
-          <div className="p-4 rounded-xl bg-[#181625] border border-[#272438] max-w-md mx-auto text-center space-y-2.5">
-            <p className="text-xs font-bold text-zinc-300">
+          <div className="p-4 rounded-xl bg-nz-surface border border-nz-border max-w-md mx-auto text-center space-y-2.5">
+            <p className="text-xs font-bold text-nz-text/80">
               Kamu masih punya {merchCart.length} item Merchandise di keranjang!
             </p>
             <button
@@ -497,14 +497,14 @@ const CheckoutProcess = ({
         )}
 
         {step === 5 && cart?.length > 0 && (
-          <div className="p-4 rounded-xl bg-[#181625] border border-[#272438] max-w-md mx-auto text-center space-y-2.5">
-            <p className="text-xs font-bold text-zinc-300">
+          <div className="p-4 rounded-xl bg-nz-surface border border-nz-border max-w-md mx-auto text-center space-y-2.5">
+            <p className="text-xs font-bold text-nz-text/80">
               Kamu masih punya {cart.length} tiket Cheki di keranjang!
             </p>
             <button
               type="button"
               onClick={() => { setStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="bg-[#9D26FF] hover:bg-[#8215db] text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-md active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="bg-nz-primary hover:bg-nz-primary-hover text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-md active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Lanjut Bayar Tiket Cheki</span>
               <FaChevronRight className="text-[9px]" />
@@ -515,7 +515,7 @@ const CheckoutProcess = ({
         <button 
           type="button" 
           onClick={() => { setStep(1); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
-          className="text-zinc-400 hover:text-white font-bold text-xs transition-colors inline-flex items-center gap-1.5 pt-2 cursor-pointer"
+          className="text-nz-muted hover:text-nz-text font-bold text-xs transition-colors inline-flex items-center gap-1.5 pt-2 cursor-pointer"
         >
           <span>Kembali ke Shop</span>
           <FaChevronRight className="text-[8px]" />
@@ -593,22 +593,22 @@ const CheckoutProcess = ({
       className="max-w-[1100px] mx-auto px-4 pb-8 lg:pb-16"
     >
       {/* ===== MOBILE COLLAPSIBLE ORDER SUMMARY ===== */}
-      <div className="lg:hidden mb-5 bg-[#13121D] rounded-xl border border-[#272438] overflow-hidden">
+      <div className="lg:hidden mb-5 bg-nz-surface rounded-xl border border-nz-border overflow-hidden">
         <button
           type="button"
           onClick={() => setMobileSummaryOpen(!mobileSummaryOpen)}
-          className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-nz-text/80 hover:text-nz-text transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <span>Ringkasan Pesanan ({(step === 2 ? cart : merchCart)?.length || 0} item)</span>
             <FaChevronDown className={`text-[10px] transition-transform duration-200 ${mobileSummaryOpen ? 'rotate-180' : ''}`} />
           </div>
-          <span className="font-mono font-bold text-white">
+          <span className="font-mono font-bold text-nz-text">
             IDR {(currentTotal || 0).toLocaleString('id-ID')}
           </span>
         </button>
         {mobileSummaryOpen && (
-          <div className="p-4 pt-2 border-t border-[#272438] space-y-3">
+          <div className="p-4 pt-2 border-t border-nz-border space-y-3">
             {(step === 2 ? cart : merchCart)?.map((item) => {
               const itemId = item.cartId || item.id
               const itemTitle = step === 2
@@ -617,11 +617,11 @@ const CheckoutProcess = ({
               return (
                 <div key={itemId} className="flex items-center justify-between text-xs py-1">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-zinc-400 font-bold">{item.quantity}x</span>
+                    <span className="font-mono text-nz-muted font-bold">{item.quantity}x</span>
                     <span className="text-zinc-200 truncate" title={itemTitle}>{itemTitle}</span>
-                    {item.size && <span className="text-[10px] font-mono text-zinc-400 uppercase">({item.size})</span>}
+                    {item.size && <span className="text-[10px] font-mono text-nz-muted uppercase">({item.size})</span>}
                   </div>
-                  <span className="font-mono font-semibold text-white shrink-0 ml-2">
+                  <span className="font-mono font-semibold text-nz-text shrink-0 ml-2">
                     IDR {((item.price || item.harga || 0) * item.quantity).toLocaleString('id-ID')}
                   </span>
                 </div>
@@ -635,16 +635,16 @@ const CheckoutProcess = ({
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
 
         {/* ===== KOLOM KIRI: FORM CHECKOUT (~60%) ===== */}
-        <div className="w-full lg:w-[60%] bg-[#13121D] rounded-2xl p-5 sm:p-7 border border-[#272438] shadow-xl space-y-6">
+        <div className="w-full lg:w-[60%] bg-nz-surface rounded-2xl p-5 sm:p-7 border border-nz-border shadow-xl space-y-6">
           
           {/* Sederhana: Tombol Kembali + teks "Kembali ke Shop" */}
           <div className="flex items-center">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition-colors group cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-nz-muted hover:text-nz-text transition-colors group cursor-pointer"
             >
-              <div className="w-6 h-6 rounded-lg bg-[#1E1C2E] border border-[#272438] flex items-center justify-center group-hover:border-zinc-500 transition-colors">
+              <div className="w-6 h-6 rounded-lg bg-nz-hover border border-nz-border flex items-center justify-center group-hover:border-zinc-500 transition-colors">
                 <FaChevronRight className="rotate-180 text-[8px]" />
               </div>
               <span>Kembali ke Shop</span>
@@ -653,7 +653,7 @@ const CheckoutProcess = ({
 
           {/* Judul: Checkout (Ukuran lebih kecil, tanpa garis dekoratif) */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-nz-text uppercase tracking-tight">
               Checkout
             </h2>
           </div>
@@ -680,7 +680,7 @@ const CheckoutProcess = ({
             {/* Nama & kontak */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300">
+                <label className="text-xs font-semibold text-nz-text/80">
                   Nama panggilan *
                 </label>
                 <input
@@ -693,11 +693,11 @@ const CheckoutProcess = ({
                       ? setFormData({ ...formData, nama_panggilan: e.target.value })
                       : setMerchForm({ ...merchForm, nama_lengkap: e.target.value })
                   }
-                  className="w-full text-sm bg-[#181625] border border-[#272438] focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-white"
+                  className="w-full text-sm bg-nz-surface border border-nz-border focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-nz-text"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300">
+                <label className="text-xs font-semibold text-nz-text/80">
                   {step === 2 ? 'WhatsApp / IG *' : 'Nomor WhatsApp *'}
                 </label>
                 <input
@@ -710,7 +710,7 @@ const CheckoutProcess = ({
                       ? setFormData({ ...formData, kontak: e.target.value })
                       : setMerchForm({ ...merchForm, whatsapp: e.target.value })
                   }
-                  className="w-full text-sm bg-[#181625] border border-[#272438] focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-white"
+                  className="w-full text-sm bg-nz-surface border border-nz-border focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-nz-text"
                 />
               </div>
             </div>
@@ -718,7 +718,7 @@ const CheckoutProcess = ({
             {/* Instagram — khusus merch */}
             {step === 4 && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300">
+                <label className="text-xs font-semibold text-nz-text/80">
                   Instagram (opsional)
                 </label>
                 <input
@@ -728,7 +728,7 @@ const CheckoutProcess = ({
                   onChange={(e) =>
                     setMerchForm({ ...merchForm, instagram: e.target.value })
                   }
-                  className="w-full text-sm bg-[#181625] border border-[#272438] focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-white"
+                  className="w-full text-sm bg-nz-surface border border-nz-border focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none transition-all placeholder:text-zinc-600 text-nz-text"
                 />
               </div>
             )}
@@ -736,14 +736,14 @@ const CheckoutProcess = ({
             {/* Upload bukti pembayaran */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-zinc-300">
+                <label className="text-xs font-semibold text-nz-text/80">
                   Bukti pembayaran *
                 </label>
                 {activeFilePreview && (
                   <button
                     type="button"
                     onClick={() => setShowPhotoModal(true)}
-                    className="text-[10px] font-bold text-[#9D26FF] dark:text-[#24C6F5] flex items-center gap-1 bg-[#1E1C2E] px-2 py-0.5 rounded-md border border-[#272438] hover:border-zinc-500 transition-all cursor-pointer"
+                    className="text-[10px] font-bold text-nz-primary dark:text-nz-cyan flex items-center gap-1 bg-nz-hover px-2 py-0.5 rounded-md border border-nz-border hover:border-zinc-500 transition-all cursor-pointer"
                   >
                     <FaCheckCircle className="text-[9px]" /> Lihat foto
                   </button>
@@ -788,16 +788,16 @@ const CheckoutProcess = ({
                 }}
                 className={`relative rounded-xl border border-dashed transition-all cursor-pointer overflow-hidden group h-24 flex items-center justify-center ${
                   isDragging
-                    ? 'border-[#9D26FF] bg-[#9D26FF]/15'
+                    ? 'border-[#9D26FF] bg-nz-primary/15'
                     : activeFilePreview
-                    ? 'border-[#9D26FF]/60 bg-[#181625]'
-                    : 'border-[#272438] hover:border-zinc-500 bg-[#181625]/60'
+                    ? 'border-[#9D26FF]/60 bg-nz-surface'
+                    : 'border-nz-border hover:border-zinc-500 bg-nz-surface/60'
                 }`}
               >
                 {isDragging ? (
                   <div className="flex flex-col items-center justify-center p-3 text-center pointer-events-none">
-                    <FaUpload className="text-xl text-[#9D26FF] mb-1" />
-                    <p className="text-xs font-bold text-white">
+                    <FaUpload className="text-xl text-nz-primary mb-1" />
+                    <p className="text-xs font-bold text-nz-text">
                       Lepaskan foto di sini
                     </p>
                   </div>
@@ -817,27 +817,27 @@ const CheckoutProcess = ({
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-white">
+                      <p className="text-xs font-bold text-nz-text">
                         Foto sudah dipilih
                       </p>
-                      <p className="text-[11px] text-zinc-400 mt-0.5">
+                      <p className="text-[11px] text-nz-muted mt-0.5">
                         Ketuk foto untuk preview · Ketuk area ini untuk ganti
                       </p>
                     </div>
-                    <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-[#9D26FF]/15 flex items-center justify-center border border-[#9D26FF]/30">
-                      <FaCheckCircle className="text-[#9D26FF] text-xs" />
+                    <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-nz-primary/15 flex items-center justify-center border border-[#9D26FF]/30">
+                      <FaCheckCircle className="text-nz-primary text-xs" />
                     </div>
                   </div>
                 ) : (
                   <div className="flex items-center gap-3 px-4 w-full">
-                    <div className="w-9 h-9 rounded-lg bg-[#12111A] border border-[#272438] flex items-center justify-center text-zinc-400 group-hover:text-white transition-colors flex-shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-nz-surface border border-nz-border flex items-center justify-center text-nz-muted group-hover:text-nz-text transition-colors flex-shrink-0">
                       <FaCamera className="text-sm" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-white">
+                      <p className="text-xs font-bold text-nz-text">
                         Upload bukti pembayaran
                       </p>
-                      <p className="text-[11px] text-zinc-400 mt-0.5">
+                      <p className="text-[11px] text-nz-muted mt-0.5">
                         Klik untuk memilih atau seret (drag & drop) gambar ke sini
                       </p>
                     </div>
@@ -855,7 +855,7 @@ const CheckoutProcess = ({
 
             {/* Catatan (alamiah, tanpa min-height yang memaksa) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">
+              <label className="text-xs font-semibold text-nz-text/80">
                 Catatan pesanan / alamat pengiriman (opsional)
               </label>
               <textarea
@@ -867,7 +867,7 @@ const CheckoutProcess = ({
                     ? setFormData({ ...formData, catatan: e.target.value })
                     : setMerchForm({ ...merchForm, catatan: e.target.value })
                 }
-                className="w-full text-sm bg-[#181625] border border-[#272438] focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none resize-y transition-all placeholder:text-zinc-600 text-white"
+                className="w-full text-sm bg-nz-surface border border-nz-border focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] rounded-xl px-4 py-3 font-medium outline-none resize-y transition-all placeholder:text-zinc-600 text-nz-text"
               />
             </div>
 
@@ -896,7 +896,7 @@ const CheckoutProcess = ({
 
         {/* ===== KOLOM KANAN: RINGKASAN PESANAN STICKY (~40%) ===== */}
         <div className="hidden lg:block w-[40%] sticky top-24 self-start">
-          <div className="bg-[#13121D] rounded-2xl p-6 border border-[#272438] shadow-xl">
+          <div className="bg-nz-surface rounded-2xl p-6 border border-nz-border shadow-xl">
             <InternalCartSummary
               items={step === 2 ? cart : merchCart}
               type={step === 2 ? 'cheki' : 'merch'}
@@ -941,20 +941,20 @@ const CheckoutProcess = ({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-[#13121D] rounded-2xl overflow-hidden border border-[#272438] shadow-2xl max-w-lg w-full cursor-default"
+              className="relative bg-nz-surface rounded-2xl overflow-hidden border border-nz-border shadow-2xl max-w-lg w-full cursor-default"
             >
               {/* Header modal */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#272438]">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-nz-border">
                 <div className="flex items-center gap-2">
-                  <FaCheckCircle className="text-[#9D26FF] text-sm" />
-                  <span className="text-sm font-bold text-white">
+                  <FaCheckCircle className="text-nz-primary text-sm" />
+                  <span className="text-sm font-bold text-nz-text">
                     Preview Bukti Pembayaran
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPhotoModal(false)}
-                  className="w-7 h-7 rounded-lg bg-[#181625] border border-[#272438] flex items-center justify-center text-zinc-400 hover:text-white transition-all cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-nz-surface border border-nz-border flex items-center justify-center text-nz-muted hover:text-nz-text transition-all cursor-pointer"
                 >
                   ✕
                 </button>
@@ -970,7 +970,7 @@ const CheckoutProcess = ({
               </div>
 
               {/* Footer modal */}
-              <div className="p-4 border-t border-[#272438] flex gap-3">
+              <div className="p-4 border-t border-nz-border flex gap-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -981,14 +981,14 @@ const CheckoutProcess = ({
                         : merchFileInputRef.current?.click()
                     }, 200)
                   }}
-                  className="flex-1 py-2.5 rounded-xl border border-[#272438] text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-nz-border text-xs font-bold text-nz-text/80 hover:text-nz-text hover:bg-nz-hover/60 transition-all cursor-pointer"
                 >
                   Ganti Foto
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowPhotoModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-[#9D26FF] text-white text-xs font-bold hover:bg-[#8215db] transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-nz-primary text-white text-xs font-bold hover:bg-nz-primary-hover transition-all cursor-pointer"
                 >
                   Sudah Benar
                 </button>
@@ -1025,7 +1025,7 @@ const CheckoutProcess = ({
                 <button
                   type="button"
                   onClick={() => setShowQrisModal(false)}
-                  className="text-zinc-500 hover:text-zinc-800 p-1.5 rounded-lg hover:bg-zinc-100 transition-colors"
+                  className="text-nz-muted hover:text-zinc-800 p-1.5 rounded-lg hover:bg-zinc-100 transition-colors"
                 >
                   <FaTimes />
                 </button>
@@ -1040,7 +1040,7 @@ const CheckoutProcess = ({
               </div>
 
               <div className="bg-zinc-100 p-2.5 rounded-xl">
-                <span className="text-[10px] text-zinc-500 font-bold uppercase block">Total Nominal:</span>
+                <span className="text-[10px] text-nz-muted font-bold uppercase block">Total Nominal:</span>
                 <span className="text-base font-black font-mono text-zinc-900">
                   IDR {(currentTotal || 0).toLocaleString('id-ID')}
                 </span>
@@ -1064,7 +1064,7 @@ const CheckoutProcess = ({
                     window.open(payment.qrisImage, '_blank')
                   }
                 }}
-                className="w-full py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md"
+                className="w-full py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md"
               >
                 <FaDownload className="text-xs" />
                 <span>Simpan Gambar ke Perangkat</span>
@@ -1075,14 +1075,14 @@ const CheckoutProcess = ({
       </AnimatePresence>
 
       {/* ===== STICKY BOTTOM BAR MOBILE ===== */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-[#13121D]/95 backdrop-blur-xl border-t border-[#272438] px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-nz-surface/95 backdrop-blur-xl border-t border-nz-border px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
         <div className="max-w-md mx-auto flex items-center justify-between gap-4">
           <div className="flex flex-col min-w-0">
-            <span className="text-[10px] text-zinc-400 font-medium leading-none">
+            <span className="text-[10px] text-nz-muted font-medium leading-none">
               Total pesanan
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-base font-bold font-mono text-white truncate">
+              <span className="text-base font-bold font-mono text-nz-text truncate">
                 IDR {(currentTotal || 0).toLocaleString('id-ID')}
               </span>
             </div>
@@ -1091,7 +1091,7 @@ const CheckoutProcess = ({
             type="button"
             onClick={triggerCheckoutSubmit}
             disabled={isSubmitDisabled}
-            className="flex-1 bg-[#9D26FF] hover:bg-[#8215db] text-white py-3 px-5 rounded-xl font-bold text-xs shadow-md shadow-[#9D26FF]/25 flex items-center justify-center transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
+            className="flex-1 bg-nz-primary hover:bg-nz-primary-hover text-white py-3 px-5 rounded-xl font-bold text-xs shadow-md shadow-[#9D26FF]/25 flex items-center justify-center transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
           >
             Konfirmasi Pesanan
           </button>
@@ -1112,9 +1112,9 @@ const LoadingOverlay = ({ isVisible, message }) => (
         exit={{ opacity: 0 }} 
         className="fixed inset-0 z-[9999] bg-[#070B14]/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
       >
-        <div className="w-10 h-10 rounded-full border-2 border-[#272438] border-t-[#9D26FF] animate-spin mb-4" />
-        <h3 className="text-base font-bold text-white tracking-wide">{message}</h3>
-        <p className="text-xs text-zinc-400 mt-1">Mohon tunggu sebentar ya!</p>
+        <div className="w-10 h-10 rounded-full border-2 border-nz-border border-t-[#9D26FF] animate-spin mb-4" />
+        <h3 className="text-base font-bold text-nz-text tracking-wide">{message}</h3>
+        <p className="text-xs text-nz-muted mt-1">Mohon tunggu sebentar ya!</p>
       </motion.div>
     )}
   </AnimatePresence>

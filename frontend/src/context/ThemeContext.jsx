@@ -6,23 +6,50 @@ const ThemeContext = createContext({
   setTheme: () => {}
 })
 
+const getInitialTheme = () => {
+  try {
+    const saved = localStorage.getItem('noize-theme')
+    if (saved === 'light' || saved === 'dark') return saved
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light'
+    }
+  } catch (e) {
+    // ignore storage errors
+  }
+  return 'dark'
+}
+
 export const ThemeProvider = ({ children }) => {
-  const [theme, setThemeState] = useState('dark')
+  const [theme, setThemeState] = useState(getInitialTheme)
 
   useEffect(() => {
     const root = document.documentElement
-    root.classList.add('dark')
-    root.classList.remove('light')
-    document.body.classList.add('dark-theme')
-    document.body.classList.remove('light-theme')
-    localStorage.setItem('noize-theme', 'dark')
-  }, [])
+    root.setAttribute('data-theme', theme)
+    root.classList.remove('dark', 'light')
+    root.classList.add(theme)
 
-  const toggleTheme = () => {}
-  const setTheme = () => {}
+    document.body.classList.remove('dark-theme', 'light-theme', 'dark', 'light')
+    document.body.classList.add(theme === 'dark' ? 'dark-theme' : 'light-theme', theme)
+
+    try {
+      localStorage.setItem('noize-theme', theme)
+    } catch (e) {
+      // ignore storage errors
+    }
+  }, [theme])
+
+  const setTheme = (nextTheme) => {
+    if (nextTheme === 'light' || nextTheme === 'dark') {
+      setThemeState(nextTheme)
+    }
+  }
+
+  const toggleTheme = () => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
 
   return (
-    <ThemeContext.Provider value={{ theme: 'dark', toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   )

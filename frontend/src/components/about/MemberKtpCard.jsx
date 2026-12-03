@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { FaInstagram } from 'react-icons/fa'
 import { formatInstagramUrl, formatInstagramDisplay } from '../../lib/instagramUtils'
 import { getAssetPath } from '../../lib/pathUtils'
@@ -23,35 +23,35 @@ const MemberKtpCard = ({ member, index = 0 }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.08 }}
-      className="w-full bg-[#13121D] rounded-2xl sm:rounded-3xl border border-[#272438] hover:border-[#9D26FF]/60 transition-all duration-300 p-5 sm:p-6 shadow-lg group overflow-hidden"
+      className="w-full bg-nz-surface rounded-2xl sm:rounded-3xl border border-nz-border hover:border-[#9D26FF]/60 transition-all duration-300 p-5 sm:p-6 shadow-lg group overflow-hidden"
     >
-      {/* ── CARD HEADER (NOMOR & TAGLINE) ── */}
-      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#272438]">
+      {/* â”€â”€ CARD HEADER (NOMOR & TAGLINE) â”€â”€ */}
+      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-nz-border">
         <div className="flex items-center gap-3">
-          <span className="w-8 h-8 rounded-lg bg-[#1E1C2E] border border-white/10 flex items-center justify-center font-mono font-black text-sm text-[#9D26FF]">
+          <span className="w-8 h-8 rounded-lg bg-nz-hover border border-nz-border flex items-center justify-center font-mono font-black text-sm text-nz-primary">
             {displayNumber}
           </span>
           <div>
-            <span className="text-xs font-black tracking-wider uppercase text-white block">
+            <span className="text-xs font-black tracking-wider uppercase text-nz-text block">
               NOIZE IDOL
             </span>
-            <span className="text-[10px] font-mono text-zinc-400 uppercase">
+            <span className="text-[10px] font-mono text-nz-muted uppercase">
               BIODATA MEMBER
             </span>
           </div>
         </div>
 
         {memberTagline && (
-          <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#9D26FF]/15 text-[#9D26FF] border border-[#9D26FF]/30">
+          <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-nz-primary/15 text-nz-primary border border-[#9D26FF]/30">
             {memberTagline}
           </span>
         )}
       </div>
 
-      {/* ── CARD BODY (FOTO DI KIRI, DATA DI KANAN) ── */}
+      {/* â”€â”€ CARD BODY (FOTO DI KIRI, DATA DI KANAN) â”€â”€ */}
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
         {/* Foto Idol */}
-        <div className="relative w-36 h-48 sm:w-40 sm:h-52 rounded-xl overflow-hidden bg-[#09090B] border border-[#272438] shrink-0 shadow-md">
+        <div className="relative w-36 h-48 sm:w-40 sm:h-52 rounded-xl overflow-hidden bg-nz-bg border border-nz-border shrink-0 shadow-md">
           <img 
             src={photo} 
             alt={memberName} 
@@ -69,10 +69,10 @@ const MemberKtpCard = ({ member, index = 0 }) => {
           {/* Baris Nama & Instagram di Samping Kanan (Agak Jauh) */}
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block">
                 NAMA PANGGUNG
               </span>
-              <h3 className="text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#9D26FF] transition-colors leading-tight truncate">
+              <h3 className="text-2xl font-black text-nz-text uppercase tracking-tight group-hover:text-nz-primary transition-colors leading-tight truncate">
                 {memberName}
               </h3>
             </div>
@@ -91,26 +91,26 @@ const MemberKtpCard = ({ member, index = 0 }) => {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 pt-1 border-t border-[#272438]/60 text-xs">
+          <div className="grid grid-cols-2 gap-3 pt-1 border-t border-nz-border/60 text-xs">
             <div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase block">Tanggal Lahir</span>
+              <span className="text-[10px] font-mono text-nz-muted uppercase block">Tanggal Lahir</span>
               <span className="font-bold text-zinc-200 block">{birthDate}</span>
             </div>
             <div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase block">Peran / Role</span>
+              <span className="text-[10px] font-mono text-nz-muted uppercase block">Peran / Role</span>
               <span className="font-bold text-zinc-200 block">Idol, Singer</span>
             </div>
           </div>
 
           <div className="pt-1 text-xs">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Hobi</span>
-            <span className="font-medium text-zinc-300 block">{hobbies}</span>
+            <span className="text-[10px] font-mono text-nz-muted uppercase block">Hobi</span>
+            <span className="font-medium text-nz-text/80 block">{hobbies}</span>
           </div>
 
           {bio && (
             <div className="pt-1 text-xs">
-              <span className="text-[10px] font-mono text-zinc-400 uppercase block">Jikoshoukai / Catchphrase</span>
-              <p className="text-xs text-zinc-300 italic leading-relaxed">
+              <span className="text-[10px] font-mono text-nz-muted uppercase block">Jikoshoukai / Catchphrase</span>
+              <p className="text-xs text-nz-text/80 italic leading-relaxed">
                 "{bio}"
               </p>
             </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+﻿import React, { useState, useEffect, useRef } from 'react'
 import {
   FaBookOpen,
   FaCheckCircle,
@@ -202,24 +202,24 @@ const GuideTab = ({ setActiveTab }) => {
   return (
     <div className="space-y-4 sm:space-y-6 pb-8">
       {/* Header */}
-      <div className="bg-[#13121D]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div className="bg-nz-surface backdrop-blur-xl border border-nz-border rounded-2xl p-4 sm:p-6 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-[#9D26FF]/20 border border-[#9D26FF]/40 flex items-center justify-center text-[#9D26FF] shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-nz-primary/20 border border-[#9D26FF]/40 flex items-center justify-center text-nz-primary shrink-0">
               <FaBookOpen className="text-lg" />
             </div>
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-nz-text tracking-tight">
                 Panduan Website & Dashboard
               </h2>
-              <p className="text-[15px] text-zinc-300 mt-1 leading-relaxed">
+              <p className="text-[15px] text-nz-text/80 mt-1 leading-relaxed">
                 Panduan singkat cara kerja dan pengaturan isi website NOIZE.
               </p>
             </div>
           </div>
 
           <div className="relative w-full md:w-80 shrink-0">
-            <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm pointer-events-none" />
+            <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted text-sm pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -228,7 +228,7 @@ const GuideTab = ({ setActiveTab }) => {
                 if (selectedSection) setSelectedSection(null)
               }}
               placeholder="Cari panduan, mis: OTS, QRIS, stok..."
-              className="w-full pl-10 pr-4 py-3 bg-[#1E1C2E] border border-white/10 rounded-xl text-[15px] text-white placeholder-zinc-500 focus:outline-none focus:border-[#9D26FF]"
+              className="w-full pl-10 pr-4 py-3 bg-nz-hover border border-nz-border rounded-xl text-[15px] text-nz-text placeholder-zinc-500 focus:outline-none focus:border-[#9D26FF]"
             />
           </div>
         </div>
@@ -236,12 +236,12 @@ const GuideTab = ({ setActiveTab }) => {
 
       {/* Wajib Dilakukan & Jangan Dilakukan */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-        <div className="bg-[#13121D]/90 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-2.5 sm:space-y-3 shadow-lg">
+        <div className="bg-nz-surface border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-2.5 sm:space-y-3 shadow-lg">
           <div className="flex items-center gap-2 text-emerald-400 font-bold text-base">
             <FaCheckCircle />
             <span>Wajib Dilakukan</span>
           </div>
-          <ul className="space-y-2.5 text-[15px] text-zinc-200 leading-relaxed">
+          <ul className="space-y-2.5 text-[15px] text-nz-text/85 leading-relaxed">
             {MUST_DO.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="text-emerald-400 font-bold mt-0.5">•</span>
@@ -251,12 +251,12 @@ const GuideTab = ({ setActiveTab }) => {
           </ul>
         </div>
 
-        <div className="bg-[#13121D]/90 border border-rose-500/25 rounded-2xl p-4 sm:p-5 space-y-2.5 sm:space-y-3 shadow-lg">
+        <div className="bg-nz-surface border border-rose-500/25 rounded-2xl p-4 sm:p-5 space-y-2.5 sm:space-y-3 shadow-lg">
           <div className="flex items-center gap-2 text-rose-400 font-bold text-base">
             <FaTimesCircle />
             <span>Jangan Dilakukan</span>
           </div>
-          <ul className="space-y-2.5 text-[15px] text-zinc-200 leading-relaxed">
+          <ul className="space-y-2.5 text-[15px] text-nz-text/85 leading-relaxed">
             {DO_NOT.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="text-rose-400 font-bold mt-0.5">•</span>
@@ -269,27 +269,27 @@ const GuideTab = ({ setActiveTab }) => {
 
       {/* Area Konten: Daftar 1 Kolom ATAU Halaman Detail Inline */}
       {selectedSection ? (
-        <div ref={detailRef} className="bg-[#13121D]/90 border border-[#9D26FF]/40 rounded-2xl p-4 sm:p-6 space-y-5 sm:space-y-6 shadow-xl scroll-mt-4">
+        <div ref={detailRef} className="bg-nz-surface border border-[#9D26FF]/40 rounded-2xl p-4 sm:p-6 space-y-5 sm:space-y-6 shadow-xl scroll-mt-4">
           {/* Tombol Kembali + Header Detail */}
-          <div className="space-y-4 pb-4 border-b border-white/10">
+          <div className="space-y-4 pb-4 border-b border-nz-border">
             <button
               type="button"
               onClick={() => setSelectedSection(null)}
-              className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold text-zinc-200 hover:text-white transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-sm font-bold text-nz-text/85 hover:text-nz-text transition"
             >
               <FaArrowLeft className="text-xs" />
               <span>Kembali ke Panduan</span>
             </button>
 
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-[#9D26FF]/20 border border-[#9D26FF]/40 flex items-center justify-center text-[#9D26FF] shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-nz-primary/20 border border-[#9D26FF]/40 flex items-center justify-center text-nz-primary shrink-0">
                 <selectedSection.icon className="text-lg" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-white">
+                <h3 className="text-lg sm:text-xl font-black text-nz-text">
                   {selectedSection.title}
                 </h3>
-                <p className="text-[15px] text-zinc-300 mt-1 leading-relaxed">
+                <p className="text-[15px] text-nz-text/80 mt-1 leading-relaxed">
                   {selectedSection.summary}
                 </p>
               </div>
@@ -298,12 +298,12 @@ const GuideTab = ({ setActiveTab }) => {
 
           {/* Bagian 1: Langkah (untuk alur berurutan) ATAU Daftar Fitur/Bagian (untuk pengaturan non-urutan) */}
           <div className="space-y-3">
-            <h4 className="text-base font-bold text-white">{selectedSection.listHeading}</h4>
+            <h4 className="text-base font-bold text-nz-text">{selectedSection.listHeading}</h4>
             {selectedSection.isOrdered ? (
               <ol className="space-y-3">
                 {selectedSection.items.map((step, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[15px] text-zinc-200 leading-relaxed">
-                    <span className="w-7 h-7 rounded-full bg-[#9D26FF]/20 border border-[#9D26FF]/40 text-[#9D26FF] font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  <li key={i} className="flex items-start gap-3 text-[15px] text-nz-text/85 leading-relaxed">
+                    <span className="w-7 h-7 rounded-full bg-nz-primary/20 border border-[#9D26FF]/40 text-nz-primary font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
                       {i + 1}
                     </span>
                     <span>{step}</span>
@@ -313,8 +313,8 @@ const GuideTab = ({ setActiveTab }) => {
             ) : (
               <ul className="space-y-2.5">
                 {selectedSection.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[15px] text-zinc-200 leading-relaxed">
-                    <span className="text-[#9D26FF] font-bold mt-0.5">•</span>
+                  <li key={i} className="flex items-start gap-2.5 text-[15px] text-nz-text/85 leading-relaxed">
+                    <span className="text-nz-primary font-bold mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -329,7 +329,7 @@ const GuideTab = ({ setActiveTab }) => {
                 <FaLightbulb />
                 <span>Tips</span>
               </div>
-              <p className="text-[15px] text-zinc-200 leading-relaxed">
+              <p className="text-[15px] text-nz-text/85 leading-relaxed">
                 {selectedSection.tips}
               </p>
             </div>
@@ -339,7 +339,7 @@ const GuideTab = ({ setActiveTab }) => {
                 <FaExclamationTriangle />
                 <span>Hati-hati</span>
               </div>
-              <p className="text-[15px] text-zinc-200 leading-relaxed">
+              <p className="text-[15px] text-nz-text/85 leading-relaxed">
                 {selectedSection.caution}
               </p>
             </div>
@@ -347,11 +347,11 @@ const GuideTab = ({ setActiveTab }) => {
 
           {/* Tombol Buka Menu di Bawah */}
           {setActiveTab && (
-            <div className="flex justify-end pt-3 border-t border-white/10">
+            <div className="flex justify-end pt-3 border-t border-nz-border">
               <button
                 type="button"
                 onClick={() => setActiveTab(selectedSection.tabId)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl bg-[#9D26FF] hover:bg-[#8215db] text-white text-sm font-bold transition shadow-lg shadow-[#9D26FF]/25"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-sm font-bold transition shadow-lg shadow-[#9D26FF]/25"
               >
                 <span>Buka Menu {selectedSection.title.replace(/^\d+\.\s*/, '')}</span>
                 <FaArrowRight className="text-xs" />
@@ -360,7 +360,7 @@ const GuideTab = ({ setActiveTab }) => {
           )}
         </div>
       ) : filteredSections.length === 0 ? (
-        <div className="bg-[#13121D]/80 border border-white/10 rounded-2xl p-8 text-center text-zinc-400 text-[15px] space-y-2">
+        <div className="bg-nz-surface border border-nz-border rounded-2xl p-8 text-center text-nz-muted text-[15px] space-y-2">
           <FaExclamationTriangle className="text-amber-400 text-xl mx-auto" />
           <p>Tidak ada panduan yang cocok dengan &ldquo;{searchQuery}&rdquo;.</p>
         </div>
@@ -373,25 +373,25 @@ const GuideTab = ({ setActiveTab }) => {
                 key={section.id}
                 type="button"
                 onClick={() => setSelectedSection(section)}
-                className="w-full text-left bg-[#13121D]/90 border border-white/10 hover:border-[#9D26FF]/60 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shadow-md transition-all hover:bg-[#181624] group"
+                className="w-full text-left bg-nz-surface border border-nz-border hover:border-[#9D26FF]/60 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 shadow-md transition-all hover:bg-nz-surface group"
               >
                 <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#9D26FF]/15 border border-[#9D26FF]/35 flex items-center justify-center text-[#9D26FF] shrink-0 mt-0.5 sm:mt-0">
+                  <div className="w-9 h-9 rounded-xl bg-nz-primary/15 border border-[#9D26FF]/35 flex items-center justify-center text-nz-primary shrink-0 mt-0.5 sm:mt-0">
                     <Icon className="text-sm" />
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 min-w-0">
-                    <span className="text-base font-bold text-white group-hover:text-[#9D26FF] transition-colors shrink-0">
+                    <span className="text-base font-bold text-nz-text group-hover:text-nz-primary transition-colors shrink-0">
                       {section.title}
                     </span>
                     <span className="hidden sm:inline text-zinc-600">—</span>
-                    <span className="text-sm sm:text-[15px] text-zinc-300 leading-snug">
+                    <span className="text-sm sm:text-[15px] text-nz-text/80 leading-snug">
                       {section.summary}
                     </span>
                   </div>
                 </div>
 
-                <div className="w-full sm:w-auto pt-2 border-t border-white/5 sm:pt-0 sm:border-t-0 flex justify-end shrink-0">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#9D26FF] group-hover:translate-x-0.5 transition-transform">
+                <div className="w-full sm:w-auto pt-2 border-t border-nz-border/60 sm:pt-0 sm:border-t-0 flex justify-end shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-nz-primary group-hover:translate-x-0.5 transition-transform">
                     <span>Lihat panduan</span>
                     <FaArrowRight className="text-xs" />
                   </span>
@@ -403,12 +403,12 @@ const GuideTab = ({ setActiveTab }) => {
       )}
 
       {/* Catatan Kecil di Paling Bawah */}
-      <div className="bg-[#13121D]/75 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-2 text-[15px] text-zinc-300 leading-relaxed">
+      <div className="bg-nz-surface/75 border border-nz-border rounded-2xl p-4 sm:p-5 space-y-2 text-[15px] text-nz-text/80 leading-relaxed">
         <p>
           Perubahan di Events, Members, Merchandise, Home, About Us, dan Settings langsung tampil di website publik. Selalu Logout setelah selesai, apalagi di perangkat bersama, dan jangan bagikan login admin ke orang lain.
         </p>
-        <p className="text-zinc-400">
-          <strong className="text-zinc-200">Retensi Data (Data lama dihapus otomatis):</strong> foto bukti bayar PO dihapus setelah 1 bulan (30 hari). Event beserta semua data pesanannya dihapus setelah 2 bulan (60 hari) sejak tanggal event. Unduh laporan (PDF/Excel) sebelum waktu itu.
+        <p className="text-nz-muted">
+          <strong className="text-nz-text/85">Retensi Data (Data lama dihapus otomatis):</strong> foto bukti bayar PO dihapus setelah 1 bulan (30 hari). Event beserta semua data pesanannya dihapus setelah 2 bulan (60 hari) sejak tanggal event. Unduh laporan (PDF/Excel) sebelum waktu itu.
         </p>
       </div>
     </div>

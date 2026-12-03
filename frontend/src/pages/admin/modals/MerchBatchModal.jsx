@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import Swal from 'sweetalert2'
 import { FaBoxes, FaPlus, FaCheckCircle, FaTimesCircle, FaEdit, FaTrash, FaTimes, FaSave } from 'react-icons/fa'
 import api from '../../../lib/api'
@@ -181,21 +181,21 @@ const MerchBatchModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="bg-[#13121D] border border-white/10 rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-nz-surface border border-nz-border rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between bg-[#161f33]/80">
+        <div className="p-5 border-b border-nz-border flex items-center justify-between bg-nz-surface">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#9D26FF]/20 flex items-center justify-center border border-[#9D26FF]/30">
-              <FaBoxes className="text-[#9D26FF] text-lg" />
+            <div className="w-10 h-10 rounded-xl bg-nz-primary/20 flex items-center justify-center border border-[#9D26FF]/30">
+              <FaBoxes className="text-nz-primary text-lg" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-white tracking-tight uppercase">Kelola Batch Merchandise</h3>
-              <p className="text-xs text-zinc-400">Atur buka & tutup periode PO merchandise dengan mudah.</p>
+              <h3 className="text-lg font-black text-nz-text tracking-tight uppercase">Kelola Batch Merchandise</h3>
+              <p className="text-xs text-nz-muted">Atur buka & tutup periode PO merchandise dengan mudah.</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors"
+            className="p-2 text-nz-muted hover:text-nz-text rounded-lg hover:bg-nz-hover/60 transition-colors"
           >
             <FaTimes />
           </button>
@@ -206,12 +206,12 @@ const MerchBatchModal = ({
           {/* Top Actions */}
           {!isCreating && !editingBatch && (
             <div className="flex justify-between items-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-nz-muted">
                 Total Batch: {batches.length}
               </span>
               <button
                 onClick={handleOpenCreate}
-                className="bg-[#9D26FF] text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-[#8215db] transition-all flex items-center gap-2 shadow-[0_0_12px_rgba(157,38,255,0.3)] active:scale-95"
+                className="bg-nz-primary text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-nz-primary-hover transition-all flex items-center gap-2 shadow-[0_0_12px_rgba(157,38,255,0.3)] active:scale-95"
               >
                 <FaPlus /> Buat Batch Baru
               </button>
@@ -220,32 +220,32 @@ const MerchBatchModal = ({
 
           {/* Form Create / Edit */}
           {(isCreating || editingBatch) && (
-            <form onSubmit={handleSubmit} className="bg-[#1E1C2E] p-4 rounded-xl border border-white/10 space-y-4">
-              <div className="flex justify-between items-center border-b border-white/10 pb-3">
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                  {editingBatch ? <FaEdit className="text-amber-400" /> : <FaPlus className="text-[#9D26FF]" />}
+            <form onSubmit={handleSubmit} className="bg-nz-hover p-4 rounded-xl border border-nz-border space-y-4">
+              <div className="flex justify-between items-center border-b border-nz-border pb-3">
+                <h4 className="text-sm font-bold text-nz-text flex items-center gap-2">
+                  {editingBatch ? <FaEdit className="text-amber-400" /> : <FaPlus className="text-nz-primary" />}
                   {editingBatch ? `Edit: ${editingBatch.nama}` : 'Buat Batch Baru'}
                 </h4>
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="text-xs text-zinc-400 hover:text-white flex items-center gap-1"
+                  className="text-xs text-nz-muted hover:text-nz-text flex items-center gap-1"
                 >
                   <FaTimes /> Batal
                 </button>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Nama Batch *</label>
+                <label className="block text-xs font-semibold text-nz-text/80 mb-1">Nama Batch *</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Batch 1"
                   value={form.nama}
                   onChange={(e) => setForm(prev => ({ ...prev, nama: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#13121D] border border-white/10 text-white rounded-lg text-xs focus:outline-none focus:border-[#9D26FF]"
+                  className="w-full px-3 py-2 bg-nz-surface border border-nz-border text-nz-text rounded-lg text-xs focus:outline-none focus:border-[#9D26FF]"
                 />
-                <p className="text-[10px] text-zinc-500 mt-1">Nama pemisah rilis PO (misal: Batch 1, Batch 2, dll).</p>
+                <p className="text-[10px] text-nz-muted mt-1">Nama pemisah rilis PO (misal: Batch 1, Batch 2, dll).</p>
               </div>
 
               {!editingBatch && (
@@ -255,26 +255,26 @@ const MerchBatchModal = ({
                     id="is_active_create"
                     checked={form.is_active}
                     onChange={(e) => setForm(prev => ({ ...prev, is_active: e.target.checked }))}
-                    className="w-4 h-4 rounded text-[#9D26FF] focus:ring-0 bg-[#13121D] border-white/20"
+                    className="w-4 h-4 rounded text-nz-primary focus:ring-0 bg-nz-surface border-nz-border"
                   />
-                  <label htmlFor="is_active_create" className="text-xs text-zinc-300 font-medium cursor-pointer">
+                  <label htmlFor="is_active_create" className="text-xs text-nz-text/80 font-medium cursor-pointer">
                     Langsung buka PO untuk batch ini sekarang
                   </label>
                 </div>
               )}
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-white/10">
+              <div className="flex justify-end gap-2 pt-2 border-t border-nz-border">
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-bold rounded-lg transition-colors"
+                  className="px-4 py-2 bg-nz-hover/60 hover:bg-nz-hover text-nz-text/80 text-xs font-bold rounded-lg transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="bg-[#9D26FF] text-white px-5 py-2 rounded-lg text-xs font-bold hover:bg-[#8215db] transition-all flex items-center gap-2 disabled:opacity-50"
+                  className="bg-nz-primary text-white px-5 py-2 rounded-lg text-xs font-bold hover:bg-nz-primary-hover transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   <FaSave /> {submitting ? 'Menyimpan...' : 'Simpan Batch'}
                 </button>
@@ -285,7 +285,7 @@ const MerchBatchModal = ({
           {/* List of Batches */}
           <div className="space-y-3">
             {batches.length === 0 ? (
-              <div className="text-center py-8 text-zinc-400 text-xs bg-white/5 rounded-xl border border-white/5">
+              <div className="text-center py-8 text-nz-muted text-xs bg-nz-hover/60 rounded-xl border border-nz-border/60">
                 Belum ada batch. Klik &quot;Buat Batch Baru&quot;.
               </div>
             ) : (
@@ -294,19 +294,19 @@ const MerchBatchModal = ({
                   key={batch.id}
                   className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                     batch.is_active
-                      ? 'bg-[#9D26FF]/15 border-[#9D26FF]/40 shadow-[0_0_15px_rgba(157,38,255,0.25)]'
-                      : 'bg-[#1E1C2E] border-white/5 hover:border-white/10'
+                      ? 'bg-nz-primary/15 border-[#9D26FF]/40 shadow-[0_0_15px_rgba(157,38,255,0.25)]'
+                      : 'bg-nz-hover border-nz-border/60 hover:border-nz-border'
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-bold text-white">{batch.nama}</h4>
+                      <h4 className="text-sm font-bold text-nz-text">{batch.nama}</h4>
                       {batch.is_active ? (
-                        <span className="bg-[#24C6F5]/10 text-[#24C6F5] border border-[#24C6F5]/30 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                        <span className="bg-[#24C6F5]/10 text-nz-cyan border border-[#24C6F5]/30 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full flex items-center gap-1">
                           <FaCheckCircle className="text-[10px]" /> PO Dibuka (Aktif)
                         </span>
                       ) : (
-                        <span className="bg-zinc-700/40 text-zinc-400 border border-white/10 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">
+                        <span className="bg-nz-hover/40 text-nz-muted border border-nz-border text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">
                           PO Ditutup
                         </span>
                       )}
@@ -325,7 +325,7 @@ const MerchBatchModal = ({
                     ) : (
                       <button
                         onClick={() => handleActivate(batch)}
-                        className="bg-[#9D26FF]/30 hover:bg-[#9D26FF] text-[#24C6F5] hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-[#9D26FF]/30 flex items-center gap-1.5 active:scale-95"
+                        className="bg-nz-primary/30 hover:bg-nz-primary text-nz-cyan hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-[#9D26FF]/30 flex items-center gap-1.5 active:scale-95"
                         title="Buka PO untuk batch ini"
                       >
                         <FaCheckCircle className="text-xs" /> Buka PO
@@ -333,7 +333,7 @@ const MerchBatchModal = ({
                     )}
                     <button
                       onClick={() => handleOpenEdit(batch)}
-                      className="p-2 text-zinc-400 hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-colors"
+                      className="p-2 text-nz-muted hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-colors"
                       title="Edit nama batch"
                     >
                       <FaEdit />
@@ -341,7 +341,7 @@ const MerchBatchModal = ({
                     {!batch.is_active && (
                       <button
                         onClick={() => handleDelete(batch)}
-                        className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                        className="p-2 text-nz-muted hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
                         title="Hapus batch"
                       >
                         <FaTrash />
@@ -355,10 +355,10 @@ const MerchBatchModal = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/10 bg-[#161f33]/80 flex justify-end">
+        <div className="p-4 border-t border-nz-border bg-nz-surface flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-white/5 hover:bg-white/10 text-white font-bold text-xs rounded-xl transition-colors"
+            className="px-5 py-2 bg-nz-hover/60 hover:bg-nz-hover text-white font-bold text-xs rounded-xl transition-colors"
           >
             Tutup
           </button>

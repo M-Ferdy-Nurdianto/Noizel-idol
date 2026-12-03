@@ -8,17 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Official Noize Dark Mode Colors
-        'nz-bg': '#09090B',
-        'nz-surface': '#13121D',
-        'nz-hover': '#1E1C2E',
-        'nz-primary': '#9D26FF',
-        'nz-primary-hover': '#8215db',
-        'nz-magenta': '#FF1CE3',
-        'nz-cyan': '#24C6F5',
-        'nz-text': '#F8FAFC',
-        'nz-muted': '#94A3B8',
-        'nz-border': '#272438',
+        // Official Noize Theme Colors (CSS Variable-backed)
+        'nz-bg': 'rgb(var(--nz-bg-rgb) / <alpha-value>)',
+        'nz-surface': 'rgb(var(--nz-surface-rgb) / <alpha-value>)',
+        'nz-hover': 'rgb(var(--nz-hover-rgb) / <alpha-value>)',
+        'nz-primary': 'rgb(var(--nz-primary-rgb) / <alpha-value>)',
+        'nz-primary-hover': 'rgb(var(--nz-primary-hover-rgb) / <alpha-value>)',
+        'nz-magenta': 'rgb(var(--nz-magenta-rgb) / <alpha-value>)',
+        'nz-cyan': 'rgb(var(--nz-cyan-rgb) / <alpha-value>)',
+        'nz-text': 'rgb(var(--nz-text-rgb) / <alpha-value>)',
+        'nz-muted': 'rgb(var(--nz-muted-rgb) / <alpha-value>)',
+        'nz-border': 'rgb(var(--nz-border-rgb) / <alpha-value>)',
         
         // Aliases for compatibility
         'custom-green': '#9D26FF',
@@ -33,7 +33,7 @@ export default {
         'aca-blue': '#24C6F5',
       },
       fontFamily: {
-        'sans': ['Poppins', 'sans-serif'],
+        'sans': ['League Spartan', 'Poppins', 'sans-serif'],
         'poppins': ['Poppins', 'sans-serif'],
         'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
       },

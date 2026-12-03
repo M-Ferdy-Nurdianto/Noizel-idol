@@ -1,11 +1,11 @@
-import React from 'react'
+﻿import React from 'react'
 import Skeleton from '../Skeleton'
 
 const AdminSkeleton = () => {
   return (
-    <div className="min-h-screen bg-[#09090B] text-white flex flex-col">
+    <div className="min-h-screen bg-nz-bg text-white flex flex-col">
       {/* Admin Header Shimmer */}
-      <div className="h-16 border-b border-[#272438] bg-[#0E0C15]/90 px-4 sm:px-8 flex items-center justify-between">
+      <div className="h-16 border-b border-nz-border bg-[#0E0C15]/90 px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Skeleton className="w-8 h-8 rounded-lg" />
           <Skeleton className="w-24 h-5 rounded-md" />
@@ -28,7 +28,7 @@ const AdminSkeleton = () => {
         {/* Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="bg-[#13121D] border border-[#272438] rounded-2xl p-4 space-y-2">
+            <div key={i} className="bg-nz-surface border border-nz-border rounded-2xl p-4 space-y-2">
               <Skeleton className="w-16 h-4 rounded" />
               <Skeleton className="w-24 h-7 rounded-lg" />
             </div>
@@ -36,7 +36,7 @@ const AdminSkeleton = () => {
         </div>
 
         {/* Content Table / Card */}
-        <div className="bg-[#13121D] border border-[#272438] rounded-2xl p-4 sm:p-6 space-y-4">
+        <div className="bg-nz-surface border border-nz-border rounded-2xl p-4 sm:p-6 space-y-4">
           <div className="flex justify-between items-center">
             <Skeleton className="w-36 h-6 rounded-lg" />
             <Skeleton className="w-28 h-9 rounded-xl" />

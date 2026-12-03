@@ -100,17 +100,17 @@ const CustomSelect = ({
   const safeOptions = Array.isArray(options) ? options : []
   const selectedOption = safeOptions.find(opt => String(opt.value) === String(value))
 
-  // Helper for status styling in dark mode
+  // Helper for status styling
   const getStatusStyle = (statusVal) => {
     switch (statusVal) {
       case 'pending':
-        return 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
+        return 'status-unchecked bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
       case 'checked':
-        return 'bg-[#24C6F5]/10 text-[#24C6F5] border-[#24C6F5]/30 hover:bg-[#24C6F5]/20'
+        return 'status-checked bg-[#24C6F5]/10 text-nz-cyan border-[#24C6F5]/30 hover:bg-[#24C6F5]/20'
       case 'completed':
-        return 'bg-[#9D26FF]/10 text-[#9D26FF] border-[#9D26FF]/30 hover:bg-[#9D26FF]/20'
+        return 'status-completed bg-nz-primary/10 text-nz-primary border-[#9D26FF]/30 hover:bg-nz-primary/20'
       default:
-        return 'bg-white/10 text-zinc-300 border-white/10 hover:bg-white/15'
+        return 'bg-nz-hover text-nz-text/80 border-nz-border hover:bg-nz-hover'
     }
   }
 
@@ -123,23 +123,23 @@ const CustomSelect = ({
           isOpen ? 'border-[#9D26FF] ring-2 ring-[#9D26FF]/20 shadow-lg' : ''
         } ${
           variant === 'search'
-            ? 'h-[44px] px-4 rounded-xl text-sm font-normal bg-[#1E1C2E] text-white border-white/10 hover:border-white/20'
+            ? 'h-[44px] px-4 rounded-xl text-sm font-normal bg-nz-surface text-nz-text border-nz-border hover:border-nz-primary/50'
             : variant === 'form'
-            ? 'h-[42px] px-3.5 py-2.5 rounded-xl text-xs font-normal bg-[#1E1C2E] text-white border-white/10 hover:border-white/20'
+            ? 'h-[42px] px-3.5 py-2.5 rounded-xl text-xs font-normal bg-nz-surface text-nz-text border-nz-border hover:border-nz-primary/50'
             : variant === 'status'
             ? `px-3 py-1.5 rounded-xl text-xs font-bold ${getStatusStyle(value)}`
-            : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1E1C2E] text-white border-white/10 hover:bg-white/10 hover:border-white/20 min-w-[140px]'
+            : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-nz-surface text-nz-text border-nz-border hover:bg-nz-hover min-w-[140px]'
         } ${className}`}
       >
-        <span className={`truncate text-left ${!value && value !== 0 ? (variant === 'form' || variant === 'search' ? 'text-zinc-500' : 'text-zinc-400') : 'text-white'}`}>
+        <span className={`truncate text-left ${!value && value !== 0 ? 'text-nz-muted' : variant === 'status' ? '' : 'text-nz-text'}`}>
           {selectedOption?.label || (value ? value : placeholder)}
         </span>
-        <FaChevronDown className={`${variant === 'form' || variant === 'search' ? 'text-xs text-zinc-400' : 'text-[10px] text-zinc-400'} transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-[#9D26FF]' : ''}`} />
+        <FaChevronDown className={`${variant === 'form' || variant === 'search' ? 'text-xs text-nz-muted' : 'text-[10px] text-nz-muted'} transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-nz-primary' : ''}`} />
       </button>
 
       {isOpen && createPortal(
         <div 
-          className={`absolute bg-[#13121D] rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.85)] border border-[#272438] p-1.5 z-[9999] custom-dropdown-portal-menu animate-in fade-in slide-in-from-${openUp ? 'bottom' : 'top'}-2 duration-150 backdrop-blur-xl`}
+          className={`absolute bg-nz-surface rounded-xl shadow-xl dark:shadow-[0_16px_48px_rgba(0,0,0,0.85)] border border-nz-border p-1.5 z-[9999] custom-dropdown-portal-menu animate-in fade-in slide-in-from-${openUp ? 'bottom' : 'top'}-2 duration-150 backdrop-blur-xl`}
           style={{
             position: 'absolute',
             top: `${openUp ? coords.top - 6 : coords.top + 6}px`,
@@ -158,12 +158,12 @@ const CustomSelect = ({
                   onClick={() => handleSelect(opt.value)}
                   className={`w-full text-left px-3.5 py-2 text-xs font-medium rounded-lg transition-all flex items-center justify-between gap-2 cursor-pointer ${
                     isSelected 
-                      ? 'bg-[#9D26FF]/20 text-[#9D26FF] font-bold' 
-                      : 'text-zinc-300 hover:bg-[#1E1C2E] hover:text-white'
+                      ? 'bg-nz-primary/20 text-nz-primary font-bold' 
+                      : 'text-nz-text/80 hover:bg-nz-hover hover:text-nz-text'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {isSelected && <FaCheck className="text-[10px] text-[#9D26FF] shrink-0" />}
+                  {isSelected && <FaCheck className="text-[10px] text-nz-primary shrink-0" />}
                 </button>
               )
             })}

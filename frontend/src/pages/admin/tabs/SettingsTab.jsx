@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+﻿import React, { useState, useRef } from 'react'
 import { 
   FaSave, FaTrash, FaWrench, FaCopy, FaTicketAlt, FaShoppingBag, 
   FaCheck, FaInstagram, FaTiktok, FaYoutube, FaTwitter, FaDiscord, FaWhatsapp, FaEnvelope,
@@ -468,56 +468,56 @@ const SettingsTab = ({
   return (
     <div className="max-w-7xl mx-auto space-y-6 animate-fade-in">
       <div>
-        <h2 className="text-xl md:text-2xl font-black text-white tracking-tight uppercase">
-          Pengaturan <span className="text-[#9D26FF]">Sistem & Harga</span>
+        <h2 className="text-xl md:text-2xl font-black text-nz-text tracking-tight uppercase">
+          Pengaturan <span className="text-nz-primary">Sistem & Harga</span>
         </h2>
-        <p className="text-xs text-zinc-400 font-medium mt-1">
+        <p className="text-xs text-nz-muted font-medium mt-1">
           Harga tiket, rekening, dan konfigurasi sistem.
         </p>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           1. HARGA PO & OTS (2 Kolom Sejajar)
-          ───────────────────────────────────────────────────────────── */}
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
         {/* Kolom 1: Harga Pre-Order (PO) */}
-        <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 flex flex-col justify-between gap-4">
-          <div className="pb-3 border-b border-white/10">
-            <h3 className="text-base font-bold text-white">Harga Pre-Order (PO)</h3>
+        <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border flex flex-col justify-between gap-4">
+          <div className="pb-3 border-b border-nz-border">
+            <h3 className="text-base font-bold text-nz-text">Harga Pre-Order (PO)</h3>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+              <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                 Harga cheki per member
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-bold text-xs">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted font-bold text-xs">
                   Rp
                 </span>
                 <input
                   type="text"
                   value={formatThousand(hargaPerMember)}
                   onChange={handleInputChange(setHargaPerMember)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-bold text-sm"
+                  className="w-full pl-11 pr-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-bold text-sm"
                   placeholder="25.000"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+              <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                 Harga cheki grup (semua member)
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-bold text-xs">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted font-bold text-xs">
                   Rp
                 </span>
                 <input
                   type="text"
                   value={formatThousand(hargaGrup)}
                   onChange={handleInputChange(setHargaGrup)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-bold text-sm"
+                  className="w-full pl-11 pr-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-bold text-sm"
                   placeholder="30.000"
                 />
               </div>
@@ -526,43 +526,43 @@ const SettingsTab = ({
         </div>
 
         {/* Kolom 2: Harga OTS (On The Spot) */}
-        <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 flex flex-col justify-between gap-4">
-          <div className="pb-3 border-b border-white/10">
-            <h3 className="text-base font-bold text-white">Harga OTS (On The Spot)</h3>
+        <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border flex flex-col justify-between gap-4">
+          <div className="pb-3 border-b border-nz-border">
+            <h3 className="text-base font-bold text-nz-text">Harga OTS (On The Spot)</h3>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+              <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                 Harga OTS per member
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-bold text-xs">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted font-bold text-xs">
                   Rp
                 </span>
                 <input
                   type="text"
                   value={formatThousand(hargaOtsPerMember)}
                   onChange={handleInputChange(setHargaOtsPerMember)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-amber-400 focus:outline-none transition-colors text-white font-bold text-sm"
+                  className="w-full pl-11 pr-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-amber-400 focus:outline-none transition-colors text-nz-text font-bold text-sm"
                   placeholder="25.000"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+              <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                 Harga OTS grup (semua member)
               </label>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-bold text-xs">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-nz-muted font-bold text-xs">
                   Rp
                 </span>
                 <input
                   type="text"
                   value={formatThousand(hargaOtsGrup)}
                   onChange={handleInputChange(setHargaOtsGrup)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-amber-400 focus:outline-none transition-colors text-white font-bold text-sm"
+                  className="w-full pl-11 pr-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-amber-400 focus:outline-none transition-colors text-nz-text font-bold text-sm"
                   placeholder="30.000"
                 />
               </div>
@@ -571,31 +571,31 @@ const SettingsTab = ({
         </div>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           2. SIMULASI & PERBANDINGAN (Full-Width, Horizontal)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 space-y-5">
-        <div className="pb-3 border-b border-white/10">
-          <h3 className="text-base font-bold text-white">Simulasi & Perbandingan</h3>
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+      <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border space-y-5">
+        <div className="pb-3 border-b border-nz-border">
+          <h3 className="text-base font-bold text-nz-text">Simulasi & Perbandingan</h3>
         </div>
 
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Kotak 1: Simulasi Belanja */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-white/10 space-y-2.5">
-            <span className="text-xs font-bold text-zinc-200 block">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border space-y-2.5">
+            <span className="text-xs font-bold text-nz-text/85 block">
               Simulasi (3 Member + 1 Grup)
             </span>
             <div className="space-y-1.5 text-xs">
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[#13121D] border border-white/5">
+              <div className="flex justify-between items-center p-2 rounded-lg bg-nz-surface border border-nz-border/60">
                 <span className="text-cyan-300 font-medium">Total PO:</span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-nz-text">
                   Rp {simPoTotal.toLocaleString('id-ID')}
                 </span>
               </div>
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[#13121D] border border-white/5">
+              <div className="flex justify-between items-center p-2 rounded-lg bg-nz-surface border border-nz-border/60">
                 <span className="text-amber-300 font-medium">Total OTS:</span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-nz-text">
                   Rp {simOtsTotal.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -603,18 +603,18 @@ const SettingsTab = ({
           </div>
 
           {/* Kotak 2: Selisih Harga */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-white/10 space-y-2.5">
-            <span className="text-xs font-bold text-zinc-200 block">Selisih Harga</span>
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border space-y-2.5">
+            <span className="text-xs font-bold text-nz-text/85 block">Selisih Harga</span>
             <div className="space-y-1.5 text-xs">
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[#13121D] border border-white/5">
-                <span className="text-zinc-400">Per Member:</span>
-                <span className={`font-semibold ${otsMarkupPerMember > 0 ? 'text-amber-300' : 'text-zinc-400'}`}>
+              <div className="flex justify-between items-center p-2 rounded-lg bg-nz-surface border border-nz-border/60">
+                <span className="text-nz-muted">Per Member:</span>
+                <span className={`font-semibold ${otsMarkupPerMember > 0 ? 'text-amber-300' : 'text-nz-muted'}`}>
                   {otsMarkupPerMember > 0 ? `+Rp ${otsMarkupPerMember.toLocaleString('id-ID')} di OTS` : 'Sama'}
                 </span>
               </div>
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[#13121D] border border-white/5">
-                <span className="text-zinc-400">Grup:</span>
-                <span className={`font-semibold ${otsMarkupGroup > 0 ? 'text-amber-300' : 'text-zinc-400'}`}>
+              <div className="flex justify-between items-center p-2 rounded-lg bg-nz-surface border border-nz-border/60">
+                <span className="text-nz-muted">Grup:</span>
+                <span className={`font-semibold ${otsMarkupGroup > 0 ? 'text-amber-300' : 'text-nz-muted'}`}>
                   {otsMarkupGroup > 0 ? `+Rp ${otsMarkupGroup.toLocaleString('id-ID')} di OTS` : 'Sama'}
                 </span>
               </div>
@@ -627,23 +627,23 @@ const SettingsTab = ({
           type="button"
           onClick={handleSaveSettings}
           disabled={configLoading}
-          className="w-full bg-[#9D26FF] text-white py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(157,38,255,0.3)] hover:bg-[#8215db] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-95"
+          className="w-full bg-nz-primary text-white py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(157,38,255,0.3)] hover:bg-nz-primary-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-95"
         >
           <FaSave className="text-sm" />
           {configLoading ? 'Menyimpan...' : 'Simpan Pengaturan Harga'}
         </button>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           3. METODE PEMBAYARAN & REKENING (Cheki & Merch Terpisah)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+      <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-nz-border">
           <div>
-            <h3 className="text-base font-bold text-white uppercase tracking-tight">
-              Metode Pembayaran & <span className="text-[#24C6F5]">Rekening Resmi</span>
+            <h3 className="text-base font-bold text-nz-text uppercase tracking-tight">
+              Metode Pembayaran & <span className="text-nz-cyan">Rekening Resmi</span>
             </h3>
-            <p className="text-xs text-zinc-400 font-medium mt-1">
+            <p className="text-xs text-nz-muted font-medium mt-1">
               Nomor rekening tujuan pembayaran terpisah untuk Tiket Cheki dan Merchandise Store.
             </p>
           </div>
@@ -651,7 +651,7 @@ const SettingsTab = ({
             type="button"
             onClick={handleSaveSettings}
             disabled={configLoading}
-            className="self-start sm:self-auto bg-[#9D26FF] text-white py-2.5 px-5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(157,38,255,0.3)] hover:bg-[#8215db] transition-all disabled:opacity-50 flex items-center gap-2 active:scale-95"
+            className="self-start sm:self-auto bg-nz-primary text-white py-2.5 px-5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(157,38,255,0.3)] hover:bg-nz-primary-hover transition-all disabled:opacity-50 flex items-center gap-2 active:scale-95"
           >
             <FaSave className="text-xs" />
             <span>{configLoading ? 'Menyimpan...' : 'Simpan Rekening'}</span>
@@ -660,16 +660,16 @@ const SettingsTab = ({
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
           {/* Sub-Card 1: Rekening Cheki */}
-          <div className="bg-[#161f33] rounded-2xl p-5 border border-cyan-500/20 space-y-5 flex flex-col justify-between">
+          <div className="bg-nz-surface rounded-2xl p-5 border border-cyan-500/20 space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center justify-between pb-3 border-b border-nz-border">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
                     <FaTicketAlt className="text-xs" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">Pembayaran Tiket Cheki</h4>
-                    <p className="text-[11px] text-zinc-400">Penerimaan transaksi 2-Shot & sesi event</p>
+                    <h4 className="text-sm font-bold text-nz-text">Pembayaran Tiket Cheki</h4>
+                    <p className="text-[11px] text-nz-muted">Penerimaan transaksi 2-Shot & sesi event</p>
                   </div>
                 </div>
                 <span className="text-[10px] font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20 uppercase tracking-wider">
@@ -678,21 +678,21 @@ const SettingsTab = ({
               </div>
 
               {/* 1A. METODE TRANSFER BANK */}
-              <div className="p-4 rounded-xl bg-[#1E1C2E]/60 border border-white/5 space-y-3">
+              <div className="p-4 rounded-xl bg-nz-hover/60 border border-nz-border/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-white block">Metode Transfer Bank</span>
-                    <span className="text-[11px] text-zinc-400">Transfer manual ke rekening resmi</span>
+                    <span className="text-xs font-bold text-nz-text block">Metode Transfer Bank</span>
+                    <span className="text-[11px] text-nz-muted">Transfer manual ke rekening resmi</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] font-bold ${paymentChekiTransferActive ? 'text-cyan-400' : 'text-zinc-500'}`}>
+                    <span className={`text-[11px] font-bold ${paymentChekiTransferActive ? 'text-cyan-400' : 'text-nz-muted'}`}>
                       {paymentChekiTransferActive ? 'Aktif' : 'Nonaktif'}
                     </span>
                     <button
                       type="button"
                       onClick={handleToggleChekiTransfer}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-300 ease-in-out focus:outline-none ${
-                        paymentChekiTransferActive ? 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]' : 'bg-zinc-700'
+                        paymentChekiTransferActive ? 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -706,53 +706,53 @@ const SettingsTab = ({
 
                 <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 ${!paymentChekiTransferActive ? 'opacity-40 pointer-events-none' : ''}`}>
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nama Bank / E-Wallet
                     </label>
                     <input
                       type="text"
                       value={paymentBank}
                       onChange={(e) => setPaymentBank(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: BCA, Mandiri"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nomor Rekening / Akun
                     </label>
                     <input
                       type="text"
                       value={paymentRekening}
                       onChange={(e) => setPaymentRekening(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-mono font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-mono font-bold text-xs"
                       placeholder="Contoh: 0902683273"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nama Pemilik (A/N)
                     </label>
                     <input
                       type="text"
                       value={paymentAtasNama}
                       onChange={(e) => setPaymentAtasNama(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: Natasya Angelina Putri"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Label / Keterangan
                     </label>
                     <input
                       type="text"
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-cyan-400 focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: Manual TF"
                     />
                   </div>
@@ -760,24 +760,24 @@ const SettingsTab = ({
               </div>
 
               {/* 1B. METODE QRIS */}
-              <div className="p-4 rounded-xl bg-[#1E1C2E]/60 border border-white/5 space-y-3">
+              <div className="p-4 rounded-xl bg-nz-hover/60 border border-nz-border/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FaQrcode className="text-cyan-400 text-sm" />
                     <div>
-                      <span className="text-xs font-bold text-white block">Metode QRIS</span>
-                      <span className="text-[11px] text-zinc-400">Scan QRIS dinamis/statis untuk checkout</span>
+                      <span className="text-xs font-bold text-nz-text block">Metode QRIS</span>
+                      <span className="text-[11px] text-nz-muted">Scan QRIS dinamis/statis untuk checkout</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] font-bold ${paymentChekiQrisActive ? 'text-cyan-400' : 'text-zinc-500'}`}>
+                    <span className={`text-[11px] font-bold ${paymentChekiQrisActive ? 'text-cyan-400' : 'text-nz-muted'}`}>
                       {paymentChekiQrisActive ? 'Aktif' : 'Nonaktif'}
                     </span>
                     <button
                       type="button"
                       onClick={handleToggleChekiQris}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-300 ease-in-out focus:outline-none ${
-                        paymentChekiQrisActive ? 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]' : 'bg-zinc-700'
+                        paymentChekiQrisActive ? 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -799,7 +799,7 @@ const SettingsTab = ({
                 />
 
                 {paymentChekiQrisImage ? (
-                  <div className="flex items-center gap-4 p-3 bg-[#13121D] rounded-xl border border-white/10">
+                  <div className="flex items-center gap-4 p-3 bg-nz-surface rounded-xl border border-nz-border">
                     <div 
                       onClick={() => setPreviewModalImg(paymentChekiQrisImage)}
                       className="w-20 h-20 bg-white rounded-lg p-1.5 flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all shadow-md group relative"
@@ -812,15 +812,15 @@ const SettingsTab = ({
                     </div>
                     <div className="flex-1 min-w-0 space-y-2">
                       <div>
-                        <span className="text-xs font-bold text-white block">Gambar QRIS Terpasang</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">Klik gambar untuk melihat preview penuh</span>
+                        <span className="text-xs font-bold text-nz-text block">Gambar QRIS Terpasang</span>
+                        <span className="text-[10px] text-nz-muted block truncate">Klik gambar untuk melihat preview penuh</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           disabled={uploadingChekiQris}
                           onClick={() => chekiQrisInputRef.current?.click()}
-                          className="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-bold transition-colors flex items-center gap-1.5 active:scale-95"
+                          className="px-2.5 py-1.5 bg-nz-hover hover:bg-nz-hover text-nz-text rounded-lg text-[11px] font-bold transition-colors flex items-center gap-1.5 active:scale-95"
                         >
                           {uploadingChekiQris ? <FaSpinner className="animate-spin text-xs" /> : <FaUpload className="text-[10px]" />}
                           <span>Ganti</span>
@@ -839,7 +839,7 @@ const SettingsTab = ({
                 ) : (
                   <div
                     onClick={() => !uploadingChekiQris && chekiQrisInputRef.current?.click()}
-                    className="p-5 border-2 border-dashed border-white/15 hover:border-cyan-400/50 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-[#13121D]/50 hover:bg-[#13121D]"
+                    className="p-5 border-2 border-dashed border-white/15 hover:border-cyan-400/50 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-nz-surface hover:bg-nz-surface"
                   >
                     {uploadingChekiQris ? (
                       <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold">
@@ -852,8 +852,8 @@ const SettingsTab = ({
                           <FaUpload className="text-sm" />
                         </div>
                         <div className="text-center">
-                          <span className="text-xs font-bold text-white block">Upload Gambar QRIS Cheki</span>
-                          <span className="text-[10px] text-zinc-400 block mt-0.5">PNG, JPG, WebP (Maksimal 2MB)</span>
+                          <span className="text-xs font-bold text-nz-text block">Upload Gambar QRIS Cheki</span>
+                          <span className="text-[10px] text-nz-muted block mt-0.5">PNG, JPG, WebP (Maksimal 2MB)</span>
                         </div>
                       </>
                     )}
@@ -864,16 +864,16 @@ const SettingsTab = ({
           </div>
 
           {/* Sub-Card 2: Rekening Merchandise */}
-          <div className="bg-[#161f33] rounded-2xl p-5 border border-[#272438] space-y-5 flex flex-col justify-between">
+          <div className="bg-nz-surface rounded-2xl p-5 border border-nz-border space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 gap-2">
+              <div className="flex items-center justify-between pb-3 border-b border-nz-border gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[#24C6F5]/10 border border-[#24C6F5]/20 flex items-center justify-center text-[#24C6F5] shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#24C6F5]/10 border border-[#24C6F5]/20 flex items-center justify-center text-nz-cyan shrink-0">
                     <FaShoppingBag className="text-xs" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-white truncate">Pembayaran Merchandise</h4>
-                    <p className="text-[11px] text-zinc-400 truncate">Penerimaan pesanan merch & apparel</p>
+                    <h4 className="text-sm font-bold text-nz-text truncate">Pembayaran Merchandise</h4>
+                    <p className="text-[11px] text-nz-muted truncate">Penerimaan pesanan merch & apparel</p>
                   </div>
                 </div>
 
@@ -881,34 +881,34 @@ const SettingsTab = ({
                   <button
                     type="button"
                     onClick={handleCopyFromCheki}
-                    className="text-[10px] font-bold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1.5 active:scale-95"
+                    className="text-[10px] font-bold text-nz-text/80 hover:text-nz-text bg-nz-hover/60 hover:bg-nz-hover border border-nz-border px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1.5 active:scale-95"
                     title="Salin data rekening & QRIS dari Cheki"
                   >
-                    {copiedFromCheki ? <FaCheck className="text-[#24C6F5] text-[10px]" /> : <FaCopy className="text-[10px]" />}
+                    {copiedFromCheki ? <FaCheck className="text-nz-cyan text-[10px]" /> : <FaCopy className="text-[10px]" />}
                     <span>{copiedFromCheki ? 'Disalin' : 'Samakan dg Cheki'}</span>
                   </button>
-                  <span className="text-[10px] font-bold text-[#24C6F5] bg-[#24C6F5]/10 px-2.5 py-1 rounded-full border border-[#24C6F5]/20 uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-nz-cyan bg-[#24C6F5]/10 px-2.5 py-1 rounded-full border border-[#24C6F5]/20 uppercase tracking-wider">
                     Merchandise
                   </span>
                 </div>
               </div>
 
               {/* 2A. METODE TRANSFER BANK */}
-              <div className="p-4 rounded-xl bg-[#1E1C2E]/60 border border-white/5 space-y-3">
+              <div className="p-4 rounded-xl bg-nz-hover/60 border border-nz-border/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-white block">Metode Transfer Bank</span>
-                    <span className="text-[11px] text-zinc-400">Transfer manual ke rekening resmi merch</span>
+                    <span className="text-xs font-bold text-nz-text block">Metode Transfer Bank</span>
+                    <span className="text-[11px] text-nz-muted">Transfer manual ke rekening resmi merch</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] font-bold ${paymentMerchTransferActive ? 'text-[#24C6F5]' : 'text-zinc-500'}`}>
+                    <span className={`text-[11px] font-bold ${paymentMerchTransferActive ? 'text-nz-cyan' : 'text-nz-muted'}`}>
                       {paymentMerchTransferActive ? 'Aktif' : 'Nonaktif'}
                     </span>
                     <button
                       type="button"
                       onClick={handleToggleMerchTransfer}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-300 ease-in-out focus:outline-none ${
-                        paymentMerchTransferActive ? 'bg-[#24C6F5] shadow-[0_0_10px_rgba(36,198,245,0.4)]' : 'bg-zinc-700'
+                        paymentMerchTransferActive ? 'bg-[#24C6F5] shadow-[0_0_10px_rgba(36,198,245,0.4)]' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -922,53 +922,53 @@ const SettingsTab = ({
 
                 <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 ${!paymentMerchTransferActive ? 'opacity-40 pointer-events-none' : ''}`}>
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nama Bank / E-Wallet
                     </label>
                     <input
                       type="text"
                       value={paymentMerchBank}
                       onChange={(e) => setPaymentMerchBank(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: BCA, Seabank"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nomor Rekening / Akun
                     </label>
                     <input
                       type="text"
                       value={paymentMerchRekening}
                       onChange={(e) => setPaymentMerchRekening(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-white font-mono font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-nz-text font-mono font-bold text-xs"
                       placeholder="Contoh: 0902683273"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Nama Pemilik (A/N)
                     </label>
                     <input
                       type="text"
                       value={paymentMerchAtasNama}
                       onChange={(e) => setPaymentMerchAtasNama(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: Natasya Angelina Putri"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-zinc-300 font-medium mb-1">
+                    <label className="block text-[11px] text-nz-text/80 font-medium mb-1">
                       Label / Keterangan
                     </label>
                     <input
                       type="text"
                       value={paymentMerchMethod}
                       onChange={(e) => setPaymentMerchMethod(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#13121D] border border-white/10 rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-white font-bold text-xs"
+                      className="w-full px-3 py-2 bg-nz-surface border border-nz-border rounded-xl focus:border-[#24C6F5] focus:outline-none transition-colors text-nz-text font-bold text-xs"
                       placeholder="Contoh: Manual TF"
                     />
                   </div>
@@ -976,24 +976,24 @@ const SettingsTab = ({
               </div>
 
               {/* 2B. METODE QRIS */}
-              <div className="p-4 rounded-xl bg-[#1E1C2E]/60 border border-white/5 space-y-3">
+              <div className="p-4 rounded-xl bg-nz-hover/60 border border-nz-border/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FaQrcode className="text-[#24C6F5] text-sm" />
+                    <FaQrcode className="text-nz-cyan text-sm" />
                     <div>
-                      <span className="text-xs font-bold text-white block">Metode QRIS</span>
-                      <span className="text-[11px] text-zinc-400">Scan barcode QRIS untuk checkout merch</span>
+                      <span className="text-xs font-bold text-nz-text block">Metode QRIS</span>
+                      <span className="text-[11px] text-nz-muted">Scan barcode QRIS untuk checkout merch</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[11px] font-bold ${paymentMerchQrisActive ? 'text-[#24C6F5]' : 'text-zinc-500'}`}>
+                    <span className={`text-[11px] font-bold ${paymentMerchQrisActive ? 'text-nz-cyan' : 'text-nz-muted'}`}>
                       {paymentMerchQrisActive ? 'Aktif' : 'Nonaktif'}
                     </span>
                     <button
                       type="button"
                       onClick={handleToggleMerchQris}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-300 ease-in-out focus:outline-none ${
-                        paymentMerchQrisActive ? 'bg-[#24C6F5] shadow-[0_0_10px_rgba(36,198,245,0.4)]' : 'bg-zinc-700'
+                        paymentMerchQrisActive ? 'bg-[#24C6F5] shadow-[0_0_10px_rgba(36,198,245,0.4)]' : 'bg-nz-hover'
                       }`}
                     >
                       <span
@@ -1015,7 +1015,7 @@ const SettingsTab = ({
                 />
 
                 {paymentMerchQrisImage ? (
-                  <div className="flex items-center gap-4 p-3 bg-[#13121D] rounded-xl border border-white/10">
+                  <div className="flex items-center gap-4 p-3 bg-nz-surface rounded-xl border border-nz-border">
                     <div 
                       onClick={() => setPreviewModalImg(paymentMerchQrisImage)}
                       className="w-20 h-20 bg-white rounded-lg p-1.5 flex items-center justify-center shrink-0 cursor-pointer hover:ring-2 hover:ring-[#24C6F5] transition-all shadow-md group relative"
@@ -1028,15 +1028,15 @@ const SettingsTab = ({
                     </div>
                     <div className="flex-1 min-w-0 space-y-2">
                       <div>
-                        <span className="text-xs font-bold text-white block">Gambar QRIS Terpasang</span>
-                        <span className="text-[10px] text-zinc-400 block truncate">Klik gambar untuk melihat preview penuh</span>
+                        <span className="text-xs font-bold text-nz-text block">Gambar QRIS Terpasang</span>
+                        <span className="text-[10px] text-nz-muted block truncate">Klik gambar untuk melihat preview penuh</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           disabled={uploadingMerchQris}
                           onClick={() => merchQrisInputRef.current?.click()}
-                          className="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-bold transition-colors flex items-center gap-1.5 active:scale-95"
+                          className="px-2.5 py-1.5 bg-nz-hover hover:bg-nz-hover text-nz-text rounded-lg text-[11px] font-bold transition-colors flex items-center gap-1.5 active:scale-95"
                         >
                           {uploadingMerchQris ? <FaSpinner className="animate-spin text-xs" /> : <FaUpload className="text-[10px]" />}
                           <span>Ganti</span>
@@ -1055,21 +1055,21 @@ const SettingsTab = ({
                 ) : (
                   <div
                     onClick={() => !uploadingMerchQris && merchQrisInputRef.current?.click()}
-                    className="p-5 border-2 border-dashed border-white/15 hover:border-[#24C6F5]/50 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-[#13121D]/50 hover:bg-[#13121D]"
+                    className="p-5 border-2 border-dashed border-white/15 hover:border-[#24C6F5]/50 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-nz-surface hover:bg-nz-surface"
                   >
                     {uploadingMerchQris ? (
-                      <div className="flex items-center gap-2 text-[#24C6F5] text-xs font-bold">
+                      <div className="flex items-center gap-2 text-nz-cyan text-xs font-bold">
                         <FaSpinner className="animate-spin" />
                         <span>Mengunggah QRIS...</span>
                       </div>
                     ) : (
                       <>
-                        <div className="w-9 h-9 rounded-full bg-[#24C6F5]/10 flex items-center justify-center text-[#24C6F5]">
+                        <div className="w-9 h-9 rounded-full bg-[#24C6F5]/10 flex items-center justify-center text-nz-cyan">
                           <FaUpload className="text-sm" />
                         </div>
                         <div className="text-center">
-                          <span className="text-xs font-bold text-white block">Upload Gambar QRIS Merch</span>
-                          <span className="text-[10px] text-zinc-400 block mt-0.5">PNG, JPG, WebP (Maksimal 2MB)</span>
+                          <span className="text-xs font-bold text-nz-text block">Upload Gambar QRIS Merch</span>
+                          <span className="text-[10px] text-nz-muted block mt-0.5">PNG, JPG, WebP (Maksimal 2MB)</span>
                         </div>
                       </>
                     )}
@@ -1081,25 +1081,25 @@ const SettingsTab = ({
         </div>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           4. LINK MEDIA SOSIAL RESMI (OFFICIAL SOCIAL LINKS)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+      <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-nz-border">
           <div>
-            <h3 className="text-base font-bold text-white uppercase tracking-tight flex items-center gap-2">
-              <FaShareAlt className="text-[#9D26FF]" />
-              <span>Kontak & Media Sosial Resmi <span className="text-[#9D26FF]">(Contact & Socials)</span></span>
+            <h3 className="text-base font-bold text-nz-text uppercase tracking-tight flex items-center gap-2">
+              <FaShareAlt className="text-nz-primary" />
+              <span>Kontak & Media Sosial Resmi <span className="text-nz-primary">(Contact & Socials)</span></span>
             </h3>
-            <p className="text-xs text-zinc-400 font-medium mt-1">
-              Email resmi manajemen dan URL media sosial untuk seluruh website (Footer, About Us, Mobile Menu). Jika medsos belum diisi, otomatis dialihkan ke Instagram resmi (<code className="text-[#24C6F5] font-mono">https://www.instagram.com/info_noize/</code>).
+            <p className="text-xs text-nz-muted font-medium mt-1">
+              Email resmi manajemen dan URL media sosial untuk seluruh website (Footer, About Us, Mobile Menu). Jika medsos belum diisi, otomatis dialihkan ke Instagram resmi (<code className="text-nz-cyan font-mono">https://www.instagram.com/info_noize/</code>).
             </p>
           </div>
           <button
             type="button"
             onClick={handleSaveSocialLinks}
             disabled={configLoading}
-            className="self-start sm:self-auto bg-[#9D26FF] text-white py-2.5 px-5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(157,38,255,0.3)] hover:bg-[#8215db] transition-all disabled:opacity-50 flex items-center gap-2 active:scale-95"
+            className="self-start sm:self-auto bg-nz-primary text-white py-2.5 px-5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(157,38,255,0.3)] hover:bg-nz-primary-hover transition-all disabled:opacity-50 flex items-center gap-2 active:scale-95"
           >
             <FaSave className="text-xs" />
             <span>{configLoading ? 'Menyimpan...' : 'Simpan Kontak & Medsos'}</span>
@@ -1107,15 +1107,15 @@ const SettingsTab = ({
         </div>
 
         {/* Info Banner Fallback */}
-        <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#1E1C2E] border border-[#272438] text-xs text-zinc-300">
-          <FaInfoCircle className="text-[#24C6F5] text-base shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-3.5 rounded-xl bg-nz-hover border border-nz-border text-xs text-nz-text/80">
+          <FaInfoCircle className="text-nz-cyan text-base shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-bold text-white">Aturan Direct Otomatis:</span> Setiap icon media sosial di website yang link-nya belum diisi atau dikosongkan akan secara otomatis membuka{' '}
+            <span className="font-bold text-nz-text">Aturan Direct Otomatis:</span> Setiap icon media sosial di website yang link-nya belum diisi atau dikosongkan akan secara otomatis membuka{' '}
             <a 
               href="https://www.instagram.com/info_noize/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[#9D26FF] hover:underline font-mono inline-flex items-center gap-1 font-bold"
+              className="text-nz-primary hover:underline font-mono inline-flex items-center gap-1 font-bold"
             >
               https://www.instagram.com/info_noize/ <FaExternalLinkAlt size={9} />
             </a>.
@@ -1125,10 +1125,10 @@ const SettingsTab = ({
         {/* Grid Inputs for Social Platforms & Email */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Email Resmi Manajemen */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#9D26FF]/40 transition-colors space-y-2 md:col-span-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#9D26FF]/40 transition-colors space-y-2 md:col-span-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-[#9D26FF]/10 border border-[#9D26FF]/30 flex items-center justify-center text-[#9D26FF]">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-nz-primary/10 border border-[#9D26FF]/30 flex items-center justify-center text-nz-primary">
                   <FaEnvelope size={14} />
                 </span>
                 <span>Email Resmi Kontak & Manajemen (Official Email)</span>
@@ -1136,7 +1136,7 @@ const SettingsTab = ({
               {officialEmail && (
                 <a 
                   href={`mailto:${officialEmail}`}
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Kirim tes email <FaExternalLinkAlt size={8} />
                 </a>
@@ -1148,16 +1148,16 @@ const SettingsTab = ({
               onChange={(e) => setOfficialEmail(e.target.value)}
               onBlur={handleBlurEmail}
               placeholder="contact@noize.official"
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Alamat email resmi NOIZE. Otomatis tersinkronisasi ke Footer website dan kontak manajemen di halaman Tentang Kami.
             </p>
           </div>
           {/* 1. Instagram */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#E1306C]/40 transition-colors space-y-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#E1306C]/40 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#E1306C]/10 border border-[#E1306C]/30 flex items-center justify-center text-[#E1306C]">
                   <FaInstagram size={14} />
                 </span>
@@ -1168,7 +1168,7 @@ const SettingsTab = ({
                   href={socialLinks.instagram} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1180,17 +1180,17 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, instagram: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://www.instagram.com/info_noize/"
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#E1306C] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#E1306C] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
-              Kosongkan jika ingin memakai default (<span className="text-zinc-400">@info_noize</span>)
+            <p className="text-[10px] text-nz-muted">
+              Kosongkan jika ingin memakai default (<span className="text-nz-muted">@info_noize</span>)
             </p>
           </div>
 
           {/* 2. TikTok */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#00F2FE]/40 transition-colors space-y-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#00F2FE]/40 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#00F2FE]/10 border border-[#00F2FE]/30 flex items-center justify-center text-[#00F2FE]">
                   <FaTiktok size={14} />
                 </span>
@@ -1201,7 +1201,7 @@ const SettingsTab = ({
                   href={socialLinks.tiktok} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1213,17 +1213,17 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, tiktok: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://www.tiktok.com/@noize.official"
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#00F2FE] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#00F2FE] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Jika kosong, otomatis dialihkan ke Instagram resmi
             </p>
           </div>
 
           {/* 3. YouTube */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#FF0000]/40 transition-colors space-y-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#FF0000]/40 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#FF0000]/10 border border-[#FF0000]/30 flex items-center justify-center text-[#FF0000]">
                   <FaYoutube size={14} />
                 </span>
@@ -1234,7 +1234,7 @@ const SettingsTab = ({
                   href={socialLinks.youtube} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1246,17 +1246,17 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, youtube: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://www.youtube.com/@noize"
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#FF0000] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#FF0000] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Jika kosong, otomatis dialihkan ke Instagram resmi
             </p>
           </div>
 
           {/* 4. Twitter / X */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#1DA1F2]/40 transition-colors space-y-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#1DA1F2]/40 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#1DA1F2]/10 border border-[#1DA1F2]/30 flex items-center justify-center text-[#1DA1F2]">
                   <FaTwitter size={14} />
                 </span>
@@ -1267,7 +1267,7 @@ const SettingsTab = ({
                   href={socialLinks.twitter} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1279,17 +1279,17 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, twitter: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://x.com/noize_official"
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#1DA1F2] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#1DA1F2] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Jika kosong, otomatis dialihkan ke Instagram resmi
             </p>
           </div>
 
           {/* 5. Discord (Opsional) */}
-          <div className="bg-[#161f33] rounded-xl p-4 border border-[#272438] hover:border-[#5865F2]/40 transition-colors space-y-2 md:col-span-2">
+          <div className="bg-nz-surface rounded-xl p-4 border border-nz-border hover:border-[#5865F2]/40 transition-colors space-y-2 md:col-span-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-white flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#5865F2]/10 border border-[#5865F2]/30 flex items-center justify-center text-[#5865F2]">
                   <FaDiscord size={14} />
                 </span>
@@ -1300,7 +1300,7 @@ const SettingsTab = ({
                   href={socialLinks.discord} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1312,9 +1312,9 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, discord: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://discord.gg/..."
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#5865F2] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#5865F2] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Jika kosong, otomatis dialihkan ke Instagram resmi
             </p>
           </div>
@@ -1322,7 +1322,7 @@ const SettingsTab = ({
           {/* 6. Channel WhatsApp (Opsional untuk Nota & Pengumuman) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-zinc-300 flex items-center gap-2">
+              <label className="text-xs font-bold text-nz-text/80 flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366]">
                   <FaWhatsapp size={14} />
                 </span>
@@ -1333,7 +1333,7 @@ const SettingsTab = ({
                   href={socialLinks.whatsapp_channel} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 font-mono"
+                  className="text-[10px] text-nz-muted hover:text-nz-text flex items-center gap-1 font-mono"
                 >
                   Buka link <FaExternalLinkAlt size={8} />
                 </a>
@@ -1345,26 +1345,26 @@ const SettingsTab = ({
               onChange={(e) => setSocialLinks(prev => ({ ...prev, whatsapp_channel: e.target.value }))}
               onBlur={handleBlurSocialLink}
               placeholder="https://whatsapp.com/channel/..."
-              className="w-full px-3.5 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#25D366] focus:outline-none transition-colors text-white text-xs font-mono placeholder:text-zinc-600"
+              className="w-full px-3.5 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#25D366] focus:outline-none transition-colors text-nz-text text-xs font-mono placeholder:text-zinc-600"
             />
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-nz-muted">
               Jika diisi, link Channel WhatsApp akan tampil di nota pesanan dan tombol bergabung. Jika kosong, tidak akan ditampilkan di nota.
             </p>
           </div>
         </div>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           5. MODE PEMELIHARAAN WEBSITE (Collapsible)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 transition-all duration-300">
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+      <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border transition-all duration-300">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-bold text-white">Mode Pemeliharaan Website (MT Barrier)</h3>
+            <h3 className="text-base font-bold text-nz-text">Mode Pemeliharaan Website (MT Barrier)</h3>
             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase ${
               maintenanceMode 
-                ? 'bg-[#9D26FF]/20 text-[#9D26FF] border border-[#9D26FF]/30 shadow-[0_0_10px_rgba(7,145,8,0.2)]' 
-                : 'bg-zinc-800 text-zinc-400 border border-white/10'
+                ? 'bg-nz-primary/20 text-nz-primary border border-[#9D26FF]/30 shadow-[0_0_10px_rgba(7,145,8,0.2)]' 
+                : 'bg-nz-hover text-nz-muted border border-nz-border'
             }`}>
               {maintenanceMode ? 'Aktif' : 'Website Live'}
             </span>
@@ -1372,7 +1372,7 @@ const SettingsTab = ({
 
           {/* Instant Toggle Switch */}
           <div className="flex items-center gap-3 self-end sm:self-center">
-            <span className={`text-xs font-bold uppercase tracking-wider ${maintenanceMode ? 'text-[#9D26FF]' : 'text-zinc-400'}`}>
+            <span className={`text-xs font-bold uppercase tracking-wider ${maintenanceMode ? 'text-nz-primary' : 'text-nz-muted'}`}>
               {maintenanceMode ? 'MT Aktif' : 'MT Nonaktif'}
             </span>
             <button
@@ -1380,7 +1380,7 @@ const SettingsTab = ({
               disabled={configLoading}
               onClick={handleToggleMaintenance}
               className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-300 ease-in-out focus:outline-none disabled:opacity-50 ${
-                maintenanceMode ? 'bg-[#9D26FF] shadow-[0_0_15px_rgba(157,38,255,0.5)]' : 'bg-zinc-700'
+                maintenanceMode ? 'bg-nz-primary shadow-[0_0_15px_rgba(157,38,255,0.5)]' : 'bg-nz-hover'
               }`}
             >
               <span
@@ -1400,11 +1400,11 @@ const SettingsTab = ({
               animate={{ opacity: 1, height: 'auto', marginTop: 20 }}
               exit={{ opacity: 0, height: 0, marginTop: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden border-t border-white/10 pt-5"
+              className="overflow-hidden border-t border-nz-border pt-5"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+                  <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                     Pesan Pengumuman untuk Pengunjung
                   </label>
                   <textarea
@@ -1413,12 +1413,12 @@ const SettingsTab = ({
                     onChange={(e) => setMaintenanceMessage(e.target.value)}
                     onBlur={handleBlurMaintenanceDetails}
                     placeholder="Contoh: Website sedang dalam pemeliharaan sementara..."
-                    className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-white text-xs resize-none placeholder:text-zinc-500"
+                    className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-nz-text text-xs resize-none placeholder:text-nz-muted"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-zinc-300 font-medium mb-1.5">
+                  <label className="block text-xs text-nz-text/80 font-medium mb-1.5">
                     Estimasi Waktu Selesai (Opsional)
                   </label>
                   <input
@@ -1426,7 +1426,7 @@ const SettingsTab = ({
                     value={maintenanceEstimatedEnd}
                     onChange={(e) => setMaintenanceEstimatedEnd(e.target.value)}
                     onBlur={handleBlurMaintenanceDetails}
-                    className="w-full px-4 py-2.5 bg-[#1E1C2E] border border-white/10 rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-white text-xs [color-scheme:dark]"
+                    className="w-full px-4 py-2.5 bg-nz-hover border border-nz-border rounded-xl focus:border-[#9D26FF] focus:outline-none transition-colors text-nz-text text-xs [color-scheme:dark]"
                   />
                 </div>
               </div>
@@ -1435,25 +1435,25 @@ const SettingsTab = ({
         </AnimatePresence>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
           5. MANAJEMEN DATA & PEMBERSIHAN STORAGE (Border Luar Netral)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-white/10 space-y-5">
-        <div className="pb-4 border-b border-white/10">
-          <h3 className="text-base font-bold text-white uppercase tracking-tight">
+          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+      <div className="bg-nz-surface backdrop-blur-xl rounded-2xl shadow-xl p-6 border border-nz-border space-y-5">
+        <div className="pb-4 border-b border-nz-border">
+          <h3 className="text-base font-bold text-nz-text uppercase tracking-tight">
             Manajemen Data & <span className="text-red-400">Pembersihan Storage</span>
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Card 1: Purge Bukti Pembayaran Lama (Aksi Rutin - Border Netral) */}
-          <div className="bg-[#161f33] rounded-xl p-5 border border-white/10 flex flex-col justify-between gap-4">
+          <div className="bg-nz-surface rounded-xl p-5 border border-nz-border flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
-                <h4 className="text-sm font-bold text-white">Auto-Purge Bukti Bayar (&gt; 1 Bulan)</h4>
+                <h4 className="text-sm font-bold text-nz-text">Auto-Purge Bukti Bayar (&gt; 1 Bulan)</h4>
               </div>
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-xs text-nz-muted leading-relaxed">
                 Pembersihan file foto bukti transfer lama di Supabase Storage agar kuota storage tetap hemat.
               </p>
             </div>
@@ -1469,13 +1469,13 @@ const SettingsTab = ({
           </div>
 
           {/* Card 2: Hapus Data Pembelian (Destruktif - Border Merah) */}
-          <div className="bg-[#161f33] rounded-xl p-5 border border-red-500/30 flex flex-col justify-between gap-4">
+          <div className="bg-nz-surface rounded-xl p-5 border border-red-500/30 flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
-                <h4 className="text-sm font-bold text-white">Hapus Data Pembelian</h4>
+                <h4 className="text-sm font-bold text-nz-text">Hapus Data Pembelian</h4>
               </div>
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-xs text-nz-muted leading-relaxed">
                 Hapus transaksi order, order merch, data event, beserta seluruh foto bukti bayar di Storage (full reset 0 atau filter order).
               </p>
             </div>
@@ -1514,7 +1514,7 @@ const SettingsTab = ({
                 <button
                   type="button"
                   onClick={() => setPreviewModalImg(null)}
-                  className="text-zinc-500 hover:text-zinc-800 p-1.5 rounded-lg hover:bg-zinc-100 transition-colors"
+                  className="text-nz-muted hover:text-zinc-800 p-1.5 rounded-lg hover:bg-zinc-100 transition-colors"
                 >
                   <FaTimes />
                 </button>

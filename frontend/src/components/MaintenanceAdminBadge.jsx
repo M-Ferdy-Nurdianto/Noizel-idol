@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+﻿import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaTools, FaExternalLinkAlt, FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import { useMaintenance } from '../context/MaintenanceContext'
@@ -49,7 +49,7 @@ const MaintenanceAdminBadge = () => {
           <FaTools className="text-sm group-hover:rotate-12 transition-transform duration-200" />
         </button>
       ) : (
-        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-zinc-950/85 hover:bg-zinc-950/95 border border-amber-500/40 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.6),0_0_15px_rgba(245,158,11,0.2)] transition-all">
+        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-nz-bg/85 hover:bg-nz-bg/95 border border-amber-500/40 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.6),0_0_15px_rgba(245,158,11,0.2)] transition-all">
           {/* Status Dot */}
           <div className="relative flex items-center justify-center">
             <span className="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 opacity-75"></span>
@@ -64,7 +64,7 @@ const MaintenanceAdminBadge = () => {
                 MT ACTIVE
               </span>
             </div>
-            <span className="text-[9px] font-medium text-zinc-400">
+            <span className="text-[9px] font-medium text-nz-muted">
               Admin Preview Mode
             </span>
           </div>
@@ -72,7 +72,7 @@ const MaintenanceAdminBadge = () => {
           {/* Quick link ke Admin Panel */}
           <Link
             to="/admin"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider transition-all active:scale-95 hover:text-white"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider transition-all active:scale-95 hover:text-nz-text"
           >
             <span>Dashboard</span>
             <FaExternalLinkAlt className="text-[8px]" />
@@ -82,7 +82,7 @@ const MaintenanceAdminBadge = () => {
           <button
             onClick={() => setIsMinimized(true)}
             title="Kecilkan indikator"
-            className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors ml-0.5"
+            className="p-1 rounded-md text-nz-muted hover:text-nz-text hover:bg-nz-hover transition-colors ml-0.5"
           >
             <FaChevronLeft className="text-[10px]" />
           </button>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { FaInstagram, FaTwitter, FaYoutube, FaTiktok, FaDiscord } from 'react-icons/fa'
 import { useSocialLinks } from '../../hooks/useSocialLinks'
 
@@ -18,7 +18,7 @@ const JoinTheNoizeBanner = ({ customText = {} }) => {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="bg-[#13121D] border border-[#272438] rounded-3xl p-8 sm:p-12 md:p-14 text-white shadow-xl relative overflow-hidden"
+        className="bg-nz-surface border border-nz-border rounded-3xl p-8 sm:p-12 md:p-14 text-nz-text shadow-xl relative overflow-hidden"
       >
         <h3 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase mb-3">
           {(() => {
@@ -26,12 +26,12 @@ const JoinTheNoizeBanner = ({ customText = {} }) => {
             const parts = title.trim().split(' ')
             if (parts.length > 1) {
               const last = parts.pop()
-              return <>{parts.join(' ')} <span className="text-[#9D26FF]">{last}</span></>
+              return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
             }
             return title
           })()}
         </h3>
-        <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto mb-8 leading-relaxed font-normal">
+        <p className="text-xs sm:text-sm text-nz-muted max-w-md mx-auto mb-8 leading-relaxed font-normal">
           {customText.join_subtitle || 'Ikuti rilisan lagu terbaru dan agenda panggung NOIZE melalui media sosial resmi kami.'}
         </p>
 
@@ -48,7 +48,7 @@ const JoinTheNoizeBanner = ({ customText = {} }) => {
                 aria-label={item.label}
                 whileHover={{ y: -3, scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-12 h-12 sm:w-14 sm:h-14 bg-[#1E1C2E] border border-[#272438] hover:border-[#9D26FF] rounded-2xl flex items-center justify-center text-zinc-300 hover:text-white transition-all shadow-sm"
+                className="w-12 h-12 sm:w-14 sm:h-14 bg-nz-hover border border-nz-border hover:border-[#9D26FF] rounded-2xl flex items-center justify-center text-nz-text/80 hover:text-nz-text transition-all shadow-sm"
               >
                 <Icon size={18} />
               </motion.a>

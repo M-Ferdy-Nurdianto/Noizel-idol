@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+﻿import React, { useState, useEffect } from 'react'
 import api from '../../../lib/api'
 import { showToast } from '../../../lib/toast'
 import Swal from 'sweetalert2'
@@ -52,7 +52,7 @@ const DEFAULT_FAQ_HEADER = {
 
 const DEFAULT_FOOTER = {
   description: 'Situs resmi NOIZE. Musik, merchandise resmi, dan sesi Cheki.',
-  small_text: 'ノイズ • NOIZE',
+  small_text: 'ãƒŽã‚¤ズ • NOIZE',
   location: 'Jakarta Selatan, Indonesia',
   email: 'contact@noize.official',
   copyright: '© 2026 NOIZE. ALL RIGHTS RESERVED.'
@@ -487,18 +487,18 @@ const handleSaveNewRelease = async (e) => {
   return (
     <div className="space-y-6">
       {/* 1. MAIN HEADER & TAB NAVIGATION */}
-      <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-xl space-y-4">
+      <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-5 rounded-2xl shadow-xl space-y-4">
         <div>
-          <h1 className="text-xl font-black text-white uppercase tracking-tight">
+          <h1 className="text-xl font-black text-nz-text uppercase tracking-tight">
             HOME
           </h1>
-          <p className="text-xs font-semibold text-zinc-400 mt-1">
+          <p className="text-xs font-semibold text-nz-muted mt-1">
             Atur hero, Who is NOIZE, New Release, FAQ, dan footer.
           </p>
         </div>
 
         {/* 5 Tabs Selector */}
-        <div className="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-nz-border pb-2 overflow-x-auto">
           {[
             { id: 'hero', label: 'Hero', icon: FaEye },
             { id: 'who_is_noize', label: 'Who is NOIZE', icon: FaInfoCircle },
@@ -511,8 +511,8 @@ const handleSaveNewRelease = async (e) => {
               onClick={() => handleSubTabChange(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 activeSubTab === tab.id
-                  ? 'bg-[#9D26FF] text-white shadow-[0_0_15px_rgba(157,38,255,0.4)]'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-nz-primary text-white shadow-[0_0_15px_rgba(157,38,255,0.4)]'
+                  : 'text-nz-muted hover:text-nz-text hover:bg-nz-hover/60'
               }`}
             >
               <tab.icon className="text-sm" />
@@ -524,20 +524,20 @@ const handleSaveNewRelease = async (e) => {
 
       {/* 2. TAB CONTENT PANELS */}
 
-      {/* ── TAB 1: HERO ── */}
+      {/* â”€â”€ TAB 1: HERO â”€â”€ */}
       {activeSubTab === 'hero' && (
         <HeroTab embedded={true} />
       )}
 
-      {/* ── TAB 2: WHO IS NOIZE ── */}
+      {/* â”€â”€ TAB 2: WHO IS NOIZE â”€â”€ */}
       {activeSubTab === 'who_is_noize' && (
-        <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nz-border pb-4">
             <div>
-              <h2 className="text-base font-black text-white uppercase tracking-wider">
+              <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
                 Pengaturan Who is NOIZE
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-nz-muted mt-0.5">
                 Bagian teaser perkenalan NOIZE pada landing page utama.
               </p>
             </div>
@@ -545,7 +545,7 @@ const handleSaveNewRelease = async (e) => {
               type="button"
               onClick={handleSaveWho}
               disabled={whoSaving}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
             >
               <FaSave /> {whoSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
             </button>
@@ -554,9 +554,9 @@ const handleSaveNewRelease = async (e) => {
           <form onSubmit={handleSaveWho} className="space-y-5">
             {/* Label Kecil (Badge) */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Label Kecil (Badge)</label>
-                <span className={whoData.badge.length >= 50 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={whoData.badge.length >= 50 ? 'text-red-400' : 'text-nz-muted'}>
                   {whoData.badge.length}/50
                 </span>
               </div>
@@ -566,15 +566,15 @@ const handleSaveNewRelease = async (e) => {
                 value={whoData.badge}
                 onChange={(e) => setWhoData(prev => ({ ...prev, badge: e.target.value }))}
                 placeholder="ABOUT US"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
             {/* Judul Utama */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Judul Section</label>
-                <span className={whoData.title.length >= 100 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={whoData.title.length >= 100 ? 'text-red-400' : 'text-nz-muted'}>
                   {whoData.title.length}/100
                 </span>
               </div>
@@ -584,15 +584,15 @@ const handleSaveNewRelease = async (e) => {
                 value={whoData.title}
                 onChange={(e) => setWhoData(prev => ({ ...prev, title: e.target.value }))}
                 placeholder="WHO IS NOIZE"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
               />
             </div>
 
             {/* Paragraf Deskripsi */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Paragraf Deskripsi</label>
-                <span className={whoData.description.length >= 500 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={whoData.description.length >= 500 ? 'text-red-400' : 'text-nz-muted'}>
                   {whoData.description.length}/500
                 </span>
               </div>
@@ -602,15 +602,15 @@ const handleSaveNewRelease = async (e) => {
                 value={whoData.description}
                 onChange={(e) => setWhoData(prev => ({ ...prev, description: e.target.value }))}
                 placeholder="Deskripsi singkat seputar NOIZE..."
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl p-4 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all leading-relaxed"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl p-4 text-xs text-nz-text/85 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all leading-relaxed"
               />
             </div>
 
             {/* Teks Tombol */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Teks Tombol Aksi</label>
-                <span className={whoData.button_text.length >= 50 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={whoData.button_text.length >= 50 ? 'text-red-400' : 'text-nz-muted'}>
                   {whoData.button_text.length}/50
                 </span>
               </div>
@@ -620,15 +620,15 @@ const handleSaveNewRelease = async (e) => {
                 value={whoData.button_text}
                 onChange={(e) => setWhoData(prev => ({ ...prev, button_text: e.target.value }))}
                 placeholder="LEARN MORE"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all uppercase"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all uppercase"
               />
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex justify-end">
+            <div className="pt-3 border-t border-nz-border flex justify-end">
               <button
                 type="submit"
                 disabled={whoSaving}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
               >
                 <FaSave /> {whoSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -637,15 +637,15 @@ const handleSaveNewRelease = async (e) => {
         </div>
       )}
 
-      {/* ── TAB NEW RELEASE ── */}
+      {/* â”€â”€ TAB NEW RELEASE â”€â”€ */}
       {activeSubTab === 'new_release' && (
-        <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nz-border pb-4">
             <div>
-              <h2 className="text-base font-black text-white uppercase tracking-wider">
+              <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
                 Pengaturan New Release (Home)
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-nz-muted mt-0.5">
                 Banner rilisan lagu terbaru yang tampil ringkas tepat di atas section Latest News.
               </p>
             </div>
@@ -653,7 +653,7 @@ const handleSaveNewRelease = async (e) => {
               type="button"
               onClick={handleSaveNewRelease}
               disabled={newReleaseSaving}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
             >
               <FaSave /> {newReleaseSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
             </button>
@@ -661,10 +661,10 @@ const handleSaveNewRelease = async (e) => {
 
           <form onSubmit={handleSaveNewRelease} className="space-y-5">
             {/* Toggle Tampilkan */}
-            <div className="flex items-center justify-between bg-[#13121D] border border-white/10 rounded-xl px-4 py-3">
+            <div className="flex items-center justify-between bg-nz-surface border border-nz-border rounded-xl px-4 py-3">
               <div>
-                <p className="text-xs font-bold text-white">Tampilkan di Halaman Home</p>
-                <p className="text-[11px] text-zinc-400">Aktifkan untuk menampilkan Spotify New Release di atas Latest News.</p>
+                <p className="text-xs font-bold text-nz-text">Tampilkan di Halaman Home</p>
+                <p className="text-[11px] text-nz-muted">Aktifkan untuk menampilkan Spotify New Release di atas Latest News.</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -673,15 +673,15 @@ const handleSaveNewRelease = async (e) => {
                   onChange={(e) => setNewReleaseData(prev => ({ ...prev, is_active: e.target.checked }))}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#9D26FF]"></div>
+                <div className="w-11 h-6 bg-nz-hover peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-nz-primary"></div>
               </label>
             </div>
 
             {/* Badge / Label */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Label (Badge)</label>
-                <span className="text-zinc-500">{(newReleaseData.badge || '').length}/30</span>
+                <span className="text-nz-muted">{(newReleaseData.badge || '').length}/30</span>
               </div>
               <input
                 type="text"
@@ -689,13 +689,13 @@ const handleSaveNewRelease = async (e) => {
                 value={newReleaseData.badge}
                 onChange={(e) => setNewReleaseData(prev => ({ ...prev, badge: e.target.value }))}
                 placeholder="NEW RELEASE"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
             {/* Link Spotify */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-zinc-400 uppercase block">
+              <label className="text-[11px] font-bold text-nz-muted uppercase block">
                 Link Spotify (Track / Album / Playlist)
               </label>
               <input
@@ -704,25 +704,25 @@ const handleSaveNewRelease = async (e) => {
                 value={newReleaseData.url}
                 onChange={(e) => setNewReleaseData(prev => ({ ...prev, url: e.target.value }))}
                 placeholder="https://open.spotify.com/track/..."
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-nz-muted">
                 Cukup paste link Spotify — cover, judul lagu, artis, dan tombol play otomatis tampil dari Spotify.
               </p>
             </div>
 
             {/* Live Preview */}
             <div className="pt-2 space-y-2">
-              <p className="text-[11px] font-bold text-zinc-400 uppercase">Preview Tampilan di Home</p>
+              <p className="text-[11px] font-bold text-nz-muted uppercase">Preview Tampilan di Home</p>
               {getSpotifyEmbedUrl(newReleaseData.url) ? (
-                <div className="rounded-2xl bg-[#13121D] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="rounded-2xl bg-nz-surface border border-nz-border p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                   <div className="flex items-center gap-3 sm:w-44 shrink-0">
                     <div className="w-10 h-10 rounded-full bg-[#1DB954]/10 border border-[#1DB954]/30 flex items-center justify-center text-[#1DB954] shrink-0">
                       <FaSpotify className="text-lg" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-[#9D26FF] uppercase tracking-[0.2em]">NOIZE</p>
-                      <p className="text-sm font-black text-white uppercase tracking-tight leading-tight">
+                      <p className="text-[10px] font-bold text-nz-primary uppercase tracking-[0.2em]">NOIZE</p>
+                      <p className="text-sm font-black text-nz-text uppercase tracking-tight leading-tight">
                         {newReleaseData.badge || 'NEW RELEASE'}
                       </p>
                     </div>
@@ -741,7 +741,7 @@ const handleSaveNewRelease = async (e) => {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl bg-[#13121D] border border-amber-500/30 px-4 py-3 text-xs text-amber-400">
+                <div className="rounded-xl bg-nz-surface border border-amber-500/30 px-4 py-3 text-xs text-amber-400">
                   Masukkan link Spotify yang valid (contoh: https://open.spotify.com/track/...) untuk melihat preview.
                 </div>
               )}
@@ -751,7 +751,7 @@ const handleSaveNewRelease = async (e) => {
               <button
                 type="submit"
                 disabled={newReleaseSaving}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
               >
                 <FaSave /> {newReleaseSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -760,17 +760,17 @@ const handleSaveNewRelease = async (e) => {
         </div>
       )}
 
-      {/* ── TAB 3: FAQ ── */}
+      {/* â”€â”€ TAB 3: FAQ â”€â”€ */}
       {activeSubTab === 'faq' && (
         <div className="space-y-6 max-w-5xl">
           {/* Header FAQ Settings */}
-          <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-6 rounded-2xl shadow-xl space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nz-border pb-4">
               <div>
-                <h2 className="text-base font-black text-white uppercase tracking-wider">
+                <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
                   Header Section FAQ
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-nz-muted mt-0.5">
                   Label, judul, dan subtitle FAQ di landing page.
                 </p>
               </div>
@@ -778,7 +778,7 @@ const handleSaveNewRelease = async (e) => {
                 type="button"
                 onClick={handleSaveFaqHeader}
                 disabled={faqHeaderSaving}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
               >
                 <FaSave /> {faqHeaderSaving ? 'Menyimpan...' : 'Simpan Header FAQ'}
               </button>
@@ -786,9 +786,9 @@ const handleSaveNewRelease = async (e) => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                   <label>Label Kecil (Badge)</label>
-                  <span className={faqHeader.badge.length >= 50 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={faqHeader.badge.length >= 50 ? 'text-red-400' : 'text-nz-muted'}>
                     {faqHeader.badge.length}/50
                   </span>
                 </div>
@@ -798,14 +798,14 @@ const handleSaveNewRelease = async (e) => {
                   value={faqHeader.badge}
                   onChange={(e) => setFaqHeader(prev => ({ ...prev, badge: e.target.value }))}
                   placeholder="FREQUENTLY ASKED"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                  className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                   <label>Judul Section</label>
-                  <span className={faqHeader.title.length >= 100 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={faqHeader.title.length >= 100 ? 'text-red-400' : 'text-nz-muted'}>
                     {faqHeader.title.length}/100
                   </span>
                 </div>
@@ -815,14 +815,14 @@ const handleSaveNewRelease = async (e) => {
                   value={faqHeader.title}
                   onChange={(e) => setFaqHeader(prev => ({ ...prev, title: e.target.value }))}
                   placeholder="HELP CENTER"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
+                  className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-bold"
                 />
               </div>
 
               <div className="sm:col-span-2 space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                   <label>Subtitle / Deskripsi Singkat</label>
-                  <span className={faqHeader.subtitle.length >= 250 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={faqHeader.subtitle.length >= 250 ? 'text-red-400' : 'text-nz-muted'}>
                     {faqHeader.subtitle.length}/250
                   </span>
                 </div>
@@ -832,43 +832,43 @@ const handleSaveNewRelease = async (e) => {
                   value={faqHeader.subtitle}
                   onChange={(e) => setFaqHeader(prev => ({ ...prev, subtitle: e.target.value }))}
                   placeholder="Pertanyaan umum seputar jadwal..."
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                  className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text/85 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
                 />
               </div>
             </div>
           </div>
 
           {/* FAQ Item List */}
-          <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-6 rounded-2xl shadow-xl space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nz-border pb-4">
               <div>
-                <h2 className="text-base font-black text-white uppercase tracking-wider">
+                <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
                   Daftar Pertanyaan FAQ ({faqs.length})
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-nz-muted mt-0.5">
                   Atur urutan, edit konten, atau toggle aktif/sembunyi per item.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleOpenAddFaq}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all shrink-0"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all shrink-0"
               >
                 <FaPlus /> Tambah Pertanyaan
               </button>
             </div>
 
             {faqLoading ? (
-              <div className="py-12 text-center text-zinc-400 flex items-center justify-center gap-3">
-                <FaSync className="animate-spin text-[#9D26FF]" />
+              <div className="py-12 text-center text-nz-muted flex items-center justify-center gap-3">
+                <FaSync className="animate-spin text-nz-primary" />
                 <span className="text-xs font-bold">Memuat daftar FAQ...</span>
               </div>
             ) : faqs.length === 0 ? (
-              <div className="py-12 text-center text-zinc-500 border border-dashed border-white/10 rounded-xl">
+              <div className="py-12 text-center text-nz-muted border border-dashed border-nz-border rounded-xl">
                 <p className="text-xs font-bold">Belum ada pertanyaan FAQ.</p>
                 <button
                   onClick={handleOpenAddFaq}
-                  className="mt-3 px-4 py-2 rounded-lg bg-[#9D26FF]/20 text-[#9D26FF] hover:bg-[#9D26FF]/30 text-xs font-bold transition-all"
+                  className="mt-3 px-4 py-2 rounded-lg bg-nz-primary/20 text-nz-primary hover:bg-nz-primary/30 text-xs font-bold transition-all"
                 >
                   + Buat FAQ Pertama
                 </button>
@@ -896,13 +896,13 @@ const handleSaveNewRelease = async (e) => {
                         setDragOverFaqIdx(null)
                       }}
                       className={`p-4 rounded-xl border transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                        dragOverFaqIdx === idx ? 'border-[#9D26FF] bg-[#1E1C2E]' : 'border-white/10 bg-[#13121D]/80 hover:border-white/20'
+                        dragOverFaqIdx === idx ? 'border-[#9D26FF] bg-nz-hover' : 'border-nz-border bg-nz-surface hover:border-nz-border'
                       }`}
                     >
                       {/* Left: Drag grip, Order & Question Info */}
                       <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                        <div className="flex flex-col items-center gap-1 shrink-0 pt-0.5 text-zinc-500">
-                          <FaGripVertical className="cursor-grab active:cursor-grabbing text-xs hover:text-white" />
+                        <div className="flex flex-col items-center gap-1 shrink-0 pt-0.5 text-nz-muted">
+                          <FaGripVertical className="cursor-grab active:cursor-grabbing text-xs hover:text-nz-text" />
                           <span className="text-[10px] font-mono font-bold text-zinc-600">
                             #{idx + 1}
                           </span>
@@ -914,31 +914,31 @@ const handleSaveNewRelease = async (e) => {
                               className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                                 isActive 
                                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' 
-                                  : 'bg-zinc-500/10 text-zinc-400 border-zinc-500/30'
+                                  : 'bg-zinc-500/10 text-nz-muted border-zinc-500/30'
                               }`}
                             >
                               {isActive ? 'Aktif' : 'Disembunyikan'}
                             </span>
-                            <h3 className="text-xs sm:text-sm font-bold text-white truncate">
+                            <h3 className="text-xs sm:text-sm font-bold text-nz-text truncate">
                               {faq.tanya}
                             </h3>
                           </div>
-                          <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed font-normal">
+                          <p className="text-xs text-nz-muted line-clamp-2 leading-relaxed font-normal">
                             {faq.jawab}
                           </p>
                         </div>
                       </div>
 
                       {/* Right: Actions */}
-                      <div className="flex items-center gap-2 shrink-0 self-end md:self-center border-t md:border-t-0 border-white/5 pt-2 md:pt-0">
+                      <div className="flex items-center gap-2 shrink-0 self-end md:self-center border-t md:border-t-0 border-nz-border/60 pt-2 md:pt-0">
                         {/* Up / Down Reorder */}
-                        <div className="flex items-center gap-1 border border-white/10 rounded-lg p-0.5 bg-[#09090B]">
+                        <div className="flex items-center gap-1 border border-nz-border rounded-lg p-0.5 bg-nz-bg">
                           <button
                             type="button"
                             onClick={() => handleMoveFaq(idx, 'up')}
                             disabled={idx === 0}
                             title="Pindah ke atas"
-                            className="w-7 h-7 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 transition-all text-xs"
+                            className="w-7 h-7 rounded flex items-center justify-center text-nz-muted hover:text-nz-text hover:bg-nz-hover disabled:opacity-30 transition-all text-xs"
                           >
                             <FaArrowUp />
                           </button>
@@ -947,7 +947,7 @@ const handleSaveNewRelease = async (e) => {
                             onClick={() => handleMoveFaq(idx, 'down')}
                             disabled={idx === faqs.length - 1}
                             title="Pindah ke bawah"
-                            className="w-7 h-7 rounded flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 disabled:opacity-30 transition-all text-xs"
+                            className="w-7 h-7 rounded flex items-center justify-center text-nz-muted hover:text-nz-text hover:bg-nz-hover disabled:opacity-30 transition-all text-xs"
                           >
                             <FaArrowDown />
                           </button>
@@ -960,7 +960,7 @@ const handleSaveNewRelease = async (e) => {
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                             isActive
                               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20'
-                              : 'bg-zinc-500/10 border-zinc-500/30 text-zinc-400 hover:bg-zinc-500/20'
+                              : 'bg-zinc-500/10 border-zinc-500/30 text-nz-muted hover:bg-zinc-500/20'
                           }`}
                         >
                           {isActive ? 'Aktif' : 'Sembunyi'}
@@ -970,7 +970,7 @@ const handleSaveNewRelease = async (e) => {
                         <button
                           type="button"
                           onClick={() => handleOpenEditFaq(faq)}
-                          className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 flex items-center justify-center text-xs transition-all"
+                          className="w-8 h-8 rounded-lg bg-nz-hover/60 border border-nz-border text-nz-text/80 hover:text-nz-text hover:bg-nz-hover flex items-center justify-center text-xs transition-all"
                           title="Edit FAQ"
                         >
                           <FaEdit />
@@ -995,15 +995,15 @@ const handleSaveNewRelease = async (e) => {
         </div>
       )}
 
-      {/* ── TAB 4: FOOTER ── */}
+      {/* â”€â”€ TAB 4: FOOTER â”€â”€ */}
       {activeSubTab === 'footer' && (
-        <div className="bg-[#09090B]/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="bg-nz-bg backdrop-blur-xl border border-nz-border p-6 rounded-2xl shadow-xl max-w-4xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nz-border pb-4">
             <div>
-              <h2 className="text-base font-black text-white uppercase tracking-wider">
+              <h2 className="text-base font-black text-nz-text uppercase tracking-wider">
                 Pengaturan Footer Global
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-nz-muted mt-0.5">
                 Berlaku di seluruh halaman website. Field kosong otomatis tidak dirender.
               </p>
             </div>
@@ -1011,7 +1011,7 @@ const handleSaveNewRelease = async (e) => {
               type="button"
               onClick={handleSaveFooter}
               disabled={footerSaving}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50 shrink-0"
             >
               <FaSave /> {footerSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
             </button>
@@ -1020,9 +1020,9 @@ const handleSaveNewRelease = async (e) => {
           <form onSubmit={handleSaveFooter} className="space-y-5">
             {/* 1. Deskripsi di bawah logo */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Deskripsi Singkat (di bawah logo)</label>
-                <span className={footerData.description.length >= 200 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={footerData.description.length >= 200 ? 'text-red-400' : 'text-nz-muted'}>
                   {footerData.description.length}/200
                 </span>
               </div>
@@ -1032,15 +1032,15 @@ const handleSaveNewRelease = async (e) => {
                 value={footerData.description}
                 onChange={(e) => setFooterData(prev => ({ ...prev, description: e.target.value }))}
                 placeholder="Situs resmi NOIZE. Musik, merchandise resmi, dan sesi Cheki."
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl p-3 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl p-3 text-xs text-nz-text/85 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
             {/* 2. Teks kecil di bawahnya */}
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Teks Kecil Brand (Opsional)</label>
-                <span className={footerData.small_text.length >= 50 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={footerData.small_text.length >= 50 ? 'text-red-400' : 'text-nz-muted'}>
                   {footerData.small_text.length}/50
                 </span>
               </div>
@@ -1049,17 +1049,17 @@ const handleSaveNewRelease = async (e) => {
                 maxLength={50}
                 value={footerData.small_text}
                 onChange={(e) => setFooterData(prev => ({ ...prev, small_text: e.target.value }))}
-                placeholder="ノイズ • NOIZE"
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                placeholder="ãƒŽã‚¤ズ • NOIZE"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
               />
             </div>
 
             {/* 3. Lokasi & Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                   <label>Lokasi Venue / Base</label>
-                  <span className={footerData.location.length >= 100 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={footerData.location.length >= 100 ? 'text-red-400' : 'text-nz-muted'}>
                     {footerData.location.length}/100
                   </span>
                 </div>
@@ -1069,14 +1069,14 @@ const handleSaveNewRelease = async (e) => {
                   value={footerData.location}
                   onChange={(e) => setFooterData(prev => ({ ...prev, location: e.target.value }))}
                   placeholder="Jakarta Selatan, Indonesia"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                  className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                   <label>Email Kontak</label>
-                  <span className={footerData.email.length >= 100 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={footerData.email.length >= 100 ? 'text-red-400' : 'text-nz-muted'}>
                     {footerData.email.length}/100
                   </span>
                 </div>
@@ -1086,19 +1086,19 @@ const handleSaveNewRelease = async (e) => {
                   value={footerData.email}
                   onChange={(e) => setFooterData(prev => ({ ...prev, email: e.target.value }))}
                   placeholder="contact@noize.official"
-                  className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
+                  className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all"
                 />
               </div>
             </div>
 
             {/* 4. Tautan Media Sosial Helper Note */}
-            <div className="p-3.5 rounded-xl bg-[#1E1C2E] border border-[#272438] text-xs text-zinc-300 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-nz-hover border border-nz-border text-xs text-nz-text/80 flex items-center justify-between gap-3">
               <span>
                 Link sosial media diatur di menu{' '}
                 <button
                   type="button"
                   onClick={() => setActiveTab && setActiveTab('settings')}
-                  className="text-[#9D26FF] hover:text-[#b44fff] font-bold underline underline-offset-2 transition-colors cursor-pointer"
+                  className="text-nz-primary hover:text-[#b44fff] font-bold underline underline-offset-2 transition-colors cursor-pointer"
                 >
                   Settings
                 </button>
@@ -1108,9 +1108,9 @@ const handleSaveNewRelease = async (e) => {
 
             {/* 5. Copyright Text */}
             <div className="space-y-1.5 pt-2">
-              <div className="flex justify-between items-center text-[11px] font-bold text-zinc-400 uppercase">
+              <div className="flex justify-between items-center text-[11px] font-bold text-nz-muted uppercase">
                 <label>Teks Copyright</label>
-                <span className={footerData.copyright.length >= 100 ? 'text-red-400' : 'text-zinc-500'}>
+                <span className={footerData.copyright.length >= 100 ? 'text-red-400' : 'text-nz-muted'}>
                   {footerData.copyright.length}/100
                 </span>
               </div>
@@ -1120,15 +1120,15 @@ const handleSaveNewRelease = async (e) => {
                 value={footerData.copyright}
                 onChange={(e) => setFooterData(prev => ({ ...prev, copyright: e.target.value }))}
                 placeholder="© 2026 NOIZE. ALL RIGHTS RESERVED."
-                className="w-full bg-[#13121D] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-mono"
+                className="w-full bg-nz-surface border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-mono"
               />
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex justify-end">
+            <div className="pt-3 border-t border-nz-border flex justify-end">
               <button
                 type="submit"
                 disabled={footerSaving}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
               >
                 <FaSave /> {footerSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -1137,18 +1137,18 @@ const handleSaveNewRelease = async (e) => {
         </div>
       )}
 
-      {/* ── MODAL: TAMBAH / EDIT FAQ ── */}
+      {/* â”€â”€ MODAL: TAMBAH / EDIT FAQ â”€â”€ */}
       {faqModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#13121D] border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+          <div className="bg-nz-surface border border-nz-border rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-nz-border pb-3">
+              <h3 className="text-sm font-bold text-nz-text uppercase tracking-wider">
                 {editingFaq ? 'Edit Pertanyaan FAQ' : 'Tambah Pertanyaan FAQ'}
               </h3>
               <button
                 type="button"
                 onClick={() => setFaqModalOpen(false)}
-                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-all"
+                className="w-8 h-8 rounded-lg bg-nz-hover/60 hover:bg-nz-hover text-nz-muted hover:text-nz-text flex items-center justify-center transition-all"
               >
                 <FaTimes />
               </button>
@@ -1157,9 +1157,9 @@ const handleSaveNewRelease = async (e) => {
             <form onSubmit={handleSubmitFaq} className="space-y-4">
               {/* Pertanyaan */}
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[10px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[10px] font-bold text-nz-muted uppercase">
                   <label>Pertanyaan</label>
-                  <span className={faqFormData.tanya.length >= 300 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={faqFormData.tanya.length >= 300 ? 'text-red-400' : 'text-nz-muted'}>
                     {faqFormData.tanya.length}/300
                   </span>
                 </div>
@@ -1170,15 +1170,15 @@ const handleSaveNewRelease = async (e) => {
                   value={faqFormData.tanya}
                   onChange={(e) => setFaqFormData(prev => ({ ...prev, tanya: e.target.value }))}
                   placeholder="e.g. Bagaimana cara memesan tiket Cheki?"
-                  className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-semibold"
+                  className="w-full bg-nz-bg border border-nz-border rounded-xl px-4 py-2.5 text-xs text-nz-text placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all font-semibold"
                 />
               </div>
 
               {/* Jawaban */}
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[10px] font-bold text-zinc-400 uppercase">
+                <div className="flex justify-between items-center text-[10px] font-bold text-nz-muted uppercase">
                   <label>Jawaban</label>
-                  <span className={faqFormData.jawab.length >= 1000 ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className={faqFormData.jawab.length >= 1000 ? 'text-red-400' : 'text-nz-muted'}>
                     {faqFormData.jawab.length}/1000
                   </span>
                 </div>
@@ -1189,7 +1189,7 @@ const handleSaveNewRelease = async (e) => {
                   value={faqFormData.jawab}
                   onChange={(e) => setFaqFormData(prev => ({ ...prev, jawab: e.target.value }))}
                   placeholder="Tuliskan jawaban yang jelas dan lengkap..."
-                  className="w-full bg-[#09090B] border border-white/10 rounded-xl p-3 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all leading-relaxed"
+                  className="w-full bg-nz-bg border border-nz-border rounded-xl p-3 text-xs text-nz-text/85 placeholder-zinc-600 focus:outline-none focus:border-[#9D26FF] transition-all leading-relaxed"
                 />
               </div>
 
@@ -1200,25 +1200,25 @@ const handleSaveNewRelease = async (e) => {
                   id="faq_is_active"
                   checked={faqFormData.is_active}
                   onChange={(e) => setFaqFormData(prev => ({ ...prev, is_active: e.target.checked }))}
-                  className="w-4 h-4 rounded bg-[#09090B] border-white/20 text-[#9D26FF] focus:ring-[#9D26FF]"
+                  className="w-4 h-4 rounded bg-nz-bg border-nz-border text-nz-primary focus:ring-[#9D26FF]"
                 />
-                <label htmlFor="faq_is_active" className="text-xs font-bold text-zinc-300 cursor-pointer">
+                <label htmlFor="faq_is_active" className="text-xs font-bold text-nz-text/80 cursor-pointer">
                   Tampilkan di Website (Aktif)
                 </label>
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex justify-end gap-2.5">
+              <div className="pt-3 border-t border-nz-border flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setFaqModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 transition-all"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-nz-muted hover:text-nz-text bg-nz-hover/60 hover:bg-nz-hover transition-all"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={faqSubmitting}
-                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#9D26FF] hover:bg-[#8215db] shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
+                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-white bg-nz-primary hover:bg-nz-primary-hover shadow-[0_0_15px_rgba(157,38,255,0.4)] transition-all disabled:opacity-50"
                 >
                   <FaCheck /> {faqSubmitting ? 'Menyimpan...' : (editingFaq ? 'Simpan Perubahan' : 'Tambah FAQ')}
                 </button>

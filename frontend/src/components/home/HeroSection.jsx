@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { getAssetPath } from '../../lib/pathUtils'
 import { Link } from 'react-router-dom'
 import { FaMusic, FaStore, FaCalendarAlt } from 'react-icons/fa'
@@ -52,7 +52,7 @@ const HeroSection = ({
   }
 
   const titleText = heroTitle || "NOIZE"
-  const subtitleText = (heroSubtitle && heroSubtitle !== 'MUSIC PROJECT' && heroSubtitle !== 'ノイズ • MUSIC PROJECT') ? heroSubtitle : "PRODUCTION"
+  const subtitleText = (heroSubtitle && heroSubtitle !== 'MUSIC PROJECT' && heroSubtitle !== 'ãƒŽã‚¤ズ • MUSIC PROJECT') ? heroSubtitle : "PRODUCTION"
   const taglineText = heroTagline || ""
 
   const handleMemberClick = (memberId) => {
@@ -72,7 +72,7 @@ const HeroSection = ({
   }
 
   const getOverlayClass = (colorVal) => {
-    if (!colorVal) return 'bg-[#9D26FF]'
+    if (!colorVal) return 'bg-nz-primary'
     if (colorVal.startsWith('bg-')) return colorVal
     return ''
   }
@@ -118,7 +118,7 @@ const HeroSection = ({
                   }}
                 />
                 <div 
-                  className="absolute inset-0 bg-[#9D26FF] mix-blend-multiply opacity-30 group-hover:opacity-0 transition-opacity duration-700"
+                  className="absolute inset-0 bg-nz-primary mix-blend-multiply opacity-30 group-hover:opacity-0 transition-opacity duration-700"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
               </div>
@@ -174,8 +174,8 @@ const HeroSection = ({
 
       {/* Mobile Hero */}
       {showMobile && (
-        <section className={`relative bg-[#09090B] text-white flex flex-col ${isPreview ? 'w-full' : 'md:hidden pt-16'}`}>
-          <motion.div initial={isPreview ? false : { opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="px-6 py-5 text-center bg-[#09090B] border-b border-[#272438] flex flex-col items-center">
+        <section className={`relative bg-nz-bg text-white flex flex-col ${isPreview ? 'w-full' : 'md:hidden pt-16'}`}>
+          <motion.div initial={isPreview ? false : { opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="px-6 py-5 text-center bg-nz-bg border-b border-nz-border flex flex-col items-center">
             <img 
               src={getAssetPath('/noize-logo.png')} 
               alt="NOIZE Logo" 
@@ -186,10 +186,10 @@ const HeroSection = ({
                 {taglineText}
               </p>
             ) : null}
-            <h1 className="text-3xl font-black tracking-tight text-[#9D26FF] mb-0.5 uppercase" style={{ color: heroTitleColor || '#9D26FF' }}>
+            <h1 className="text-3xl font-black tracking-tight text-nz-primary mb-0.5 uppercase" style={{ color: heroTitleColor || '#9D26FF' }}>
               {titleText}
             </h1>
-            <p className="text-xs font-black tracking-[0.4em] text-[#24C6F5]" style={{ color: heroSubtitleColor || '#24C6F5' }}>
+            <p className="text-xs font-black tracking-[0.4em] text-nz-cyan" style={{ color: heroSubtitleColor || '#24C6F5' }}>
               {subtitleText}
             </p>
           </motion.div>
@@ -200,7 +200,7 @@ const HeroSection = ({
                 initial={isPreview ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 onClick={() => setActiveMemberId && setActiveMemberId(member.id)}
-                className={`relative h-20 overflow-hidden cursor-pointer group border-b border-[#272438] ${
+                className={`relative h-20 overflow-hidden cursor-pointer group border-b border-nz-border ${
                   isPreview && activeMemberId === member.id
                     ? 'ring-2 ring-[#9D26FF] z-20 shadow-[0_0_15px_rgba(157,38,255,0.6)]'
                     : ''
@@ -225,7 +225,7 @@ const HeroSection = ({
                   }}
                 />
                 <div 
-                  className={`absolute inset-0 bg-[#9D26FF] transition-opacity duration-500 z-10 ${
+                  className={`absolute inset-0 bg-nz-primary transition-opacity duration-500 z-10 ${
                     activeMemberId === member.id ? 'opacity-0' : 'opacity-40 mix-blend-multiply group-hover:opacity-0'
                   }`}
                 />
@@ -233,7 +233,7 @@ const HeroSection = ({
                   <span className={`text-xs font-black tracking-widest uppercase transition-all duration-300 ${
                     activeMemberId === member.id 
                       ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] translate-x-1' 
-                      : 'text-white/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] group-hover:text-white group-hover:translate-x-1'
+                      : 'text-white/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] group-hover:text-nz-text group-hover:translate-x-1'
                   }`}>
                     {member.name}
                   </span>

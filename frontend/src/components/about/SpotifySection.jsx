@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaMusic, FaPlay, FaExternalLinkAlt, FaCompactDisc } from 'react-icons/fa'
 
@@ -34,7 +34,7 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
   const [activeEmbedTrackId, setActiveEmbedTrackId] = useState(null)
 
   return (
-    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-[#272438]">
+    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
       {/* Section Header */}
       <div className="text-center mb-10 sm:mb-12">
         {customText.spotify_badge && (
@@ -42,7 +42,7 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
             {customText.spotify_badge}
           </p>
         )}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
           {(() => {
             const title = customText.spotify_title || 'NOIZE TRACKS'
             const parts = title.trim().split(' ')
@@ -53,7 +53,7 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
             return title
           })()}
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-lg mx-auto">
+        <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
           {customText.spotify_subtitle || 'Dengarkan karya audio orisinal, single panggung, dan aransemen resmi NOIZE di Spotify.'}
         </p>
       </div>
@@ -69,11 +69,11 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08 }}
-              className="bg-[#13121D] rounded-2xl border border-[#272438] hover:border-[#1DB954] transition-all p-4 flex flex-col justify-between group shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
+              className="bg-nz-surface rounded-2xl border border-nz-border hover:border-[#1DB954] transition-all p-4 flex flex-col justify-between group shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
             >
               <div>
                 {/* Cover Art Box with Play overlay */}
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-[#09090B] border border-white/10 mb-3.5 group/cover">
+                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-nz-bg border border-nz-border mb-3.5 group/cover">
                   {track.cover_url ? (
                     <img 
                       src={track.cover_url} 
@@ -82,7 +82,7 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
                       className="w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#1DB954] bg-[#1E1C2E]">
+                    <div className="w-full h-full flex items-center justify-center text-[#1DB954] bg-nz-hover">
                       <FaCompactDisc size={48} className="animate-spin-slow opacity-60" />
                     </div>
                   )}
@@ -100,10 +100,10 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
                 </div>
 
                 {/* Info */}
-                <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#1DB954] transition-colors truncate mb-0.5">
+                <h3 className="text-sm sm:text-base font-bold text-nz-text group-hover:text-[#1DB954] transition-colors truncate mb-0.5">
                   {track.title}
                 </h3>
-                <p className="text-xs text-zinc-400 font-mono font-medium truncate">
+                <p className="text-xs text-nz-muted font-mono font-medium truncate">
                   {track.artist || 'NOIZE'}
                 </p>
 
@@ -125,8 +125,8 @@ const SpotifySection = ({ tracks = [], customText = {} }) => {
               </div>
 
               {/* Action Button: Open in Spotify */}
-              <div className="pt-3 mt-3 border-t border-[#272438] flex items-center justify-between">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <div className="pt-3 mt-3 border-t border-nz-border flex items-center justify-between">
+                <span className="text-[10px] font-mono text-nz-muted uppercase tracking-widest">
                   OFFICIAL SINGLE
                 </span>
                 <a

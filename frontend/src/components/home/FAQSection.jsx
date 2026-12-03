@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+﻿import { motion, AnimatePresence } from 'framer-motion'
 import { FaPlus, FaMinus } from 'react-icons/fa'
 
 const DEFAULT_FAQS = [
@@ -43,21 +43,21 @@ const FAQSection = ({ faqSettings, faqs = [], openFaq, setOpenFaq }) => {
   const subtitle = faqSettings?.subtitle || 'Pertanyaan umum seputar jadwal, pemesanan tiket Cheki, dan merchandise NOIZE.'
 
   return (
-    <section id="faq" className="py-14 sm:py-18 md:py-24 bg-pattern-lines-b text-white relative z-40 border-t border-[#272438]">
+    <section id="faq" className="py-14 sm:py-18 md:py-24 bg-pattern-lines-b text-nz-text relative z-40 border-t border-nz-border">
       <div className="container mx-auto max-w-3xl px-4 relative z-10">
         <div className="text-center mb-10 sm:mb-12">
-        <h2 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-white">
+        <h2 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-nz-text">
           {/CENTER/i.test(title) ? (
             <>
               {title.split(/CENTER/i)[0]}
-              <span className="text-[#9D26FF]">CENTER</span>
+              <span className="text-nz-primary">CENTER</span>
               {title.split(/CENTER/i)[1] || ''}
             </>
           ) : (
             title
           )}
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+        <p className="text-xs sm:text-sm text-nz-muted mt-1">
           {subtitle}
         </p>
       </div>
@@ -70,16 +70,16 @@ const FAQSection = ({ faqSettings, faqs = [], openFaq, setOpenFaq }) => {
             whileInView={{ opacity: 1, y: 0 }} 
             viewport={{ once: true }} 
             transition={{ delay: idx * 0.05 }}
-            className={`transition-all duration-300 border border-[#272438] hover:border-[#9D26FF] bg-[#13121D] rounded-2xl overflow-hidden shadow-sm ${openFaq === idx ? 'border-[#9D26FF]' : ''}`}
+            className={`transition-all duration-300 border border-nz-border hover:border-[#9D26FF] bg-nz-surface rounded-2xl overflow-hidden shadow-sm ${openFaq === idx ? 'border-[#9D26FF]' : ''}`}
           >
             <button 
               onClick={() => setOpenFaq(openFaq === idx ? null : idx)} 
               className="w-full py-4 sm:py-5 px-5 sm:px-6 text-left flex items-center justify-between gap-4 group relative overflow-hidden"
             >
-              <span className={`text-sm sm:text-base font-bold transition-colors ${openFaq === idx ? 'text-white' : 'text-zinc-300 group-hover:text-white'}`}>
+              <span className={`text-sm sm:text-base font-bold transition-colors ${openFaq === idx ? 'text-nz-text' : 'text-nz-text/80 group-hover:text-nz-text'}`}>
                 {faq.tanya}
               </span>
-              <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${openFaq === idx ? 'bg-[#9D26FF] text-white rotate-180' : 'bg-[#1E1C2E] text-zinc-400 group-hover:text-white'}`}>
+              <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${openFaq === idx ? 'bg-nz-primary text-white rotate-180' : 'bg-nz-hover text-nz-muted group-hover:text-nz-text'}`}>
                 {openFaq === idx ? <FaMinus size={9} /> : <FaPlus size={9} />}
               </div>
             </button>
@@ -92,7 +92,7 @@ const FAQSection = ({ faqSettings, faqs = [], openFaq, setOpenFaq }) => {
                   transition={{ duration: 0.25, ease: "easeInOut" }} 
                   className="overflow-hidden"
                 >
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-zinc-300 text-xs sm:text-sm font-normal leading-relaxed border-t border-[#272438]/60">
+                  <div className="px-5 sm:px-6 pb-5 pt-1 text-nz-text/80 text-xs sm:text-sm font-normal leading-relaxed border-t border-nz-border/60">
                     {faq.jawab}
                   </div>
                 </motion.div>

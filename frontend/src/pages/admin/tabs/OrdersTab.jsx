@@ -199,10 +199,10 @@ const OrdersTab = ({
         />
       )}
       {/* Sub-tabs */}
-      <div className="bg-[#13121D]/80 backdrop-blur-xl border border-white/10 p-1.5 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-nz-surface backdrop-blur-xl border border-nz-border p-1.5 rounded-2xl shadow-xl overflow-hidden">
         <div className="flex overflow-x-auto md:overflow-x-visible overflow-y-hidden gap-2 scrollbar-hide py-0.5">
           {[
-            { id: 'all', label: 'All', color: 'bg-[#9D26FF] text-white shadow-[0_0_15px_rgba(157,38,255,0.4)]' },
+            { id: 'all', label: 'All', color: 'bg-nz-primary text-white shadow-[0_0_15px_rgba(157,38,255,0.4)]' },
             { id: 'ots', label: 'OTS', color: 'bg-amber-500 text-white shadow-[0_0_15px_rgba(245,158,11,0.4)]' },
             { id: 'po', label: 'PO', color: 'bg-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]' },
             { id: 'special', label: 'Special', color: 'bg-pink-500 text-white shadow-[0_0_15px_rgba(236,72,153,0.4)]' },
@@ -214,7 +214,7 @@ const OrdersTab = ({
               className={`flex-1 min-w-[90px] shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs transition-colors duration-150 ${
                 orderSubTab === tab.id
                   ? `${tab.color}`
-                  : 'text-zinc-400 hover:bg-[#1E1C2E] hover:text-white'
+                  : 'text-nz-muted hover:bg-nz-hover hover:text-nz-text'
               }`}
             >
               <span className="flex items-center justify-center">
@@ -229,33 +229,33 @@ const OrdersTab = ({
       {orderSubTab !== 'merch' && (
         <>
           {/* Status Legend */}
-          <div className="bg-[#13121D]/80 border border-white/10 p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row gap-2.5 md:gap-4 items-start md:items-center text-xs text-zinc-300 backdrop-blur-md">
-            <span className="font-bold uppercase tracking-wider text-[#24C6F5]">Panduan Status:</span>
+          <div className="bg-nz-surface border border-nz-border p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row gap-2.5 md:gap-4 items-start md:items-center text-xs text-nz-text/80 backdrop-blur-md">
+            <span className="font-bold uppercase tracking-wider text-nz-cyan">Panduan Status:</span>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-amber-500/20 border border-amber-500/50"></span>
-                <span><strong className="text-amber-300">Unchecked:</strong> Order Baru</span>
+                <span><strong className="text-[#B45309] dark:text-amber-300">Unchecked:</strong> Order Baru</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-[#24C6F5]/20 border border-[#24C6F5]/50"></span>
-                <span><strong className="text-[#24C6F5]">Checked:</strong> Lunas (Valid)</span>
+                <span><strong className="text-nz-cyan">Checked:</strong> Lunas (Valid)</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-[#9D26FF]/20 border border-[#9D26FF]/50"></span>
-                <span><strong className="text-[#9D26FF]">Completed:</strong> Selesai (Diambil)</span>
+                <span className="w-3 h-3 rounded-full bg-nz-primary/20 border border-[#9D26FF]/50"></span>
+                <span><strong className="text-nz-primary">Completed:</strong> Selesai (Diambil)</span>
               </div>
             </div>
           </div>
 
           {/* Filters & Actions */}
-          <div className="bg-[#13121D]/80 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl border border-white/10 shadow-xl space-y-3.5 sm:space-y-4">
+          <div className="bg-nz-surface backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl border border-nz-border shadow-xl space-y-3.5 sm:space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
               <input
                 type="text"
                 placeholder="Cari nama atau order number..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-[44px] px-4 bg-[#1E1C2E] border border-white/10 text-white rounded-xl placeholder-zinc-500 text-sm focus:outline-none focus:border-[#9D26FF] focus:ring-1 focus:ring-[#9D26FF] transition-all"
+                className="w-full h-[44px] px-4 bg-nz-hover border border-nz-border text-nz-text rounded-xl placeholder-nz-muted text-sm focus:outline-none focus:border-nz-primary focus:ring-1 focus:ring-nz-primary transition-all"
               />
 
               <CustomSelect
@@ -305,21 +305,21 @@ const OrdersTab = ({
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full h-[44px] px-4 bg-[#1E1C2E] border border-white/10 text-white text-sm rounded-xl focus:border-[#9D26FF]"
+                  className="w-full h-[44px] px-4 bg-nz-hover border border-nz-border text-nz-text text-sm rounded-xl focus:border-nz-primary"
                 />
                 <input
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full h-[44px] px-4 bg-[#1E1C2E] border border-white/10 text-white text-sm rounded-xl focus:border-[#9D26FF]"
+                  className="w-full h-[44px] px-4 bg-nz-hover border border-nz-border text-nz-text text-sm rounded-xl focus:border-nz-primary"
                 />
               </div>
             )}
 
-            <div className="flex gap-3 justify-end border-t border-white/10 pt-4 flex-wrap">
+            <div className="flex gap-3 justify-end border-t border-nz-border pt-4 flex-wrap">
               <button
                 onClick={() => setShowExportModal(true)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all text-xs font-bold border border-white/10 active:scale-95"
+                className="flex items-center gap-2 px-4 py-2.5 bg-nz-hover hover:bg-nz-hover text-nz-text rounded-xl transition-all text-xs font-bold border border-nz-border active:scale-95"
               >
                 <FaFileExcel /> Export Data
               </button>
@@ -366,7 +366,7 @@ const OrdersTab = ({
                 onClick={handleToggleSpecialOTS}
                 className={`px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 text-xs shadow-[0_0_15px_rgba(236,72,153,0.3)] active:scale-95 ${
                   showInlineSpecialOTS
-                    ? 'bg-zinc-700 hover:bg-zinc-600 text-white'
+                    ? 'bg-nz-hover hover:bg-nz-hover text-nz-text border border-nz-border'
                     : 'bg-pink-500 hover:bg-pink-600 text-white'
                 }`}
               >
@@ -392,8 +392,8 @@ const OrdersTab = ({
               onClick={handleToggleOTS}
               className={`px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-2 text-xs shadow-[0_0_15px_rgba(157,38,255,0.3)] active:scale-95 ${
                 showInlineOTS 
-                  ? 'bg-zinc-700 hover:bg-zinc-600 text-white' 
-                  : 'bg-[#9D26FF] hover:bg-[#8215db] text-white'
+                  ? 'bg-nz-hover hover:bg-nz-hover text-nz-text border border-nz-border' 
+                  : 'bg-nz-primary hover:bg-nz-primary-hover text-white'
               }`}
             >
               {showInlineOTS ? <><FaTimes /> Tutup Form OTS</> : <><FaPlus /> Order OTS</>}
@@ -418,17 +418,17 @@ const OrdersTab = ({
       {orderSubTab === 'merch' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center flex-wrap gap-3">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">Order Merch</h3>
+            <h3 className="text-lg font-bold text-nz-text flex items-center gap-2">Order Merch</h3>
             <div className="flex gap-2">
               <button
                 onClick={() => setShowMerchExportModal(true)}
-                className="bg-[#9D26FF] text-white px-4 py-2 rounded-xl font-bold hover:bg-[#8215db] flex items-center gap-2 text-xs transition-all shadow-[0_0_15px_rgba(157,38,255,0.3)]"
+                className="bg-nz-primary text-white px-4 py-2 rounded-xl font-bold hover:bg-nz-primary-hover flex items-center gap-2 text-xs transition-all shadow-[0_0_15px_rgba(157,38,255,0.3)]"
               >
                 <FaFileExcel /> Export Merch
               </button>
               <button
                 onClick={onFetchMerchOrders}
-                className="bg-[#9D26FF] text-white px-4 py-2 rounded-xl font-bold hover:bg-[#8215db] flex items-center gap-2 text-xs transition-all"
+                className="bg-nz-primary text-white px-4 py-2 rounded-xl font-bold hover:bg-nz-primary-hover flex items-center gap-2 text-xs transition-all"
               >
                 Refresh
               </button>
@@ -436,8 +436,8 @@ const OrdersTab = ({
           </div>
 
           {/* Panduan Status Merch */}
-          <div className="bg-[#13121D]/80 border border-white/10 p-4 rounded-2xl flex flex-col md:flex-row gap-4 items-start md:items-center text-xs text-zinc-300 backdrop-blur-md">
-            <span className="font-bold uppercase tracking-wider text-[#24C6F5]">Panduan Status Merch:</span>
+          <div className="bg-nz-surface border border-nz-border p-4 rounded-2xl flex flex-col md:flex-row gap-4 items-start md:items-center text-xs text-nz-text/80 backdrop-blur-md">
+            <span className="font-bold uppercase tracking-wider text-nz-cyan">Panduan Status Merch:</span>
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-amber-500/20 border border-amber-500/50"></span>
@@ -445,11 +445,11 @@ const OrdersTab = ({
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-[#24C6F5]/20 border border-[#24C6F5]/50"></span>
-                <span><strong className="text-[#24C6F5]">Checked:</strong> Lunas (Valid)</span>
+                <span><strong className="text-nz-cyan">Checked:</strong> Lunas (Valid)</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-[#9D26FF]/20 border border-[#9D26FF]/50"></span>
-                <span><strong className="text-[#9D26FF]">Completed:</strong> Selesai (Diambil)</span>
+                <span className="w-3 h-3 rounded-full bg-nz-primary/20 border border-[#9D26FF]/50"></span>
+                <span><strong className="text-nz-primary">Completed:</strong> Selesai (Diambil)</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500/20 border border-rose-500/50"></span>
@@ -458,11 +458,11 @@ const OrdersTab = ({
             </div>
           </div>
 
-          <div className="bg-[#13121D]/80 p-4 rounded-2xl border border-white/10 shadow-xl space-y-3">
+          <div className="bg-nz-surface p-4 rounded-2xl border border-nz-border shadow-xl space-y-3">
             {/* Batch Filter di atas filter status */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-nz-border">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase tracking-wider text-[#9D26FF]">Batch Merch:</span>
+                <span className="text-xs font-black uppercase tracking-wider text-nz-primary">Batch Merch:</span>
                 <CustomSelect
                   options={[
                     { value: 'all', label: 'Semua Batch' },
@@ -479,11 +479,11 @@ const OrdersTab = ({
                   className="w-full sm:w-auto sm:min-w-[200px]"
                 />
               </div>
-              <div className="text-[11px] text-zinc-400">
+              <div className="text-[11px] text-nz-muted">
                 {merchBatchFilter === 'all' ? (
-                  <span>Menampilkan pesanan dari <strong className="text-white">semua batch</strong></span>
+                  <span>Menampilkan pesanan dari <strong className="text-nz-text">semua batch</strong></span>
                 ) : (
-                  <span>Filter aktif: <strong className="text-[#24C6F5]">{merchBatches.find(b => b.id === merchBatchFilter)?.nama || 'Batch Terpilih'}</strong></span>
+                  <span>Filter aktif: <strong className="text-nz-cyan">{merchBatches.find(b => b.id === merchBatchFilter)?.nama || 'Batch Terpilih'}</strong></span>
                 )}
               </div>
             </div>
@@ -496,7 +496,7 @@ const OrdersTab = ({
                 value={merchOrderSearch}
                 onChange={e => setMerchOrderSearch(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && onFetchMerchOrders(merchBatchFilter)}
-                className="px-4 h-[38px] bg-[#1E1C2E] border border-white/10 text-white text-xs rounded-xl focus:border-[#9D26FF] flex-1 min-w-[180px]"
+                className="px-4 h-[38px] bg-nz-hover border border-nz-border text-nz-text text-xs rounded-xl focus:border-[#9D26FF] flex-1 min-w-[180px]"
               />
               <CustomSelect
                 options={[
@@ -510,7 +510,7 @@ const OrdersTab = ({
                 onChange={e => setMerchOrderStatusFilter(e.target.value)}
                 className="min-w-[140px] h-[38px]"
               />
-              <button onClick={() => onFetchMerchOrders(merchBatchFilter)} className="bg-[#9D26FF] text-white px-4 h-[38px] rounded-xl font-bold text-xs hover:bg-[#8215db]">Cari</button>
+              <button onClick={() => onFetchMerchOrders(merchBatchFilter)} className="bg-nz-primary text-white px-4 h-[38px] rounded-xl font-bold text-xs hover:bg-nz-primary-hover">Cari</button>
               
               <button
                 type="button"
@@ -518,7 +518,7 @@ const OrdersTab = ({
                 className={`px-3 h-[38px] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
                   showAllNotes
                     ? 'bg-cyan-500/20 text-[#00e5e5] border border-cyan-500/50 shadow-[0_0_12px_rgba(0,229,229,0.25)]'
-                    : 'bg-[#1E1C2E] text-zinc-300 hover:text-white border border-white/10'
+                    : 'bg-nz-hover text-nz-text/80 hover:text-nz-text border border-nz-border'
                 }`}
                 title="Tampilkan atau ringkas seluruh catatan pesanan dan alamat pengiriman"
               >
@@ -527,11 +527,11 @@ const OrdersTab = ({
               </button>
             </div>
           </div>
-          {/* ── MOBILE: Merch Order Cards (< md) ── */}
+          {/* â”€â”€ MOBILE: Merch Order Cards (< md) â”€â”€ */}
           <div className="md:hidden space-y-3">
             {loadingMerchOrders && merchOrders.length === 0 ? (
               [1, 2, 3].map((k) => (
-                <div key={k} className="bg-[#13121D]/90 p-4 rounded-2xl border border-white/10 space-y-3 animate-pulse">
+                <div key={k} className="bg-nz-surface p-4 rounded-2xl border border-nz-border space-y-3 animate-pulse">
                   <div className="flex justify-between items-center">
                     <Skeleton className="h-4 w-24 rounded" />
                     <Skeleton className="h-4 w-16 rounded" />
@@ -545,18 +545,18 @@ const OrdersTab = ({
                 </div>
               ))
             ) : merchOrders.length === 0 ? (
-              <div className="bg-[#13121D]/90 p-8 rounded-2xl border border-white/10 text-center text-zinc-400 text-xs">
+              <div className="bg-nz-surface p-8 rounded-2xl border border-nz-border text-center text-nz-muted text-xs">
                 Belum ada order merch
               </div>
             ) : (
               <div className={`space-y-3 transition-opacity duration-200 ${loadingMerchOrders ? 'opacity-70' : 'opacity-100'}`}>
                 {merchOrders.map((order) => (
-                <div key={order.id} className="bg-[#13121D]/90 border border-white/10 rounded-2xl p-4 shadow-lg space-y-3">
+                <div key={order.id} className="bg-nz-surface border border-nz-border rounded-2xl p-4 shadow-lg space-y-3">
                   {/* Top: Order #, Date, Batch, Bukti Bayar */}
-                  <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/5">
+                  <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-nz-border/60">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-white">{order.order_number}</span>
+                        <span className="font-mono text-xs font-bold text-nz-text">{order.order_number}</span>
                         {order.payment_method && (
                           <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold ${
                             order.payment_method === 'qris'
@@ -572,7 +572,7 @@ const OrdersTab = ({
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-zinc-400 mt-0.5">{new Date(order.created_at).toLocaleDateString('id-ID')}</p>
+                      <p className="text-[10px] text-nz-muted mt-0.5">{new Date(order.created_at).toLocaleDateString('id-ID')}</p>
                     </div>
                     {order.payment_proof_url && (
                       <a
@@ -588,7 +588,7 @@ const OrdersTab = ({
 
                   {/* Customer Info */}
                   <div>
-                    <h4 className="text-sm font-black text-white">{order.nama_lengkap || '-'}</h4>
+                    <h4 className="text-sm font-black text-nz-text">{order.nama_lengkap || '-'}</h4>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-1">
                       {order.whatsapp && (
                         <a
@@ -601,15 +601,15 @@ const OrdersTab = ({
                         </a>
                       )}
                       {order.instagram && (
-                        <span className="text-zinc-400">IG: {order.instagram}</span>
+                        <span className="text-nz-muted">IG: {order.instagram}</span>
                       )}
                     </div>
                   </div>
 
                   {/* Items list */}
-                  <div className="bg-[#1E1C2E]/60 rounded-xl p-3 border border-white/5 space-y-1">
+                  <div className="bg-nz-hover/60 rounded-xl p-3 border border-nz-border/60 space-y-1">
                     {order.merch_order_items?.map((item, i) => (
-                      <div key={i} className="text-xs text-zinc-200 flex items-center justify-between gap-2">
+                      <div key={i} className="text-xs text-nz-text/85 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
                           {item.size && (
                             <span className="font-mono font-bold text-cyan-300 bg-cyan-500/15 px-1.5 py-0.5 rounded text-[10px] shrink-0 border border-cyan-500/30">
@@ -620,15 +620,15 @@ const OrdersTab = ({
                             {item.item_name}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-[#9D26FF] bg-[#9D26FF]/15 px-2 py-0.5 rounded text-xs shrink-0 border border-[#9D26FF]/30">
+                        <span className="font-mono font-bold text-nz-primary bg-nz-primary/15 px-2 py-0.5 rounded text-xs shrink-0 border border-[#9D26FF]/30">
                           x{item.quantity}
                         </span>
                       </div>
                     ))}
                     {order.catatan && (
-                      <div className="pt-2 border-t border-white/5 space-y-1.5">
+                      <div className="pt-2 border-t border-nz-border/60 space-y-1.5">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-bold text-zinc-400 flex items-center gap-1">
+                          <span className="font-bold text-nz-muted flex items-center gap-1">
                             <FaClipboardList className="text-[10px] text-cyan-400" /> Catatan / Alamat:
                           </span>
                           <button
@@ -640,9 +640,9 @@ const OrdersTab = ({
                             <FaCopy className="text-[9px]" /> Salin
                           </button>
                         </div>
-                        <div className={`text-xs text-zinc-200 leading-relaxed ${
+                        <div className={`text-xs text-nz-text/85 leading-relaxed ${
                           showAllNotes || expandedNotes[order.id]
-                            ? 'whitespace-pre-wrap break-words bg-white/[0.04] p-2.5 rounded-xl border border-white/10 font-mono text-[11px]'
+                            ? 'whitespace-pre-wrap break-words bg-white/[0.04] p-2.5 rounded-xl border border-nz-border font-mono text-[11px]'
                             : 'line-clamp-2'
                         }`}>
                           {order.catatan}
@@ -667,8 +667,8 @@ const OrdersTab = ({
                   {/* Total & Status Actions */}
                   <div className="flex items-center justify-between pt-1">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-semibold">Total</span>
-                      <span className="text-sm font-black text-[#9D26FF]">Rp {order.total_harga.toLocaleString('id-ID')}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-nz-muted block font-semibold">Total</span>
+                      <span className="text-sm font-black text-nz-primary">Rp {order.total_harga.toLocaleString('id-ID')}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -698,14 +698,14 @@ const OrdersTab = ({
             )}
           </div>
 
-          {/* ── DESKTOP: Merch Order Table (≥ md) ── */}
-          <div className="hidden md:block bg-[#13121D]/90 rounded-2xl border border-white/10 shadow-2xl overflow-hidden relative">
+          {/* â”€â”€ DESKTOP: Merch Order Table (≥ md) â”€â”€ */}
+          <div className="hidden md:block bg-nz-surface rounded-2xl border border-nz-border shadow-2xl overflow-hidden relative">
             {loadingMerchOrders && (
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#9D26FF] to-transparent animate-pulse z-20" />
             )}
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left">
-                <thead className="bg-[#1E1C2E] text-zinc-300 uppercase text-[11px] font-bold tracking-wider border-b border-white/10">
+                <thead className="bg-nz-hover text-nz-text/80 uppercase text-[11px] font-bold tracking-wider border-b border-nz-border">
                   <tr>
                     <th className="px-4 py-3.5">Order</th>
                     <th className="px-4 py-3.5">Pembeli</th>
@@ -716,10 +716,10 @@ const OrdersTab = ({
                     <th className="px-4 py-3.5 text-center">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className={`divide-y divide-white/5 text-sm text-zinc-200 transition-opacity duration-200 ${loadingMerchOrders ? 'opacity-70' : 'opacity-100'}`}>
+                <tbody className={`divide-y divide-nz-border/60 text-sm text-nz-text/85 transition-opacity duration-200 ${loadingMerchOrders ? 'opacity-70' : 'opacity-100'}`}>
                   {loadingMerchOrders && merchOrders.length === 0 ? (
                     [1, 2, 3, 4].map((k) => (
-                      <tr key={k} className="border-b border-white/5 animate-pulse">
+                      <tr key={k} className="border-b border-nz-border/60 animate-pulse">
                         <td className="px-4 py-3.5">
                           <Skeleton className="h-4 w-24 rounded mb-1" />
                           <Skeleton className="h-3 w-16 rounded" />
@@ -736,13 +736,13 @@ const OrdersTab = ({
                       </tr>
                     ))
                   ) : merchOrders.length === 0 ? (
-                    <tr><td colSpan="7" className="text-center py-10 text-zinc-400">Belum ada order merch</td></tr>
+                    <tr><td colSpan="7" className="text-center py-10 text-nz-muted">Belum ada order merch</td></tr>
                   ) : (
                     merchOrders.map((order) => (
                       <tr key={order.id} className="hover:bg-white/[0.04] transition-colors">
                         <td className="px-4 py-3.5 font-mono text-xs">
-                          <p className="font-bold text-white">{order.order_number}</p>
-                          <p className="text-[10px] text-zinc-400">{new Date(order.created_at).toLocaleDateString('id-ID')}</p>
+                          <p className="font-bold text-nz-text">{order.order_number}</p>
+                          <p className="text-[10px] text-nz-muted">{new Date(order.created_at).toLocaleDateString('id-ID')}</p>
                           <div className="flex items-center gap-1 flex-wrap mt-1">
                             {order.payment_method && (
                               <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
@@ -762,15 +762,15 @@ const OrdersTab = ({
                           </div>
                         </td>
                         <td className="px-4 py-3.5">
-                          <p className="font-bold text-white">{order.nama_lengkap || '-'}</p>
+                          <p className="font-bold text-nz-text">{order.nama_lengkap || '-'}</p>
                           <p className="text-xs text-[#00e5e5]">WA: {order.whatsapp}</p>
-                          {order.instagram && <p className="text-xs text-zinc-400">IG: {order.instagram}</p>}
+                          {order.instagram && <p className="text-xs text-nz-muted">IG: {order.instagram}</p>}
                         </td>
                         <td className="px-4 py-3.5 align-top min-w-[210px]">
                           <div className="space-y-1.5">
                             {order.merch_order_items?.map((item, i) => (
-                              <div key={i} className="text-xs text-zinc-200 flex items-start gap-1.5">
-                                <span className="font-mono font-bold text-[#9D26FF] bg-[#9D26FF]/15 px-1.5 py-0.5 rounded text-[10px] shrink-0 border border-[#9D26FF]/30">
+                              <div key={i} className="text-xs text-nz-text/85 flex items-start gap-1.5">
+                                <span className="font-mono font-bold text-nz-primary bg-nz-primary/15 px-1.5 py-0.5 rounded text-[10px] shrink-0 border border-[#9D26FF]/30">
                                   x{item.quantity}
                                 </span>
                                 {item.size && (
@@ -778,22 +778,22 @@ const OrdersTab = ({
                                     {item.size}
                                   </span>
                                 )}
-                                <span className="leading-snug text-zinc-200">
+                                <span className="leading-snug text-nz-text/85">
                                   {item.item_name}
                                 </span>
                               </div>
                             ))}
                           </div>
                         </td>
-                        <td className="px-4 py-3.5 font-bold text-[#9D26FF]">Rp {order.total_harga.toLocaleString('id-ID')}</td>
-                        <td className="px-4 py-3.5 text-xs text-zinc-300 align-top">
+                        <td className="px-4 py-3.5 font-bold text-nz-primary">Rp {order.total_harga.toLocaleString('id-ID')}</td>
+                        <td className="px-4 py-3.5 text-xs text-nz-text/80 align-top">
                           {order.catatan ? (
                             <div className={`space-y-1 ${showAllNotes || expandedNotes[order.id] ? 'min-w-[220px] max-w-[340px]' : 'max-w-[180px]'}`}>
                               <div className="flex items-start justify-between gap-1">
                                 <div
-                                  className={`leading-relaxed text-zinc-200 ${
+                                  className={`leading-relaxed text-nz-text/85 ${
                                     showAllNotes || expandedNotes[order.id]
-                                      ? 'whitespace-pre-wrap break-words bg-white/[0.04] p-2 rounded-lg border border-white/10 font-mono text-[11px]'
+                                      ? 'whitespace-pre-wrap break-words bg-white/[0.04] p-2 rounded-lg border border-nz-border font-mono text-[11px]'
                                       : 'truncate cursor-pointer'
                                   }`}
                                   title={order.catatan}
@@ -804,7 +804,7 @@ const OrdersTab = ({
                                 <button
                                   type="button"
                                   onClick={() => copyToClipboard(order.catatan, 'Catatan / Alamat')}
-                                  className="text-zinc-400 hover:text-[#00e5e5] p-1 rounded hover:bg-white/10 transition shrink-0"
+                                  className="text-nz-muted hover:text-[#00e5e5] p-1 rounded hover:bg-nz-hover transition shrink-0"
                                   title="Salin catatan / alamat"
                                 >
                                   <FaCopy className="text-[10px]" />
@@ -825,7 +825,7 @@ const OrdersTab = ({
                               )}
                             </div>
                           ) : (
-                            <span className="text-zinc-500">-</span>
+                            <span className="text-nz-muted">-</span>
                           )}
                         </td>
                         <td className="px-4 py-3.5 text-center">
@@ -845,7 +845,7 @@ const OrdersTab = ({
                           <div className="flex items-center justify-center gap-1.5">
                             {order.payment_proof_url && (
                               <a href={order.payment_proof_url} target="_blank" rel="noreferrer"
-                                className="text-zinc-400 hover:text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
+                                className="text-nz-muted hover:text-nz-text p-2 hover:bg-nz-hover rounded-lg transition-colors"
                                 title="Lihat Bukti Pembayaran"
                               ><FaEye /></a>
                             )}

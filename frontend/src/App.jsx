@@ -16,6 +16,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'))
 const AdminLogin = lazy(() => import('./pages/AdminLogin'))
 
 import { ThemeProvider } from './context/ThemeContext'
+import ThemeToggle from './components/ThemeToggle'
 import { FlyToCartProvider } from './context/FlyToCartContext'
 import { MaintenanceProvider, useMaintenance } from './context/MaintenanceContext'
 import MaintenanceScreen from './components/MaintenanceScreen'
@@ -60,6 +61,7 @@ function App() {
       <MaintenanceProvider>
         <FlyToCartProvider>
           <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <ThemeToggle />
           {/* Auto Scroll To Top on route change */}
           <ScrollToTop />
           {/* Floating badge for logged in admin when website is in Maintenance Mode */}
@@ -68,7 +70,7 @@ function App() {
           <NzToastContainer />
           {/* Legacy ToastContainer — kept for admin pages */}
           <ToastContainer
-            position="bottom-center"
+            position="top-center"
             autoClose={1500}
             hideProgressBar={true}
             newestOnTop={true}

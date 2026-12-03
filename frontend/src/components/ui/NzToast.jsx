@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../../context/ThemeContext'
 import { FaCheckCircle, FaTimesCircle, FaInfoCircle, FaShoppingBag, FaShoppingCart, FaExclamationTriangle } from 'react-icons/fa'
 
-// ── Event Bus Global ──────────────────────────────────────────────────────────
+// â”€â”€ Event Bus Global â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 let _dispatch = null
 const bus = {
   subscribe: (fn) => { _dispatch = fn },
@@ -41,7 +41,7 @@ const ICON_COLOR = {
   merch: '#a78bfa',
 }
 
-// ── Single Toast Pill Component ───────────────────────────────────────────────
+// â”€â”€ Single Toast Pill Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
 const ToastCard = forwardRef(({ t, isDark, onDismiss }, ref) => {
   const IconComp = ICON_MAP[t.type] || FaInfoCircle
   const iconColor = ICON_COLOR[t.type] || '#60a5fa'
@@ -57,7 +57,7 @@ const ToastCard = forwardRef(({ t, isDark, onDismiss }, ref) => {
       onClick={onDismiss}
       className={`pointer-events-auto flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full shadow-2xl border select-none cursor-pointer backdrop-blur-xl ${
         isDark
-          ? 'bg-[#13121D]/95 border-white/10 text-white shadow-black/50'
+          ? 'bg-nz-surface/95 border-nz-border text-nz-text shadow-black/50'
           : 'bg-white/95 border-gray-200/80 text-gray-900 shadow-xl'
       }`}
       style={{ maxWidth: '90vw' }}
@@ -71,7 +71,7 @@ const ToastCard = forwardRef(({ t, isDark, onDismiss }, ref) => {
 })
 ToastCard.displayName = 'ToastCard'
 
-// ── Toast Container Portal ────────────────────────────────────────────────────
+// â”€â”€ Toast Container Portal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const NzToastContainer = () => {
   const [toasts, setToasts] = useState([])
   const { theme } = useTheme()
@@ -109,7 +109,7 @@ export const NzToastContainer = () => {
   )
 }
 
-// ── Public API ────────────────────────────────────────────────────────────────
+// â”€â”€ Public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const nzToast = {
   cart: (memberName, qty = 1) => {
     bus.emit({

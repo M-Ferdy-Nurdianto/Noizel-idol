@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { motion } from 'framer-motion'
 import { FaPlus, FaLock } from 'react-icons/fa'
 import { getMemberColor, formatMemberName } from '../../lib/memberUtils'
@@ -66,21 +66,21 @@ const MemberCard = ({
             className="w-2 h-2 rounded-full flex-shrink-0"
             style={{ backgroundColor: inLineup ? accentColor : '#64748b' }}
           />
-          <h4 className="text-xs sm:text-sm font-bold uppercase tracking-tight text-[#F8FAFC] truncate">
+          <h4 className="text-xs sm:text-sm font-bold uppercase tracking-tight text-nz-text truncate">
             {member.is_secret ? 'Secret Member' : formatMemberName(member.nama_panggung)}
           </h4>
         </div>
 
         <div className="flex items-center justify-between pt-1">
-          <span className="text-xs sm:text-sm font-bold text-[#F8FAFC] font-mono">
+          <span className="text-xs sm:text-sm font-bold text-nz-text font-mono">
             IDR {Number(hargaMember).toLocaleString('id-ID')}
           </span>
 
           <div
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all ${
               inLineup
-                ? 'bg-[#1E1C2E] border border-[#272438] text-white group-hover:bg-[#9D26FF] group-hover:border-[#9D26FF] shadow-sm'
-                : 'bg-zinc-800 text-zinc-500'
+                ? 'bg-nz-hover border border-nz-border text-white group-hover:bg-nz-primary group-hover:border-[#9D26FF] shadow-sm'
+                : 'bg-nz-hover text-nz-muted'
             }`}
           >
             {inLineup ? <FaPlus className="text-[10px]" /> : <FaLock className="text-[10px]" />}
@@ -91,7 +91,7 @@ const MemberCard = ({
       {/* Lineup Indicator Overlay */}
       {!inLineup && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/40">
-          <span className="text-[10px] font-bold text-zinc-400 bg-black/70 px-2.5 py-1 rounded-full uppercase tracking-wider border border-white/10">
+          <span className="text-[10px] font-bold text-nz-muted bg-black/70 px-2.5 py-1 rounded-full uppercase tracking-wider border border-nz-border">
             Tidak Tampil
           </span>
         </div>

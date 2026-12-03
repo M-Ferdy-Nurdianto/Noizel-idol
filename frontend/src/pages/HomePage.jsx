@@ -209,7 +209,7 @@ const HomePage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-white overflow-x-hidden relative">
+    <div className="min-h-screen bg-transparent text-nz-text overflow-x-hidden relative">
       <Header />
       
       <HeroSection 
