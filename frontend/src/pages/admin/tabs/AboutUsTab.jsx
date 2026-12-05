@@ -24,16 +24,40 @@ import {
 import { fetchSpotifyDetails, fetchYouTubeDetails, parseSpotifyInfo, parseYouTubeId } from '../../../lib/mediaDetector'
 import { DEFAULT_NEWS, NEWS_CATEGORIES, getNewsBadgeClass } from '../../../lib/newsDefaults'
 import CustomSelect from '../components/CustomSelect'
+import ImageCropModal from '../../../components/admin/ImageCropModal'
 import { getAssetPath } from '../../../lib/pathUtils'
 import api from '../../../lib/api'
 import { showToast } from '../../../lib/toast'
+
+// News publish date is auto-recorded at creation (local time) — never typed by the admin.
+const getTodayIsoDate = () => {
+  const now = new Date()
+  const y = now.getFullYear()
+  const m = String(now.getMonth() + 1).padStart(2, '0')
+  const d = String(now.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+// Normalizes any stored date (YYYY-MM-DD, YYYY.MM.DD, YYYY/MM/DD or ISO timestamp) into a clear YYYY.MM.DD label.
+const formatDisplayDateID = (rawDate) => {
+  const iso = rawDate || getTodayIsoDate()
+  const match = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/.exec(String(iso).trim())
+  const d = match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : new Date(iso)
+  if (Number.isNaN(d.getTime())) return String(iso)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}.${m}.${day}`
+}
 
 const AboutUsTab = () => {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [activeSubTab, setActiveSubTab] = useState('carousel') // 'carousel' | 'spotify' | 'youtube' | 'story'
 
-  // â”€â”€ 1. CAROUSEL 16:9 STATE â”€â”€
+  // â”€â”€ 1. CAROUSEL 16:10 STATE â”€â”€
   const [carouselSlides, setCarouselSlides] = useState([])
   const [carouselInputImage, setCarouselInputImage] = useState('')
   const [carouselInputTitle, setCarouselInputTitle] = useState('')
@@ -75,12 +99,7 @@ const AboutUsTab = () => {
   // â”€â”€ 3B. NEWS STATE â”€â”€
   const [newsItems, setNewsItems] = useState(DEFAULT_NEWS)
   const [newsInputCategory, setNewsInputCategory] = useState('LIVE')
-  const [newsInputDate, setNewsInputDate] = useState(() => {
-    const d = new Date()
-    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
-  })
   const [newsInputTitle, setNewsInputTitle] = useState('')
-  const [newsInputSummary, setNewsInputSummary] = useState('')
   const [newsInputContent, setNewsInputContent] = useState('')
   const [newsInputImage, setNewsInputImage] = useState('')
   const [uploadingNewsImage, setUploadingNewsImage] = useState(false)
@@ -124,6 +143,53 @@ const AboutUsTab = () => {
 
   const isLoadedStoryText = useRef(false)
   const [textSaving, setTextSaving] = useState(false)
+
+  // SHARED CLIENT-SIDE IMAGE CROP MODAL
+  const [cropRequest, setCropRequest] = useState(null)
+
+  const startCrop = (file, { aspect, ratioLabel, title, handler }) => {
+    if (!file) return
+    setCropRequest({ file, aspect, ratioLabel, title, handler })
+  }
+
+  const openCropper = (e, opts) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    startCrop(file, opts)
+  }
+
+  // DRAG & DROP UPLOAD ZONES (News 3:4 + Carousel 16:10)
+  const [dragZone, setDragZone] = useState(null) // 'news' | 'editNews' | 'carousel'
+
+  const handleDragEnter = (zone) => (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setDragZone(zone)
+  }
+
+  const handleDragOver = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+
+  const handleDragLeave = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    // Ignore bubbling from child nodes so the highlight doesn't flicker
+    if (e.currentTarget.contains(e.relatedTarget)) return
+    setDragZone(null)
+  }
+
+  // Routes a dropped/picked file straight into the existing ImageCropModal
+  const handleDropFile = (cropConfig) => (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setDragZone(null)
+    const dropped = e.dataTransfer?.files?.[0]
+    if (dropped && dropped.type.startsWith('image/')) {
+      startCrop(dropped, cropConfig)
+    }
+  }
 
   // Debounced auto-save untuk storyText
   useEffect(() => {
@@ -224,12 +290,11 @@ const AboutUsTab = () => {
   }
 
   // â”€â”€ 1. CAROUSEL HANDLERS & EDIT â”€â”€
-  const handleCarouselFileUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleCarouselFileUpload = async (file) => {
     if (!file) return
     try {
       setUploadingSlide(true)
-      const uploadedUrl = await uploadImageFile(file, 'banner')
+      const uploadedUrl = await uploadImageFile(file, 'hero')
       setCarouselInputImage(uploadedUrl)
       showToast.success('Foto slide berhasil diupload!')
     } catch (err) {
@@ -287,12 +352,11 @@ const AboutUsTab = () => {
     await autoSaveKey('about_carousel', updated, 'Perubahan slide berhasil disimpan!')
   }
 
-  const handleEditSlideFileUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleEditSlideFileUpload = async (file) => {
     if (!file || !editingSlide) return
     try {
       setUploadingEditSlide(true)
-      const uploadedUrl = await uploadImageFile(file, 'banner')
+      const uploadedUrl = await uploadImageFile(file, 'hero')
       setEditingSlide(prev => ({ ...prev, image_url: uploadedUrl }))
       showToast.success('Foto slide baru berhasil diupload!')
     } catch (err) {
@@ -321,8 +385,7 @@ const AboutUsTab = () => {
     }
   }
 
-  const handleSpotifyCoverManualUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleSpotifyCoverManualUpload = async (file) => {
     if (!file) return
     try {
       setUploadingSpotifyCover(true)
@@ -381,8 +444,7 @@ const AboutUsTab = () => {
     await autoSaveKey('spotify_tracks', updated, 'Perubahan lagu Spotify berhasil disimpan!')
   }
 
-  const handleEditSpotifyCoverUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleEditSpotifyCoverUpload = async (file) => {
     if (!file || !editingSpotify) return
     try {
       setUploadingEditSpotifyCover(true)
@@ -415,8 +477,7 @@ const AboutUsTab = () => {
     }
   }
 
-  const handleYouTubeCoverManualUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleYouTubeCoverManualUpload = async (file) => {
     if (!file) return
     try {
       setUploadingYouTubeCover(true)
@@ -464,6 +525,17 @@ const AboutUsTab = () => {
     await autoSaveKey('youtube_videos', updated, 'Video YouTube berhasil dihapus & tersimpan!')
   }
 
+  // Reorder YouTube videos (#1 = featured) and persist the new order.
+  const handleMoveYouTubeVideo = async (id, direction) => {
+    const index = youtubeVideos.findIndex(v => v.id === id)
+    const target = direction === 'up' ? index - 1 : index + 1
+    if (index === -1 || target < 0 || target >= youtubeVideos.length) return
+    const updated = [...youtubeVideos]
+    ;[updated[index], updated[target]] = [updated[target], updated[index]]
+    setYoutubeVideos(updated)
+    await autoSaveKey('youtube_videos', updated, 'Urutan video YouTube berhasil diperbarui!')
+  }
+
   // Update YouTube dari Modal Edit
   const handleSaveEditYouTube = async () => {
     if (!editingYouTube) return
@@ -473,8 +545,7 @@ const AboutUsTab = () => {
     await autoSaveKey('youtube_videos', updated, 'Perubahan video YouTube berhasil disimpan!')
   }
 
-  const handleEditYouTubeCoverUpload = async (e) => {
-    const file = e.target.files?.[0]
+  const handleEditYouTubeCoverUpload = async (file) => {
     if (!file || !editingYouTube) return
     try {
       setUploadingEditYouTubeCover(true)
@@ -489,12 +560,11 @@ const AboutUsTab = () => {
   }
 
   // â”€â”€ 3B. NEWS HANDLERS â”€â”€
-  const handleUploadNewsImage = async (e) => {
-    const file = e.target.files?.[0]
+  const handleUploadNewsImage = async (file) => {
     if (!file) return
     try {
       setUploadingNewsImage(true)
-      const uploadedUrl = await uploadImageFile(file, 'banner')
+      const uploadedUrl = await uploadImageFile(file, 'shop')
       setNewsInputImage(uploadedUrl)
       showToast.success('Foto berita berhasil diupload!')
     } catch (err) {
@@ -512,16 +582,15 @@ const AboutUsTab = () => {
     const newItem = {
       id: `news-${Date.now()}`,
       category: newsInputCategory || 'LIVE',
-      date: newsInputDate.trim() || new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+      date: getTodayIsoDate(),
+      created_at: new Date().toISOString(),
       title: newsInputTitle.trim(),
-      summary: newsInputSummary.trim(),
-      content: newsInputContent.trim() || newsInputSummary.trim(),
+      content: newsInputContent.trim(),
       image: newsInputImage.trim() || '/noize-logo.png'
     }
     const updated = [newItem, ...newsItems]
     setNewsItems(updated)
     setNewsInputTitle('')
-    setNewsInputSummary('')
     setNewsInputContent('')
     setNewsInputImage('')
     if (newsImageInputRef.current) newsImageInputRef.current.value = ''
@@ -545,12 +614,11 @@ const AboutUsTab = () => {
     await autoSaveKey('about_news', updated, 'Urutan berita tersimpan!')
   }
 
-  const handleUploadEditNewsImage = async (e) => {
-    const file = e.target.files?.[0]
+  const handleUploadEditNewsImage = async (file) => {
     if (!file || !editingNews) return
     try {
       setUploadingEditNewsImage(true)
-      const uploadedUrl = await uploadImageFile(file, 'banner')
+      const uploadedUrl = await uploadImageFile(file, 'shop')
       setEditingNews(prev => ({ ...prev, image: uploadedUrl }))
       showToast.success('Foto berita baru berhasil diupload!')
     } catch (err) {
@@ -558,6 +626,14 @@ const AboutUsTab = () => {
     } finally {
       setUploadingEditNewsImage(false)
     }
+  }
+
+  // Opens the edit modal, pre-filling the single ISI BERITA field from any legacy key
+  const handleOpenEditNews = (item) => {
+    setEditingNews({
+      ...item,
+      content: item.content || item.description || item.body || item.summary || ''
+    })
   }
 
   const handleSaveEditNews = async () => {
@@ -568,8 +644,9 @@ const AboutUsTab = () => {
     const updated = newsItems.map(n => n.id === editingNews.id ? {
       ...editingNews,
       title: editingNews.title.trim(),
-      summary: (editingNews.summary || '').trim(),
-      content: (editingNews.content || '').trim()
+      date: editingNews.date || editingNews.published_at || editingNews.created_at || getTodayIsoDate(),
+      content: (editingNews.content || '').trim(),
+      summary: ''
     } : n)
     setNewsItems(updated)
     setEditingNews(null)
@@ -637,7 +714,7 @@ const AboutUsTab = () => {
       {/* â”€â”€ SUB-TABS NAVIGATION â”€â”€ */}
       <div className="flex items-center gap-2 p-1.5 bg-nz-surface rounded-xl border border-nz-border overflow-x-auto">
         {[
-          { id: 'carousel', label: 'Carousel (16:9)', icon: FaImages, count: carouselSlides.length },
+          { id: 'carousel', label: 'Carousel (16:10)', icon: FaImages, count: carouselSlides.length },
           { id: 'spotify', label: 'Spotify Tracks', icon: FaSpotify, count: spotifyTracks.length },
           { id: 'youtube', label: 'YouTube Videos', icon: FaYoutube, count: youtubeVideos.length },
           { id: 'news', label: 'News', icon: FaNewspaper, count: newsItems.length },
@@ -667,46 +744,85 @@ const AboutUsTab = () => {
         })}
       </div>
 
-      {/* â”€â”€ TAB 1: CAROUSEL 16:9 â”€â”€ */}
+      {/* â”€â”€ TAB 1: CAROUSEL 16:10 â”€â”€ */}
       {activeSubTab === 'carousel' && (
         <div className="space-y-6">
           {/* Form Tambah Slide */}
           <div className="bg-nz-surface p-5 sm:p-6 rounded-2xl border border-nz-border space-y-4">
             <h3 className="text-sm font-black text-nz-text uppercase tracking-wider flex items-center gap-2">
               <FaPlus className="text-nz-primary" />
-              <span>Tambah Slide Carousel (Rasio 16:9)</span>
+              <span>Tambah Slide Carousel (Rasio 16:10)</span>
             </h3>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {/* Preview Box 16:9 */}
+              {/* Preview Box 16:10 — click or drag & drop to upload + crop */}
               <div className="lg:col-span-5">
-                <span className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                  Preview Foto (16:9)
-                </span>
-                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-nz-bg border-2 border-dashed border-nz-border flex flex-col items-center justify-center group shadow-inner">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block">
+                    Preview Foto (16:10)
+                  </span>
+                  {carouselInputImage && (
+                    <button
+                      type="button"
+                      onClick={() => setCarouselInputImage('')}
+                      className="text-[11px] font-semibold text-red-500 hover:underline cursor-pointer"
+                    >
+                      Hapus Foto
+                    </button>
+                  )}
+                </div>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => carouselFileInputRef.current?.click()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      carouselFileInputRef.current?.click()
+                    }
+                  }}
+                  onDragEnter={handleDragEnter('carousel')}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDropFile({ aspect: 16 / 10, ratioLabel: '16:10', title: 'Crop Foto Slide', handler: handleCarouselFileUpload })}
+                  className={`relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-nz-bg border-2 border-dashed flex flex-col items-center justify-center group shadow-inner transition-all cursor-pointer select-none ${
+                    dragZone === 'carousel'
+                      ? 'border-[#9D26FF] bg-[#9D26FF]/10 scale-[1.01]'
+                      : 'border-nz-border hover:border-[#9D26FF]'
+                  }`}
+                >
                   {carouselInputImage ? (
                     <>
-                      <img 
-                        src={carouselInputImage} 
-                        alt="Preview" 
-                        className="w-full h-full object-cover" 
+                      <img
+                        src={carouselInputImage}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
-                        <button
-                          onClick={() => setCarouselInputImage('')}
-                          className="px-3 py-1.5 rounded-lg bg-red-500 text-white text-xs font-bold uppercase"
-                        >
-                          Hapus Foto
-                        </button>
+                      <div className="absolute inset-x-0 bottom-0 bg-black/70 text-white py-2 px-3 text-[11px] font-medium backdrop-blur-sm text-center">
+                        Klik atau seret foto baru untuk ganti &amp; crop (16:10)
                       </div>
                     </>
                   ) : (
-                    <div className="p-4 text-center text-nz-muted">
-                      <FaImages className="text-3xl mx-auto mb-2 opacity-50" />
-                      <span className="text-xs font-mono block">Rasio Widescreen 16:9</span>
-                      <span className="text-[10px] text-zinc-600 block mt-1">Upload file atau tempel URL gambar</span>
+                    <div className="p-4 text-center text-nz-muted flex flex-col items-center">
+                      <FaImages className="text-3xl mb-2 opacity-50" />
+                      <span className="text-xs font-bold text-nz-text block">
+                        {dragZone === 'carousel' ? 'Lepas foto di sini...' : 'Seret & Lepas Foto (16:10)'}
+                      </span>
+                      <span className="text-[10px] text-nz-muted block mt-1">atau klik kotak ini untuk pilih file dari perangkat</span>
+                      <span className="mt-2 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded bg-[#9D26FF]/15 text-[#9D26FF] font-semibold">
+                        Otomatis Buka Crop 16:10
+                      </span>
                     </div>
                   )}
+
+                  <input
+                    ref={carouselFileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => openCropper(e, { aspect: 16 / 10, ratioLabel: '16:10', title: 'Crop Foto Slide', handler: handleCarouselFileUpload })}
+                    disabled={uploadingSlide}
+                  />
                 </div>
               </div>
 
@@ -714,18 +830,17 @@ const AboutUsTab = () => {
               <div className="lg:col-span-7 space-y-3.5">
                 <div>
                   <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1">
-                    Upload Foto Slide (16:9)
+                    Upload Foto Slide (16:10)
                   </label>
                   <div className="flex items-center gap-2">
                     <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nz-hover border border-nz-border hover:border-[#9D26FF] text-nz-text text-xs font-bold cursor-pointer transition-all">
                       {uploadingSlide ? <FaSpinner className="animate-spin text-nz-primary" /> : <FaUpload className="text-nz-primary" />}
                       <span>{uploadingSlide ? 'Mengunggah...' : 'Pilih File Foto'}</span>
-                      <input 
-                        ref={carouselFileInputRef}
-                        type="file" 
-                        accept="image/*" 
-                        className="hidden" 
-                        onChange={handleCarouselFileUpload}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => openCropper(e, { aspect: 16 / 10, ratioLabel: '16:10', title: 'Crop Foto Slide', handler: handleCarouselFileUpload })}
                         disabled={uploadingSlide}
                       />
                     </label>
@@ -746,7 +861,7 @@ const AboutUsTab = () => {
                   </label>
                   <input 
                     type="text"
-                    placeholder="Contoh: Yuna â€¢ 5th Generation"
+                    placeholder="Contoh: Yuna • 5th Generation"
                     value={carouselInputTitle}
                     onChange={(e) => setCarouselInputTitle(e.target.value)}
                     className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
@@ -801,8 +916,8 @@ const AboutUsTab = () => {
                     key={slide.id || idx}
                     className="flex gap-4 p-3 bg-nz-bg rounded-xl border border-nz-border hover:border-[#9D26FF]/50 transition-all items-center group"
                   >
-                    {/* Thumbnail 16:9 */}
-                    <div className="w-32 aspect-[16/9] rounded-lg overflow-hidden bg-black shrink-0 border border-nz-border">
+                    {/* Thumbnail 16:10 */}
+                    <div className="w-32 aspect-[16/10] rounded-lg overflow-hidden bg-black shrink-0 border border-nz-border">
                       <img 
                         src={slide.image_url} 
                         alt={slide.title} 
@@ -1000,7 +1115,7 @@ const AboutUsTab = () => {
                         type="file" 
                         accept="image/*" 
                         className="hidden" 
-                        onChange={handleSpotifyCoverManualUpload}
+                        onChange={(e) => openCropper(e, { aspect: 1, ratioLabel: '1:1', title: 'Crop Cover Lagu', handler: handleSpotifyCoverManualUpload })}
                         disabled={uploadingSpotifyCover}
                       />
                     </label>
@@ -1220,7 +1335,7 @@ const AboutUsTab = () => {
                         type="file" 
                         accept="image/*" 
                         className="hidden" 
-                        onChange={handleYouTubeCoverManualUpload}
+                        onChange={(e) => openCropper(e, { aspect: 16 / 9, ratioLabel: '16:9', title: 'Crop Thumbnail Video', handler: handleYouTubeCoverManualUpload })}
                         disabled={uploadingYouTubeCover}
                       />
                     </label>
@@ -1255,7 +1370,7 @@ const AboutUsTab = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {youtubeVideos.map((video) => (
+                {youtubeVideos.map((video, index) => (
                   <div 
                     key={video.id}
                     className="flex items-center gap-3.5 p-3.5 bg-nz-bg rounded-xl border border-nz-border hover:border-[#FF0000]/50 transition-all text-left"
@@ -1285,6 +1400,22 @@ const AboutUsTab = () => {
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        onClick={() => handleMoveYouTubeVideo(video.id, 'up')}
+                        disabled={index === 0}
+                        title="Naikkan urutan"
+                        className="p-2 rounded-lg bg-nz-surface border border-nz-border hover:bg-nz-border/60 text-nz-muted hover:text-nz-text text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <FaArrowUp />
+                      </button>
+                      <button
+                        onClick={() => handleMoveYouTubeVideo(video.id, 'down')}
+                        disabled={index === youtubeVideos.length - 1}
+                        title="Turunkan urutan"
+                        className="p-2 rounded-lg bg-nz-surface border border-nz-border hover:bg-nz-border/60 text-nz-muted hover:text-nz-text text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <FaArrowDown />
+                      </button>
                       <button
                         onClick={() => setEditingYouTube({ ...video })}
                         title="Edit video"
@@ -1318,115 +1449,160 @@ const AboutUsTab = () => {
               <span>Tambah Berita Baru</span>
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                  Kategori
-                </label>
-                <CustomSelect
-                  value={newsInputCategory}
-                  onChange={(e) => setNewsInputCategory(e.target.value)}
-                  variant="form"
-                  options={NEWS_CATEGORIES.map(cat => ({ value: cat, label: cat }))}
-                />
-              </div>
-              <div>
-                <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                  Tanggal (misal: 2026.12.02)
-                </label>
-                <input
-                  type="text"
-                  value={newsInputDate}
-                  onChange={(e) => setNewsInputDate(e.target.value)}
-                  placeholder="2026.12.02"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-mono focus:outline-none focus:border-[#9D26FF]"
-                />
-              </div>
-            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* LEFT: Large 3:4 interactive drag & drop + preview */}
+              <div className="lg:col-span-4 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block">
+                    Preview Foto Berita (3:4)
+                  </label>
+                  {newsInputImage && (
+                    <button
+                      type="button"
+                      onClick={() => setNewsInputImage('')}
+                      className="text-[11px] font-semibold text-red-500 hover:underline cursor-pointer"
+                    >
+                      Hapus Foto
+                    </button>
+                  )}
+                </div>
 
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                Judul Berita
-              </label>
-              <input
-                type="text"
-                value={newsInputTitle}
-                onChange={(e) => setNewsInputTitle(e.target.value)}
-                placeholder="Contoh: NOIZE Stage Debut: First Frequency Showcase"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => newsImageInputRef.current?.click()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      newsImageInputRef.current?.click()
+                    }
+                  }}
+                  onDragEnter={handleDragEnter('news')}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDropFile({ aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Berita', handler: handleUploadNewsImage })}
+                  className={`relative w-full max-w-[300px] mx-auto lg:max-w-none aspect-[3/4] border-2 border-dashed rounded-xl overflow-hidden flex flex-col items-center justify-center text-center transition-all cursor-pointer select-none ${
+                    dragZone === 'news'
+                      ? 'border-[#9D26FF] bg-[#9D26FF]/10 scale-[1.01]'
+                      : 'border-nz-border bg-nz-hover/40 hover:border-[#9D26FF]'
+                  }`}
+                >
+                  {newsInputImage ? (
+                    <>
+                      <img
+                        src={getAssetPath(newsInputImage)}
+                        alt="Preview Foto Berita"
+                        onError={(e) => { e.currentTarget.src = getAssetPath('/noize-logo.png') }}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-black/70 text-white py-2.5 px-3 text-[11px] font-medium backdrop-blur-sm">
+                        Klik atau seret foto baru untuk ganti &amp; crop (3:4)
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-6 flex flex-col items-center gap-2.5">
+                      {uploadingNewsImage ? (
+                        <FaSpinner className="animate-spin text-2xl text-nz-primary" />
+                      ) : (
+                        <FaImages className="text-3xl text-nz-muted" />
+                      )}
+                      <p className="text-sm font-bold text-nz-text">
+                        {dragZone === 'news' ? 'Lepas foto di sini...' : 'Seret & Lepas Foto (3:4)'}
+                      </p>
+                      <p className="text-xs text-nz-muted">
+                        atau klik kotak ini untuk pilih file dari perangkat
+                      </p>
+                      <span className="mt-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded bg-[#9D26FF]/15 text-[#9D26FF] font-semibold">
+                        Otomatis Buka Crop 3:4
+                      </span>
+                    </div>
+                  )}
 
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                Ringkasan Singkat (Tampil di Kartu)
-              </label>
-              <textarea
-                rows={2}
-                value={newsInputSummary}
-                onChange={(e) => setNewsInputSummary(e.target.value)}
-                placeholder="Ringkasan singkat 1-2 kalimat..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
-
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                Isi Berita Lengkap (Tampil Saat Kartu Diklik)
-              </label>
-              <textarea
-                rows={3}
-                value={newsInputContent}
-                onChange={(e) => setNewsInputContent(e.target.value)}
-                placeholder="Detail lengkap pengumuman/berita..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block">
-                Foto Berita (Upload atau Paste URL)
-              </label>
-              <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                {newsInputImage && (
-                  <img
-                    src={newsInputImage}
-                    alt="Preview"
-                    onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
-                    className="w-20 h-14 rounded-xl object-cover bg-nz-bg border border-nz-border shrink-0"
-                  />
-                )}
-                <input
-                  type="text"
-                  value={newsInputImage}
-                  onChange={(e) => setNewsInputImage(e.target.value)}
-                  placeholder="https://... atau upload file"
-                  className="flex-1 w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
-                />
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text/80 hover:text-nz-text cursor-pointer transition-all shrink-0">
-                  {uploadingNewsImage ? <FaSpinner className="animate-spin text-nz-primary" /> : <FaUpload className="text-nz-primary" />}
-                  <span>{uploadingNewsImage ? 'Mengunggah...' : 'Upload Foto'}</span>
                   <input
                     ref={newsImageInputRef}
                     type="file"
                     accept="image/*"
-                    onChange={handleUploadNewsImage}
-                    disabled={uploadingNewsImage}
                     className="hidden"
+                    onChange={(e) => openCropper(e, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Berita', handler: handleUploadNewsImage })}
+                    disabled={uploadingNewsImage}
                   />
-                </label>
-              </div>
-            </div>
+                </div>
 
-            <div className="flex justify-end pt-2">
-              <button
-                type="button"
-                onClick={handleAddNews}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nz-primary hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md"
-              >
-                <FaPlus />
-                <span>Tambah Berita</span>
-              </button>
+                <input
+                  type="text"
+                  value={newsInputImage}
+                  onChange={(e) => setNewsInputImage(e.target.value)}
+                  placeholder="Atau tempel URL gambar (https://...)"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-nz-bg border border-nz-border text-nz-text focus:outline-none focus:border-[#9D26FF]"
+                />
+              </div>
+
+              {/* RIGHT: category, visible auto-date, headline & single ISI BERITA */}
+              <div className="lg:col-span-8 flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
+                      Kategori
+                    </label>
+                    <CustomSelect
+                      value={newsInputCategory}
+                      onChange={(e) => setNewsInputCategory(e.target.value)}
+                      variant="form"
+                      options={NEWS_CATEGORIES.map(cat => ({ value: cat, label: cat }))}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
+                      Tanggal Publikasi (Otomatis)
+                    </label>
+                    <div className="h-[42px] px-3.5 rounded-xl border border-nz-border bg-nz-hover/60 flex items-center justify-between text-sm">
+                      <span className="font-mono font-bold text-nz-text">
+                        {formatDisplayDateID(getTodayIsoDate())}
+                      </span>
+                      <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#9D26FF]/15 text-[#9D26FF] font-semibold">
+                        Hari Ini
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
+                    Judul Berita
+                  </label>
+                  <input
+                    type="text"
+                    value={newsInputTitle}
+                    onChange={(e) => setNewsInputTitle(e.target.value)}
+                    placeholder="Contoh: NOIZE Stage Debut: First Frequency Showcase"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
+                    Isi Berita
+                  </label>
+                  <textarea
+                    rows={7}
+                    value={newsInputContent}
+                    onChange={(e) => setNewsInputContent(e.target.value)}
+                    placeholder="Tulis pengumuman, jadwal, atau detail lengkap berita..."
+                    className="w-full px-4 py-3 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF] resize-y"
+                  />
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-2 border-t border-nz-border">
+                  <button
+                    type="button"
+                    onClick={handleAddNews}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nz-primary hover:bg-[#8A1AD6] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md"
+                  >
+                    <FaPlus />
+                    <span>Tambah Berita</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1462,11 +1638,13 @@ const AboutUsTab = () => {
                           <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase border ${getNewsBadgeClass(item.category)}`}>
                             {item.category}
                           </span>
-                          <span className="text-[10px] font-mono text-nz-muted">{item.date}</span>
+                          <span className="text-[10px] font-mono font-bold text-nz-text">
+                            {formatDisplayDateID(item.date || item.published_at || item.created_at)}
+                          </span>
                         </div>
                         <p className="text-xs font-bold text-nz-text truncate">{item.title}</p>
-                        {item.summary && (
-                          <p className="text-[11px] text-nz-muted truncate mt-0.5">{item.summary}</p>
+                        {(item.content || item.summary) && (
+                          <p className="text-[11px] text-nz-muted truncate mt-0.5">{item.content || item.summary}</p>
                         )}
                       </div>
                     </div>
@@ -1492,7 +1670,7 @@ const AboutUsTab = () => {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setEditingNews({ ...item })}
+                        onClick={() => handleOpenEditNews(item)}
                         className="p-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400"
                         title="Edit Berita"
                       >
@@ -1612,7 +1790,7 @@ const AboutUsTab = () => {
                 <span>Cerita & Deskripsi Utama NOIZE</span>
               </h4>
               <p className="text-[11px] text-nz-muted mt-0.5">
-                Tampil di bagian atas halaman /story di bawah carousel 16:9.
+                Tampil di bagian atas halaman /story di bawah carousel 16:10.
               </p>
             </div>
 
@@ -2006,12 +2184,12 @@ const AboutUsTab = () => {
               </button>
             </div>
 
-            {/* Preview 16:9 */}
+            {/* Preview 16:10 */}
             <div>
               <label className="text-[10px] font-mono text-nz-muted uppercase tracking-wider block mb-1.5">
-                Foto Slide (16:9)
+                Foto Slide (16:10)
               </label>
-              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-black border border-nz-border mb-2">
+              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-black border border-nz-border mb-2">
                 <img 
                   src={editingSlide.image_url} 
                   alt="Slide Edit" 
@@ -2033,7 +2211,7 @@ const AboutUsTab = () => {
                     type="file" 
                     accept="image/*" 
                     className="hidden" 
-                    onChange={handleEditSlideFileUpload}
+                    onChange={(e) => openCropper(e, { aspect: 16 / 10, ratioLabel: '16:10', title: 'Crop Foto Slide', handler: handleEditSlideFileUpload })}
                     disabled={uploadingEditSlide}
                   />
                 </label>
@@ -2134,7 +2312,7 @@ const AboutUsTab = () => {
                     type="file" 
                     accept="image/*" 
                     className="hidden" 
-                    onChange={handleEditSpotifyCoverUpload}
+                    onChange={(e) => openCropper(e, { aspect: 1, ratioLabel: '1:1', title: 'Crop Cover Lagu', handler: handleEditSpotifyCoverUpload })}
                     disabled={uploadingEditSpotifyCover}
                   />
                 </label>
@@ -2250,7 +2428,7 @@ const AboutUsTab = () => {
                     type="file" 
                     accept="image/*" 
                     className="hidden" 
-                    onChange={handleEditYouTubeCoverUpload}
+                    onChange={(e) => openCropper(e, { aspect: 16 / 9, ratioLabel: '16:9', title: 'Crop Thumbnail Video', handler: handleEditYouTubeCoverUpload })}
                     disabled={uploadingEditYouTubeCover}
                   />
                 </label>
@@ -2318,7 +2496,7 @@ const AboutUsTab = () => {
       {/* â”€â”€ MODAL EDIT NEWS â”€â”€ */}
       {editingNews && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-nz-surface border border-nz-border rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+          <div className="bg-nz-surface border border-nz-border rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-nz-border pb-3">
               <h3 className="text-sm font-black text-nz-text uppercase tracking-wider">Edit Berita</h3>
               <button onClick={() => setEditingNews(null)} className="text-nz-muted hover:text-nz-text p-1">
@@ -2326,85 +2504,121 @@ const AboutUsTab = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Kategori</label>
-                <CustomSelect
-                  value={editingNews.category || 'LIVE'}
-                  onChange={(e) => setEditingNews(prev => ({ ...prev, category: e.target.value }))}
-                  variant="form"
-                  options={NEWS_CATEGORIES.map(cat => ({ value: cat, label: cat }))}
-                />
-              </div>
-              <div>
-                <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Tanggal</label>
-                <input
-                  type="text"
-                  value={editingNews.date || ''}
-                  onChange={(e) => setEditingNews(prev => ({ ...prev, date: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-mono focus:outline-none focus:border-[#9D26FF]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Judul Berita</label>
-              <input
-                type="text"
-                value={editingNews.title || ''}
-                onChange={(e) => setEditingNews(prev => ({ ...prev, title: e.target.value }))}
-                className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
-
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Ringkasan Singkat</label>
-              <textarea
-                rows={2}
-                value={editingNews.summary || ''}
-                onChange={(e) => setEditingNews(prev => ({ ...prev, summary: e.target.value }))}
-                className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
-
-            <div>
-              <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Isi Lengkap</label>
-              <textarea
-                rows={4}
-                value={editingNews.content || ''}
-                onChange={(e) => setEditingNews(prev => ({ ...prev, content: e.target.value }))}
-                className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] font-mono text-nz-muted uppercase block">Foto Berita</label>
-              <div className="flex items-center gap-3">
-                <img
-                  src={editingNews.image || '/noize-logo.png'}
-                  alt="Preview"
-                  onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
-                  className="w-20 h-14 rounded-lg object-cover bg-nz-bg border border-nz-border shrink-0"
-                />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+              {/* LEFT: large 3:4 interactive drag & drop + preview */}
+              <div className="md:col-span-4 flex flex-col gap-3">
+                <label className="text-[10px] font-mono text-nz-muted uppercase block">Foto Berita (3:4)</label>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => editNewsImageRef.current?.click()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      editNewsImageRef.current?.click()
+                    }
+                  }}
+                  onDragEnter={handleDragEnter('editNews')}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDropFile({ aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Berita', handler: handleUploadEditNewsImage })}
+                  className={`relative w-full aspect-[3/4] border-2 border-dashed rounded-xl overflow-hidden flex flex-col items-center justify-center text-center transition-all cursor-pointer select-none ${
+                    dragZone === 'editNews'
+                      ? 'border-[#9D26FF] bg-[#9D26FF]/10 scale-[1.01]'
+                      : 'border-nz-border bg-nz-hover/40 hover:border-[#9D26FF]'
+                  }`}
+                >
+                  {editingNews.image ? (
+                    <>
+                      <img
+                        src={getAssetPath(editingNews.image)}
+                        alt="Preview"
+                        onError={(e) => { e.currentTarget.src = getAssetPath('/noize-logo.png') }}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-black/70 text-white py-2 px-3 text-[11px] font-medium backdrop-blur-sm text-center">
+                        Klik atau seret foto baru untuk ganti &amp; crop (3:4)
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-5 flex flex-col items-center gap-2">
+                      {uploadingEditNewsImage ? (
+                        <FaSpinner className="animate-spin text-2xl text-nz-primary" />
+                      ) : (
+                        <FaImages className="text-3xl text-nz-muted" />
+                      )}
+                      <p className="text-xs font-bold text-nz-text">
+                        {dragZone === 'editNews' ? 'Lepas foto di sini...' : 'Seret & Lepas Foto (3:4)'}
+                      </p>
+                      <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded bg-[#9D26FF]/15 text-[#9D26FF] font-semibold">
+                        Otomatis Buka Crop 3:4
+                      </span>
+                    </div>
+                  )}
+                  <input
+                    ref={editNewsImageRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => openCropper(e, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Berita', handler: handleUploadEditNewsImage })}
+                    disabled={uploadingEditNewsImage}
+                    className="hidden"
+                  />
+                </div>
                 <input
                   type="text"
                   value={editingNews.image || ''}
                   onChange={(e) => setEditingNews(prev => ({ ...prev, image: e.target.value }))}
-                  className="flex-1 px-3 py-2 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
+                  placeholder="Atau tempel URL gambar (https://...)"
+                  className="w-full px-3 py-2 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF]"
                 />
               </div>
-              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text/80 hover:text-nz-text cursor-pointer">
-                {uploadingEditNewsImage ? <FaSpinner className="animate-spin text-nz-primary" /> : <FaUpload className="text-nz-primary" />}
-                <span>{uploadingEditNewsImage ? 'Mengunggah...' : 'Upload Foto Baru'}</span>
-                <input
-                  ref={editNewsImageRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleUploadEditNewsImage}
-                  disabled={uploadingEditNewsImage}
-                  className="hidden"
-                />
-              </label>
+
+              {/* RIGHT: category, locked date, title & single ISI BERITA */}
+              <div className="md:col-span-8 flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Kategori</label>
+                    <CustomSelect
+                      value={editingNews.category || 'LIVE'}
+                      onChange={(e) => setEditingNews(prev => ({ ...prev, category: e.target.value }))}
+                      variant="form"
+                      options={NEWS_CATEGORIES.map(cat => ({ value: cat, label: cat }))}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Tanggal Publikasi</label>
+                    <div className="h-[42px] px-3.5 rounded-xl border border-nz-border bg-nz-hover/60 flex items-center justify-between text-sm">
+                      <span className="font-mono font-bold text-nz-text">
+                        {formatDisplayDateID(editingNews.date || editingNews.published_at || editingNews.created_at)}
+                      </span>
+                      <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#9D26FF]/15 text-[#9D26FF] font-semibold">
+                        Tercatat
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Judul Berita</label>
+                  <input
+                    type="text"
+                    value={editingNews.title || ''}
+                    onChange={(e) => setEditingNews(prev => ({ ...prev, title: e.target.value }))}
+                    className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs font-bold focus:outline-none focus:border-[#9D26FF]"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-mono text-nz-muted uppercase block mb-1">Isi Berita</label>
+                  <textarea
+                    rows={7}
+                    value={editingNews.content || ''}
+                    onChange={(e) => setEditingNews(prev => ({ ...prev, content: e.target.value }))}
+                    placeholder="Tulis pengumuman, jadwal, atau detail lengkap berita..."
+                    className="w-full px-3 py-2.5 rounded-xl bg-nz-bg border border-nz-border text-nz-text text-xs focus:outline-none focus:border-[#9D26FF] resize-y"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-nz-border">
@@ -2425,6 +2639,20 @@ const AboutUsTab = () => {
           </div>
         </div>
       )}
+
+      <ImageCropModal
+        isOpen={!!cropRequest}
+        file={cropRequest?.file}
+        aspect={cropRequest?.aspect}
+        ratioLabel={cropRequest?.ratioLabel}
+        title={cropRequest?.title}
+        onCancel={() => setCropRequest(null)}
+        onConfirm={async (croppedFile) => {
+          const handler = cropRequest?.handler
+          setCropRequest(null)
+          if (handler) await handler(croppedFile)
+        }}
+      />
     </div>
   )
 }

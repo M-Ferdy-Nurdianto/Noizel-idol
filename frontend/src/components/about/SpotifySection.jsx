@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaMusic, FaPlay, FaExternalLinkAlt, FaCompactDisc } from 'react-icons/fa'
+import { FaPlay, FaExternalLinkAlt, FaCompactDisc } from 'react-icons/fa'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const DEFAULT_TRACKS = [
   {
@@ -32,116 +33,117 @@ const DEFAULT_TRACKS = [
 const SpotifySection = ({ tracks = [], customText = {} }) => {
   const displayTracks = (tracks && tracks.length > 0) ? tracks : DEFAULT_TRACKS
   const [activeEmbedTrackId, setActiveEmbedTrackId] = useState(null)
+  const title = (customText.spotify_title || 'NOIZE TRACKS').replace(/\.$/, '')
 
   return (
-    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
-      {/* Section Header */}
-      <div className="text-center mb-10 sm:mb-12">
-        {customText.spotify_badge && (
-          <p className="text-xs font-semibold text-[#1DB954] mb-2 uppercase">
-            {customText.spotify_badge}
-          </p>
-        )}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
-          {(() => {
-            const title = customText.spotify_title || 'NOIZE TRACKS'
-            const parts = title.trim().split(' ')
-            if (parts.length > 1) {
-              const last = parts.pop()
-              return <>{parts.join(' ')} <span className="text-[#1DB954]">{last}</span></>
-            }
-            return title
-          })()}
-        </h2>
-        <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
-          {customText.spotify_subtitle || 'Dengarkan karya audio orisinal, single panggung, dan aransemen resmi NOIZE di Spotify.'}
-        </p>
-      </div>
+    <section className="py-20 md:py-28 bg-[#9333EA] text-white relative z-20 overflow-x-clip border-t border-black/15">
+      <SectionBackdrop variant="sound-grid" />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          {/* Left: stacked editorial title */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-8">
+            <div>
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="flex items-end gap-[2px] h-3.5 text-white" aria-hidden="true">
+                  {[0, 1, 2, 3].map(i => (
+                    <span key={i} className="pub-eq-bar" style={{ animationDelay: `${i * 0.12}s` }} />
+                  ))}
+                </span>
+                <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-white/70 uppercase">
+                  {customText.spotify_badge || 'DISCOGRAPHY'} / NOW STREAMING
+                </span>
+              </div>
+              <h2 className="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-[-0.04em] uppercase leading-[0.9]">
+                {title}<span className="text-[#09090B]">.</span>
+              </h2>
+            </div>
+            <p className="text-sm text-white/80 leading-relaxed max-w-sm">
+              {customText.spotify_subtitle || 'Dengarkan karya audio orisinal, single panggung, dan aransemen resmi NOIZE di Spotify.'}
+            </p>
+          </div>
 
-      {/* Tracks Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {displayTracks.map((track, idx) => {
-          const isPlayingEmbed = activeEmbedTrackId === track.id
-          return (
-            <motion.div
-              key={track.id || idx}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="bg-nz-surface rounded-2xl border border-nz-border hover:border-[#1DB954] transition-all p-4 flex flex-col justify-between group shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
-            >
-              <div>
-                {/* Cover Art Box with Play overlay */}
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-nz-bg border border-nz-border mb-3.5 group/cover">
-                  {track.cover_url ? (
-                    <img 
-                      src={track.cover_url} 
-                      alt={track.title} 
-                      onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
-                      className="w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#1DB954] bg-nz-hover">
-                      <FaCompactDisc size={48} className="animate-spin-slow opacity-60" />
+          {/* Right: full-width numbered rows */}
+          <div className="lg:col-span-8 border-t border-white/30">
+            {displayTracks.map((track, idx) => {
+              const isPlayingEmbed = activeEmbedTrackId === track.id
+              return (
+                <motion.div
+                  key={track.id || idx}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.06 }}
+                  className="border-b border-white/30"
+                >
+                  <div className="group flex items-center gap-3 sm:gap-5 py-3 sm:py-4 transition-colors hover:bg-[#09090B]/20">
+                    <span className="w-6 shrink-0 font-mono text-xs font-bold text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="w-14 h-14 shrink-0 overflow-hidden border border-white/30 bg-[#09090B]">
+                      {track.cover_url ? (
+                        <img
+                          src={track.cover_url}
+                          alt={track.title}
+                          onError={(e) => { e.currentTarget.src = '/noize-logo.png' }}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-white/60">
+                          <FaCompactDisc size={22} />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-display text-base sm:text-lg font-bold uppercase tracking-[-0.01em] truncate">
+                        {track.title}
+                      </h3>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-white/70 truncate">
+                        OFFICIAL SINGLE · {track.artist || 'NOIZE'}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        onClick={() => setActiveEmbedTrackId(isPlayingEmbed ? null : track.id)}
+                        className="w-9 h-9 rounded-none border border-white/40 hover:bg-white hover:text-[#09090B] text-white flex items-center justify-center transition-colors"
+                        title={isPlayingEmbed ? 'Tutup Player' : 'Putar Player Spotify'}
+                      >
+                        <FaPlay size={11} className="pl-0.5" />
+                      </button>
+                      <a
+                        href={track.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-none border border-white/40 hover:bg-[#09090B] hover:border-[#09090B] text-[10px] font-mono font-bold uppercase tracking-wider transition-colors"
+                      >
+                        <span>OPEN SPOTIFY</span>
+                        <FaExternalLinkAlt size={9} />
+                      </a>
+                    </div>
+                  </div>
+
+                  {isPlayingEmbed && track.embed_url && (
+                    <div className="pb-4">
+                      <div className="overflow-hidden border border-white/30 bg-[#09090B]">
+                        <iframe
+                          src={track.embed_url}
+                          width="100%"
+                          height="152"
+                          frameBorder="0"
+                          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                          loading="lazy"
+                          className="rounded-none"
+                          title={track.title}
+                        ></iframe>
+                      </div>
                     </div>
                   )}
-
-                  {/* Play Button Trigger */}
-                  <button
-                    onClick={() => setActiveEmbedTrackId(isPlayingEmbed ? null : track.id)}
-                    className="absolute inset-0 bg-black/40 group-hover/cover:bg-black/20 flex items-center justify-center transition-colors"
-                    title={isPlayingEmbed ? 'Tutup Player' : 'Putar Player Spotify'}
-                  >
-                    <span className="w-12 h-12 rounded-full bg-[#1DB954] text-black flex items-center justify-center transform group-hover/cover:scale-110 transition-transform shadow-lg pl-0.5">
-                      <FaPlay size={14} />
-                    </span>
-                  </button>
-                </div>
-
-                {/* Info */}
-                <h3 className="text-sm sm:text-base font-bold text-nz-text group-hover:text-[#1DB954] transition-colors truncate mb-0.5">
-                  {track.title}
-                </h3>
-                <p className="text-xs text-nz-muted font-mono font-medium truncate">
-                  {track.artist || 'NOIZE'}
-                </p>
-
-                {/* Spotify Embed Player (Optional Inline View) */}
-                {isPlayingEmbed && track.embed_url && (
-                  <div className="mt-3 rounded-xl overflow-hidden shadow-inner">
-                    <iframe
-                      src={track.embed_url}
-                      width="100%"
-                      height="152"
-                      frameBorder="0"
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      className="rounded-xl"
-                      title={track.title}
-                    ></iframe>
-                  </div>
-                )}
-              </div>
-
-              {/* Action Button: Open in Spotify */}
-              <div className="pt-3 mt-3 border-t border-nz-border flex items-center justify-between">
-                <span className="text-[10px] font-mono text-nz-muted uppercase tracking-widest">
-                  OFFICIAL SINGLE
-                </span>
-                <a
-                  href={track.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1DB954]/10 hover:bg-[#1DB954]/20 border border-[#1DB954]/30 text-[#1DB954] text-xs font-bold transition-all"
-                >
-                  <span>Open Spotify</span>
-                  <FaExternalLinkAlt size={9} />
-                </a>
-              </div>
-            </motion.div>
-          )
-        })}
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   )

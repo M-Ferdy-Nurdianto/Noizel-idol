@@ -1,154 +1,126 @@
-﻿import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FaArrowRight, FaTimes, FaNewspaper } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
-import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
+import { DEFAULT_NEWS, parseNewsDateParts } from '../../lib/newsDefaults'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const StoryNewsSection = ({ customText = {}, news = null }) => {
-  const [selectedNews, setSelectedNews] = useState(null)
   const displayNews = Array.isArray(news) ? news : DEFAULT_NEWS
 
   return (
-    <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
-      {/* Header */}
-      <div className="text-center mb-10 sm:mb-12">
-        {customText.news_badge && (
-          <p className="text-xs font-semibold text-nz-primary mb-2 uppercase">
-            {customText.news_badge}
+    <section id="news" className="py-20 md:py-28 bg-[#F4F4F5] text-[#09090B] relative z-20 overflow-x-clip border-t border-black/15 scroll-mt-24">
+      <SectionBackdrop variant="blueprint-arcs" />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-black/15 pb-6 mb-2">
+          <div className="lg:col-span-7">
+            {customText.news_badge && (
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-black/50 block mb-2 uppercase">
+                {customText.news_badge}
+              </span>
+            )}
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] uppercase leading-[0.95]">
+              {(customText.news_title || 'NOIZE NEWS').replace(/\.$/, '')}<span className="text-[#9333EA]">.</span>
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-sm text-black/60 leading-relaxed">
+            {customText.news_subtitle || 'Kabar dan pengumuman resmi mengenai aktivitas, jadwal, dan rilisan NOIZE.'}
           </p>
-        )}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
-          {(() => {
-            const title = customText.news_title || 'NOIZE NEWS'
-            const parts = title.trim().split(' ')
-            if (parts.length > 1) {
-              const last = parts.pop()
-              return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
-            }
-            return title
-          })()}
-        </h2>
-        <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
-          {customText.news_subtitle || 'Kabar dan pengumuman resmi mengenai aktivitas, jadwal, dan rilisan NOIZE.'}
-        </p>
-      </div>
-
-      {/* 4 Cards atau Empty State */}
-      {displayNews.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          {displayNews.map((item, idx) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.08 }}
-            onClick={() => setSelectedNews(item)}
-            className="group bg-nz-surface rounded-2xl border border-nz-border hover:border-[#9D26FF] transition-all overflow-hidden flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
-          >
-            <div>
-              <div className="relative h-40 w-full overflow-hidden bg-nz-bg">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = getAssetPath('/noize-logo.png')
-                    e.target.className = "w-full h-full object-contain p-6 opacity-60"
-                  }}
-                />
-                <span className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider border backdrop-blur-md ${item.badgeBg || getNewsBadgeClass(item.category)}`}>
-                  {item.category}
-                </span>
-              </div>
-              <div className="p-4">
-                <span className="text-[10px] font-mono text-nz-muted uppercase tracking-widest block mb-1">
-                  {item.date}
-                </span>
-                <h3 className="text-xs sm:text-sm font-bold text-nz-text group-hover:text-nz-primary transition-colors leading-snug line-clamp-2 mb-1.5">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] text-nz-muted line-clamp-2 leading-relaxed">
-                  {item.summary}
-                </p>
-              </div>
-            </div>
-
-            <div className="px-4 pb-4 pt-2 border-t border-nz-border/60 flex items-center justify-between text-xs font-bold text-nz-muted group-hover:text-nz-primary transition-colors">
-              <span className="text-[11px]">Baca Berita</span>
-              <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
-            </div>
-          </motion.div>
-          ))}
         </div>
-      ) : (
-        <div className="p-5 rounded-xl bg-nz-surface border border-nz-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-nz-hover flex items-center justify-center text-nz-primary shrink-0">
-              <FaNewspaper size={15} />
-            </div>
-            <div>
-              <p className="text-xs sm:text-sm font-bold text-nz-text">Belum Ada Berita Terbaru</p>
-              <p className="text-[11px] text-nz-muted">Kabar dan pengumuman resmi seputar NOIZE akan segera diumumkan di sini.</p>
-            </div>
+
+        {/* 3-column press-sheet newsroom — direct-show photo + full text (no modal, no accordion) */}
+        {displayNews.length === 0 ? (
+          <div className="border-b border-black/15 py-8 text-sm font-mono text-black/50">
+            Belum ada berita terbaru. Pengumuman resmi NOIZE akan tampil di sini.
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="border-x border-black/15 bg-white">
+            {displayNews.map((item, idx) => {
+              const itemId = item.id ?? idx
+              const issueNo = String(idx + 1).padStart(2, '0')
+              const dateParts = parseNewsDateParts(item.date || item.published_at || item.created_at || item.tanggal)
+              const category = (item.category || item.tag || 'NOTICE').toUpperCase()
+              const rawImage = item.image_url || item.image || item.thumbnail || item.cover_url || ''
+              const imageUrl = rawImage ? getAssetPath(rawImage) : ''
+              const bodyText = item.content || item.description || item.body || item.summary || ''
+              const externalUrl = item.link || item.url || item.external_url || ''
 
-      {/* News Modal */}
-      <AnimatePresence>
-        {selectedNews && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-nz-surface border border-nz-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col"
-            >
-              <div className="relative h-44 w-full bg-nz-bg">
-                <img 
-                  src={selectedNews.image} 
-                  alt={selectedNews.title} 
-                  className="w-full h-full object-cover object-top"
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = getAssetPath('/noize-logo.png')
-                  }}
-                />
-                <button 
-                  onClick={() => setSelectedNews(null)}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-nz-text flex items-center justify-center transition-all border border-nz-border"
+              return (
+                <article
+                  key={itemId}
+                  className="grid grid-cols-1 lg:grid-cols-12 border-b border-black/15 lg:divide-x lg:divide-black/15"
                 >
-                  <FaTimes size={13} />
-                </button>
-                <span className={`absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${selectedNews.badgeBg || getNewsBadgeClass(selectedNews.category)}`}>
-                  {selectedNews.category}
-                </span>
-              </div>
-              <div className="p-5 sm:p-6 space-y-3">
-                <span className="text-xs font-mono font-bold text-nz-muted uppercase tracking-widest block">
-                  {selectedNews.date}
-                </span>
-                <h3 className="text-lg font-black text-nz-text leading-snug">
-                  {selectedNews.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-nz-text/80 leading-relaxed font-normal">
-                  {selectedNews.content}
-                </p>
-                <div className="pt-4 border-t border-nz-border flex justify-end">
-                  <button 
-                    onClick={() => setSelectedNews(null)}
-                    className="px-5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text transition-all"
-                  >
-                    Tutup
-                  </button>
-                </div>
-              </div>
-            </motion.div>
+                  {/* COL 1 — press calendar stamp: issue no. + giant MM.DD + YYYY / DAY + category */}
+                  <div className="lg:col-span-2 p-5 sm:p-6 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-4 border-b lg:border-b-0 border-black/15">
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-black/50 mb-2">
+                        NO. {issueNo}
+                      </p>
+                      <div className="text-3xl sm:text-4xl font-bold font-mono tracking-tighter leading-none text-[#09090B]">
+                        {dateParts.monthDay}
+                      </div>
+                      <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-black/50 mt-1.5">
+                        {dateParts.year}{dateParts.dayName ? ` / ${dateParts.dayName}` : ''}
+                      </p>
+                    </div>
+                    <span className="inline-block lg:mt-5 px-2.5 py-1 bg-[#9333EA] text-white font-mono text-[10px] font-bold tracking-[0.2em] uppercase rounded-none w-fit">
+                      {category}
+                    </span>
+                  </div>
+
+                  {/* COL 2 — direct-show 3:4 poster (no modal, no hover zoom) */}
+                  {imageUrl && (
+                    <div className="lg:col-span-3 p-5 sm:p-6 flex items-start justify-center border-b lg:border-b-0 border-black/15">
+                      <div className="w-full max-w-[240px] lg:max-w-none aspect-[3/4] overflow-hidden rounded-none border border-black/10 bg-[#F4F4F5]">
+                        <img
+                          src={imageUrl}
+                          alt={item.title || 'NOIZE News'}
+                          className="w-full h-full object-cover object-center"
+                          loading="lazy"
+                          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getAssetPath('/noize-logo.png') }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* COL 3 — editorial press release */}
+                  <div className={`${imageUrl ? 'lg:col-span-7' : 'lg:col-span-10'} p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-6`}>
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#9333EA] mb-2.5">
+                        OFFICIAL ANNOUNCEMENT // {dateParts.full}
+                      </p>
+
+                      <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight leading-snug text-[#09090B]">
+                        {item.title}
+                      </h3>
+
+                      <div className="w-10 h-[2px] bg-[#9333EA] my-4" aria-hidden="true" />
+
+                      {bodyText && (
+                        <div className="whitespace-pre-line text-sm sm:text-base leading-relaxed text-black/80 max-w-2xl">
+                          {bodyText}
+                        </div>
+                      )}
+                    </div>
+
+                    {externalUrl && (
+                      <div className="pt-4 border-t border-black/15">
+                        <a
+                          href={externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-black/20 bg-white text-[#09090B] hover:bg-[#9333EA] hover:border-[#9333EA] hover:text-white font-mono text-[11px] font-bold tracking-widest uppercase transition-colors"
+                        >
+                          <span>OFFICIAL LINK</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
           </div>
         )}
-      </AnimatePresence>
+      </div>
     </section>
   )
 }

@@ -1,8 +1,7 @@
-﻿import React from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPlus, FaLock } from 'react-icons/fa'
-import { getMemberColor, formatMemberName } from '../../lib/memberUtils'
-import { useFlyToCart } from '../../context/FlyToCartContext'
+import { formatMemberName } from '../../lib/memberUtils'
 
 const MemberCard = ({
   member,
@@ -12,17 +11,16 @@ const MemberCard = ({
   hargaMember = 25000,
   inLineup = true
 }) => {
-  const accentColor = '#9D26FF'
-  const { triggerFly } = useFlyToCart()
+  const [imgFailed, setImgFailed] = useState(false)
+  const photoUrl = getMemberImage(member)
+  const showPhoto = Boolean(photoUrl) && !photoUrl.includes('placeholder.svg') && !imgFailed
+  const initials = String(member?.nama_panggung || 'NOIZE').trim().slice(0, 2).toUpperCase()
+  const displayNumber = String(idx + 1).padStart(2, '0')
 
-  const handleClick = (e) => {
+  const handleAdd = (e) => {
     if (!inLineup) return
     const rect = e.currentTarget.getBoundingClientRect()
-    const startPos = {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2
-    }
-    addToCart('member', member, startPos)
+    addToCart('member', member, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }
 
   return (
@@ -30,72 +28,96 @@ const MemberCard = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(idx * 0.05, 0.3) }}
-      whileHover={inLineup ? { y: -4 } : {}}
-      onClick={handleClick}
-      className={`group relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 ${
-        inLineup
-          ? 'cursor-pointer hover:border-[#9D26FF]/60 hover:shadow-[0_10px_25px_rgba(157,38,255,0.25)]'
-          : 'cursor-not-allowed opacity-50'
+      className={`group border-r border-b border-black/15 p-4 sm:p-5 flex flex-col justify-between transition-colors ${
+        inLineup ? 'bg-white hover:bg-[#FAFAFA]' : 'bg-[#FAFAFA] opacity-70'
       }`}
-      style={{
-        backgroundColor: '#13121D',
-        border: `1px solid ${inLineup ? accentColor + '35' : '#272438'}`
-      }}
     >
-      {/* Photo */}
-      <div className={`absolute inset-0 ${!inLineup ? 'grayscale' : ''}`}>
-        <img
-          src={getMemberImage(member)}
-          alt={member.nama_panggung}
-          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-          loading="lazy"
-        />
-        {/* Soft bottom gradient overlay for readability */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(to bottom, transparent 40%, rgba(13, 8, 20, 0.85) 80%, #0D0814 100%)`
-          }}
-        />
-      </div>
-
-      {/* Info section at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 space-y-1">
-        <div className="flex items-center gap-1.5">
-          <span
-            className="w-2 h-2 rounded-full flex-shrink-0"
-            style={{ backgroundColor: inLineup ? accentColor : '#64748b' }}
-          />
-          <h4 className="text-xs sm:text-sm font-bold uppercase tracking-tight text-nz-text truncate">
-            {member.is_secret ? 'Secret Member' : formatMemberName(member.nama_panggung)}
-          </h4>
+      <div>
+        {/* Tiny index + sharp status pill */}
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="font-mono text-[10px] font-bold text-black/40 tracking-wider">{displayNumber}</span>
+          {inLineup ? (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-black/60">
+              <span className="w-1.5 h-1.5 rounded-none bg-[#16A34A]" />
+              Attending
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-black/35">
+              <span className="w-1.5 h-1.5 rounded-none bg-black/25" />
+              Not Attending
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-xs sm:text-sm font-bold text-nz-text font-mono">
+        {/* Photo 3:4 — identical frame for photos and placeholders */}
+        <div className={`relative w-full aspect-[3/4] rounded-none overflow-hidden mb-3 ${
+          showPhoto ? 'bg-[#E4E4E7]' : 'bg-[#F4F4F5] border border-black/10'
+        }`}>
+          {showPhoto ? (
+            <img
+              src={photoUrl}
+              alt={member.nama_panggung}
+              onError={() => setImgFailed(true)}
+              className={`w-full h-full object-cover object-top transition-transform duration-500 ease-out ${
+                inLineup ? 'group-hover:scale-105' : 'opacity-40 grayscale'
+              }`}
+              loading="lazy"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2">
+              <span className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center font-display text-base sm:text-lg font-bold text-black/40 border border-black/10">
+                {initials}
+              </span>
+              {!inLineup && (
+                <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-black/35">
+                  Not Attending
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Bold uppercase name */}
+        <h4 className={`text-base sm:text-[17px] font-bold uppercase tracking-tight truncate leading-snug transition-colors ${
+          inLineup ? 'text-[#09090B] group-hover:text-[#9333EA]' : 'text-black/50'
+        }`}>
+          {member.is_secret ? 'Secret Member' : formatMemberName(member.nama_panggung)}
+        </h4>
+
+        {/* Hairline price row */}
+        <div className="mt-2 mb-3 border-t border-black/10 pt-2 flex items-center justify-between gap-2">
+          <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-black/40">Price</span>
+          <span className="font-mono text-[13px] sm:text-sm font-bold text-[#09090B]">
             IDR {Number(hargaMember).toLocaleString('id-ID')}
           </span>
-
-          <div
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all ${
-              inLineup
-                ? 'bg-nz-hover border border-nz-border text-white group-hover:bg-nz-primary group-hover:border-[#9D26FF] shadow-sm'
-                : 'bg-nz-hover text-nz-muted'
-            }`}
-          >
-            {inLineup ? <FaPlus className="text-[10px]" /> : <FaLock className="text-[10px]" />}
-          </div>
         </div>
       </div>
 
-      {/* Lineup Indicator Overlay */}
-      {!inLineup && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/40">
-          <span className="text-[10px] font-bold text-nz-muted bg-black/70 px-2.5 py-1 rounded-full uppercase tracking-wider border border-nz-border">
-            Tidak Tampil
-          </span>
-        </div>
-      )}
+      {/* Full-width sharp action bar */}
+      <div>
+        <button
+          type="button"
+          disabled={!inLineup}
+          onClick={handleAdd}
+          className={`w-full h-10 rounded-none flex items-center justify-center gap-1.5 font-mono font-bold text-[11px] uppercase tracking-[0.14em] transition-colors ${
+            inLineup
+              ? 'bg-[#09090B] hover:bg-[#9333EA] text-white active:scale-[0.98] cursor-pointer'
+              : 'bg-black/5 border border-black/10 text-black/40 cursor-not-allowed'
+          }`}
+        >
+          {inLineup ? (
+            <>
+              <FaPlus className="text-[10px]" />
+              <span>Tambah</span>
+            </>
+          ) : (
+            <>
+              <FaLock className="text-[10px]" />
+              <span>Not Attending</span>
+            </>
+          )}
+        </button>
+      </div>
     </motion.div>
   )
 }

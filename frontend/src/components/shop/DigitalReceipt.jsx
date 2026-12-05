@@ -129,14 +129,7 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
   };
 
   return (
-    <div className={`relative flex flex-col items-center ${isPreview ? 'py-4' : 'py-12 min-h-screen bg-slate-50 dark:bg-transparent'} px-4 overflow-hidden`}>
-      {/* Grid Pattern Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
-      
-      {/* Glow Effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-nz-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-nz-primary/15 rounded-full blur-[120px] pointer-events-none"></div>
-
+    <div className={`relative flex flex-col items-center ${isPreview ? 'py-4' : 'py-12 min-h-screen bg-[#09090B]'} px-4 overflow-hidden`}>
       <div 
         className="relative z-10 transition-transform duration-300"
         style={{
@@ -349,19 +342,19 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
         <div className={`receipt-actions flex flex-col gap-4 w-full mt-auto ${isPreview ? 'pt-4 pb-2' : 'pt-8 pb-4'} px-4 print:hidden`}>
           <button 
             onClick={() => setMaskEnabled(!maskEnabled)}
-            className={`w-full py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${maskEnabled ? 'bg-nz-hover text-nz-primary border border-nz-border' : 'bg-gray-50 text-nz-muted border border-gray-100'}`}
+            className={`w-full py-3 rounded-none font-mono font-bold text-[10px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors border ${maskEnabled ? 'bg-[#09090B] text-white border-[#09090B]' : 'bg-[#F4F4F5] text-black/60 border-black/15 hover:border-black/40'}`}
           >
-            <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${maskEnabled ? 'bg-nz-primary border-[#9D26FF]' : 'border-gray-300'}`}>
-              {maskEnabled && <div className="w-1 h-1 bg-white rounded-full"></div>}
+            <div className={`w-3 h-3 rounded-none border-2 flex items-center justify-center transition-colors ${maskEnabled ? 'bg-[#9333EA] border-[#9333EA]' : 'border-black/30'}`}>
+              {maskEnabled && <div className="w-1 h-1 bg-white rounded-none"></div>}
             </div>
             {maskEnabled ? 'Kontak Disamarkan' : 'Samarkan Kontak'}
           </button>
 
-          <div className="flex gap-4 w-full">
+          <div className="flex gap-3 w-full">
             {!isPreview && (
               <button 
                 onClick={onBack}
-                className="flex-1 bg-gray-100 text-gray-600 py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-gray-200 transition-colors"
+                className="flex-1 bg-transparent border border-black/20 text-[#09090B] py-4 rounded-none font-mono font-bold text-[11px] uppercase tracking-[0.14em] flex items-center justify-center gap-2 hover:border-[#9333EA] hover:text-[#9333EA] transition-colors"
               >
                 <FaChevronLeft className="text-xs" />
                 Kembali
@@ -369,7 +362,7 @@ const DigitalReceipt = ({ data, payment, onBack, onDownload, isPreview = false }
             )}
             <button 
               onClick={handleDownload}
-              className={`${isPreview ? 'w-full' : 'flex-[2]'} bg-gray-900 text-white py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-3 hover:bg-black transition-colors`}
+              className={`${isPreview ? 'w-full' : 'flex-[2]'} bg-[#9333EA] hover:bg-[#7E22CE] text-white py-4 rounded-none font-mono font-bold text-[11px] uppercase tracking-[0.14em] flex items-center justify-center gap-3 transition-colors`}
             >
               <FaDownload className="text-xs" />
               Download Nota

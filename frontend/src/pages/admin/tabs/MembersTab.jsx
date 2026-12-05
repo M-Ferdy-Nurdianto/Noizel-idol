@@ -28,6 +28,7 @@ import { getAssetPath } from '../../../lib/pathUtils'
 import { showToast } from '../../../lib/toast'
 import { parseInstagram, extractInstagramHandle, formatInstagramDisplay } from '../../../lib/instagramUtils'
 import { useSocialLinks } from '../../../hooks/useSocialLinks'
+import ImageCropModal from '../../../components/admin/ImageCropModal'
 
 const PRESET_COLORS = [
   { name: 'Amber Gold', hex: '#FBBF24' },
@@ -122,6 +123,20 @@ const MembersTab = ({ members = [], onRefresh }) => {
   const shopAvatarInputRef = useRef(null)
   const silhouetteInputRef = useRef(null)
   const galleryInputRefs = [useRef(null), useRef(null), useRef(null)]
+
+  // SHARED CLIENT-SIDE IMAGE CROP MODAL
+  const [cropRequest, setCropRequest] = useState(null)
+
+  const startCrop = (file, { aspect, ratioLabel, title, handler }) => {
+    if (!file) return
+    setCropRequest({ file, aspect, ratioLabel, title, handler })
+  }
+
+  const openCropper = (e, opts) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    startCrop(file, opts)
+  }
 
   const { getLink } = useSocialLinks()
 
@@ -291,8 +306,8 @@ const MembersTab = ({ members = [], onRefresh }) => {
 
       // 1. Upload avatar / banner if selected
       if (avatarFile) {
-        showToast.info(isGroup ? 'Mengunggah banner landscape grup...' : 'Mengunggah foto profil...')
-        finalAvatarUrl = await uploadFile(avatarFile, isGroup ? 'banner' : 'avatars')
+        showToast.info(isGroup ? 'Mengunggah foto grup...' : 'Mengunggah foto profil...')
+        finalAvatarUrl = await uploadFile(avatarFile, 'hero')
       }
 
       // 2. Upload shop image / portrait if selected
@@ -592,10 +607,10 @@ const MembersTab = ({ members = [], onRefresh }) => {
             <div className="bg-nz-surface border border-nz-border rounded-2xl p-5 shadow-lg space-y-4">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-nz-text/80 uppercase tracking-wider">
-                  Foto {isGroup ? 'Grup Landscape (16:9)' : 'Profil Member'}
+                  Foto {isGroup ? 'Grup (4:3)' : 'Profil Member (3:4)'}
                 </label>
                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#24C6F5]/10 text-nz-cyan border border-[#24C6F5]/20">
-                  {isGroup ? '1200 × 675 px (16:9)' : '800 × 800 px (1:1)'}
+                  {isGroup ? '1000 × 750 px (4:3)' : '1000 × 1333 px (3:4)'}
                 </span>
               </div>
 
@@ -603,7 +618,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget('avatar'); }}
                 onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
                 onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); if (!e.currentTarget.contains(e.relatedTarget)) setDragTarget(null); }}
-                onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); const f = e.dataTransfer?.files?.[0]; if (f) handleAvatarChange(f); }}
+                onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); const f = e.dataTransfer?.files?.[0]; startCrop(f, { aspect: isGroup ? 4 / 3 : 3 / 4, ratioLabel: isGroup ? '4:3' : '3:4', title: isGroup ? 'Crop Banner Grup' : 'Crop Foto Member', handler: handleAvatarChange }); }}
                 className={`flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl border-2 transition-all ${
                   dragTarget === 'avatar'
                     ? 'border-[#9D26FF] bg-nz-primary/20 shadow-[0_0_25px_rgba(157,38,255,0.4)] ring-2 ring-[#9D26FF]'
@@ -612,7 +627,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
               >
                 <div
                   className={`relative ${
-                    isGroup ? 'w-full sm:w-52 aspect-[16/9]' : 'w-28 h-28 md:w-32 md:h-32'
+                    isGroup ? 'w-full sm:w-52 aspect-[4/3]' : 'w-28 aspect-[3/4] md:w-32'
                   } rounded-2xl overflow-hidden border-2 cursor-pointer group shadow-xl shrink-0 bg-black/50 transition-all ${
                     dragTarget === 'avatar' ? 'scale-105 border-[#9D26FF]' : ''
                   }`}
@@ -644,17 +659,17 @@ const MembersTab = ({ members = [], onRefresh }) => {
 
                 <div className="space-y-2 text-center sm:text-left">
                   <p className="text-xs text-nz-text/80 font-medium">
-                    {avatarFile ? avatarFile.name : (formData.image_url ? (isGroup ? 'Foto banner landscape aktif' : 'Foto profil aktif') : 'Belum ada foto yang dipilih')}
+                    {avatarFile ? avatarFile.name : (formData.image_url ? (isGroup ? 'Foto grup aktif' : 'Foto profil aktif') : 'Belum ada foto yang dipilih')}
                   </p>
                   <p className="text-[11px] text-nz-muted">
                     {isGroup 
-                      ? 'Banner Utama Meet The Members & Tiket Cheki Group Landscape di /shop. Otomatis WebP 16:9.' 
-                      : 'Format JPG, PNG, WEBP. Drag & drop atau klik untuk upload. Otomatis WebP 800×800 px.'}
+                      ? 'Banner Meet The Members & Tiket Cheki Group di /shop. Otomatis WebP 4:3.' 
+                      : 'Format JPG, PNG, WEBP. Drag & drop atau klik untuk upload. Otomatis WebP 3:4.'}
                   </p>
                   <input
                     type="file"
                     ref={avatarInputRef}
-                    onChange={handleAvatarChange}
+                    onChange={(e) => openCropper(e, { aspect: isGroup ? 4 / 3 : 3 / 4, ratioLabel: isGroup ? '4:3' : '3:4', title: isGroup ? 'Crop Banner Grup' : 'Crop Foto Member', handler: handleAvatarChange })}
                     accept="image/*"
                     className="hidden"
                   />
@@ -663,7 +678,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                     onClick={() => avatarInputRef.current?.click()}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-nz-hover hover:bg-nz-border/50 border border-nz-border text-xs font-bold text-nz-text transition"
                   >
-                    <FaUpload /> {isGroup ? 'Unggah Foto Landscape' : 'Unggah Foto Baru'}
+                    <FaUpload /> {isGroup ? 'Unggah Foto Grup' : 'Unggah Foto Baru'}
                   </button>
                 </div>
               </div>
@@ -677,7 +692,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 </label>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20">
-                    600 × 800 px (3:4)
+                    750 × 1000 px (3:4)
                   </span>
                   <span className="text-[10px] text-teal-400/90 font-bold bg-teal-500/10 px-2 py-0.5 rounded-full border border-teal-500/20">
                     {isGroup ? 'Arsip Visual Vertikal' : 'Tampil di /shop'}
@@ -689,7 +704,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget('shopAvatar'); }}
                 onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
                 onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); if (!e.currentTarget.contains(e.relatedTarget)) setDragTarget(null); }}
-                onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); const f = e.dataTransfer?.files?.[0]; if (f) handleShopAvatarChange(f); }}
+                onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragTarget(null); const f = e.dataTransfer?.files?.[0]; startCrop(f, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Shop', handler: handleShopAvatarChange }); }}
                 className={`flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl border-2 transition-all ${
                   dragTarget === 'shopAvatar'
                     ? 'border-[#24C6F5] bg-[#24C6F5]/20 shadow-[0_0_25px_rgba(36,198,245,0.4)] ring-2 ring-[#24C6F5]'
@@ -697,7 +712,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 }`}
               >
                 <div
-                  className={`relative w-28 h-36 md:w-32 md:h-40 rounded-2xl overflow-hidden border-2 cursor-pointer group shadow-xl shrink-0 bg-black/50 transition-all ${
+                  className={`relative w-28 aspect-[3/4] md:w-32 rounded-2xl overflow-hidden border-2 cursor-pointer group shadow-xl shrink-0 bg-black/50 transition-all ${
                     dragTarget === 'shopAvatar' ? 'scale-105 border-[#24C6F5]' : ''
                   }`}
                   style={{ borderColor: dragTarget === 'shopAvatar' ? '#24C6F5' : (formData.color || '#24C6F5') }}
@@ -741,7 +756,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                   <input
                     type="file"
                     ref={shopAvatarInputRef}
-                    onChange={handleShopAvatarChange}
+                    onChange={(e) => openCropper(e, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Shop', handler: handleShopAvatarChange })}
                     accept="image/*"
                     className="hidden"
                   />
@@ -1197,7 +1212,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
           <div className="flex items-center gap-4">
-            <div className="relative w-28 h-18 sm:w-36 sm:h-22 aspect-[16/9] rounded-2xl overflow-hidden border-2 border-[#9D26FF] shadow-lg shrink-0 bg-nz-hover dark:bg-black/50">
+            <div className="relative w-28 h-18 sm:w-36 sm:h-22 aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#9D26FF] shadow-lg shrink-0 bg-nz-hover dark:bg-black/50">
               <img
                 src={resolveMemberImage(groupEntity.image_url, 'group', 'Noize')}
                 alt="Noize Group"
@@ -1231,7 +1246,7 @@ const MembersTab = ({ members = [], onRefresh }) => {
                 </p>
               ) : (
                 <p className="text-xs text-nz-muted mt-0.5">
-                  Foto Banner Landscape & Tiket Cheki Group
+                  Foto Banner Grup & Tiket Cheki
                 </p>
               )}
               <div className="flex items-center gap-3 mt-2 text-[11px] text-nz-muted font-mono">
@@ -1453,6 +1468,20 @@ const MembersTab = ({ members = [], onRefresh }) => {
           })}
         </div>
       )}
+
+      <ImageCropModal
+        isOpen={!!cropRequest}
+        file={cropRequest?.file}
+        aspect={cropRequest?.aspect}
+        ratioLabel={cropRequest?.ratioLabel}
+        title={cropRequest?.title}
+        onCancel={() => setCropRequest(null)}
+        onConfirm={async (croppedFile) => {
+          const handler = cropRequest?.handler
+          setCropRequest(null)
+          if (handler) handler(croppedFile)
+        }}
+      />
     </div>
   )
 }

@@ -1,5 +1,6 @@
-﻿import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { FaPlus, FaMinus } from 'react-icons/fa'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const DEFAULT_FAQS = [
   {
@@ -43,63 +44,67 @@ const FAQSection = ({ faqSettings, faqs = [], openFaq, setOpenFaq }) => {
   const subtitle = faqSettings?.subtitle || 'Pertanyaan umum seputar jadwal, pemesanan tiket Cheki, dan merchandise NOIZE.'
 
   return (
-    <section id="faq" className="py-14 sm:py-18 md:py-24 bg-pattern-lines-b text-nz-text relative z-40 border-t border-nz-border">
-      <div className="container mx-auto max-w-3xl px-4 relative z-10">
-        <div className="text-center mb-10 sm:mb-12">
-        <h2 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-nz-text">
-          {/CENTER/i.test(title) ? (
-            <>
-              {title.split(/CENTER/i)[0]}
-              <span className="text-nz-primary">CENTER</span>
-              {title.split(/CENTER/i)[1] || ''}
-            </>
-          ) : (
-            title
-          )}
-        </h2>
-        <p className="text-xs sm:text-sm text-nz-muted mt-1">
-          {subtitle}
-        </p>
-      </div>
+    <section id="faq" className="py-20 md:py-28 bg-[#F4F4F5] text-[#09090B] relative z-40 overflow-x-clip border-t border-black/15">
+      <SectionBackdrop variant="blueprint-arcs" />
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
-      <div className="space-y-3.5">
-        {activeFaqs.map((faq, idx) => (
-          <motion.div 
-            key={faq.id || idx} 
-            initial={{ opacity: 0, y: 10 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true }} 
-            transition={{ delay: idx * 0.05 }}
-            className={`transition-all duration-300 border border-nz-border hover:border-[#9D26FF] bg-nz-surface rounded-2xl overflow-hidden shadow-sm ${openFaq === idx ? 'border-[#9D26FF]' : ''}`}
-          >
-            <button 
-              onClick={() => setOpenFaq(openFaq === idx ? null : idx)} 
-              className="w-full py-4 sm:py-5 px-5 sm:px-6 text-left flex items-center justify-between gap-4 group relative overflow-hidden"
-            >
-              <span className={`text-sm sm:text-base font-bold transition-colors ${openFaq === idx ? 'text-nz-text' : 'text-nz-text/80 group-hover:text-nz-text'}`}>
-                {faq.tanya}
-              </span>
-              <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${openFaq === idx ? 'bg-nz-primary text-white rotate-180' : 'bg-nz-hover text-nz-muted group-hover:text-nz-text'}`}>
-                {openFaq === idx ? <FaMinus size={9} /> : <FaPlus size={9} />}
-              </div>
-            </button>
-            <AnimatePresence>
-              {openFaq === idx && (
-                <motion.div 
-                  initial={{ height: 0, opacity: 0 }} 
-                  animate={{ height: 'auto', opacity: 1 }} 
-                  exit={{ height: 0, opacity: 0 }} 
-                  transition={{ duration: 0.25, ease: "easeInOut" }} 
-                  className="overflow-hidden"
-                >
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-nz-text/80 text-xs sm:text-sm font-normal leading-relaxed border-t border-nz-border/60">
-                    {faq.jawab}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        ))}
+          {/* Sticky editorial header */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-black/50 uppercase block mb-2">
+              {badge}
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] uppercase leading-[0.95] text-[#09090B]">
+              {title}<span className="text-[#9333EA]">.</span>
+            </h2>
+            <p className="text-sm text-black/60 mt-4 max-w-sm leading-relaxed">
+              {subtitle}
+            </p>
+          </div>
+
+          {/* Hairline accordions */}
+          <div className="lg:col-span-8 border-t border-black/15">
+            {activeFaqs.map((faq, idx) => {
+              const isOpen = openFaq === idx
+              return (
+                <div key={faq.id || idx} className="border-b border-black/15">
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full py-5 sm:py-6 px-1 sm:px-2 text-left flex items-center justify-between gap-4 group"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="flex items-baseline gap-3 sm:gap-5 min-w-0">
+                      <span className={`font-mono text-[11px] font-bold shrink-0 ${isOpen ? 'text-[#9333EA]' : 'text-black/40'}`}>
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className={`font-display text-base sm:text-lg font-bold tracking-[-0.01em] transition-colors ${isOpen ? 'text-[#09090B]' : 'text-black/75 group-hover:text-[#09090B]'}`}>
+                        {faq.tanya}
+                      </span>
+                    </span>
+                    <span className={`flex-shrink-0 w-8 h-8 rounded-none border flex items-center justify-center transition-colors ${isOpen ? 'bg-[#9333EA] border-[#9333EA] text-white' : 'border-black/20 text-black/50 group-hover:text-[#09090B] group-hover:border-black/50'}`}>
+                      {isOpen ? <FaMinus size={9} /> : <FaPlus size={9} />}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-6 pl-1 sm:pl-10 pr-10 text-sm text-black/60 leading-relaxed">
+                          {faq.jawab}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </div>
+
         </div>
       </div>
     </section>

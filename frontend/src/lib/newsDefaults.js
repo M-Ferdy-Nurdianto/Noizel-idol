@@ -14,6 +14,29 @@ export const getNewsBadgeClass = (category = 'LIVE') => {
   }
 }
 
+// Timezone-safe date split for the press-sheet newsroom.
+// Accepts 'YYYY.MM.DD' (project format), 'YYYY-MM-DD', 'YYYY/MM/DD' or an ISO timestamp.
+export const parseNewsDateParts = (rawDate) => {
+  if (!rawDate) {
+    return { year: '----', monthDay: '--.--', dayName: '---', full: '—' }
+  }
+  const ymd = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(String(rawDate).trim())
+  const d = ymd
+    ? new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]))
+    : new Date(rawDate)
+
+  if (Number.isNaN(d.getTime())) {
+    return { year: '', monthDay: String(rawDate), dayName: '', full: String(rawDate) }
+  }
+
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+  const y = String(d.getFullYear())
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+
+  return { year: y, monthDay: `${m}.${day}`, dayName: days[d.getDay()], full: `${y}.${m}.${day}` }
+}
+
 export const DEFAULT_NEWS = [
   {
     id: 'news-1',

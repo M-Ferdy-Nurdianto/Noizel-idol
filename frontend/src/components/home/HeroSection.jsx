@@ -1,13 +1,51 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { getAssetPath } from '../../lib/pathUtils'
 import { Link } from 'react-router-dom'
-import { FaMusic, FaStore, FaCalendarAlt } from 'react-icons/fa'
 import { DEFAULT_HERO_MEMBERS } from '../../lib/heroDefaults'
 
-const HeroSection = ({ 
-  members = [], 
-  activeMemberId, 
-  setActiveMemberId, 
+const MONTHS = {
+  'Januari': 0, 'Februari': 1, 'Maret': 2, 'April': 3, 'Mei': 4, 'Juni': 5,
+  'Juli': 6, 'Agustus': 7, 'September': 8, 'Oktober': 9, 'November': 10, 'Desember': 11
+}
+
+const formatEventDate = (event) => {
+  if (!event) return ''
+  const month = String((MONTHS[event.bulan] ?? 0) + 1).padStart(2, '0')
+  const day = String(event.tanggal || 1).padStart(2, '0')
+  return `${event.tahun || new Date().getFullYear()}.${month}.${day}`
+}
+
+function shuffleIndices(indices, avoidFirst) {
+  const arr = [...indices];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (arr.length > 1 && avoidFirst !== undefined && arr[0] === avoidFirst) {
+    const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+    [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+  }
+  return arr;
+}
+
+function isEligibleHeroMember(member) {
+  if (!member) return false;
+  const hasPhoto = Boolean(member.photo);
+  const isPlaceholder = Boolean(
+    member.isPlaceholder ||
+    member.is_placeholder ||
+    member.isRevealingSoon ||
+    member.revealingSoon ||
+    String(member.photo || '').includes('placeholder')
+  );
+  return hasPhoto && !isPlaceholder;
+}
+
+const HeroSection = ({
+  members = [],
+  activeMemberId,
+  setActiveMemberId,
   navigate,
   heroTitle,
   heroSubtitle,
@@ -15,6 +53,8 @@ const HeroSection = ({
   heroTitleColor = '#FFFFFF',
   heroSubtitleColor = '#24C6F5',
   heroTaglineColor = '#94A3B8',
+  events = [],
+  siteConfig = null,
   isPreview = false,
   previewMode = 'desktop',
   previewHeight,
@@ -52,7 +92,10 @@ const HeroSection = ({
   }
 
   const titleText = heroTitle || "NOIZE"
-  const subtitleText = (heroSubtitle && heroSubtitle !== 'MUSIC PROJECT' && heroSubtitle !== 'ãƒŽã‚¤ズ • MUSIC PROJECT') ? heroSubtitle : "PRODUCTION"
+  const rawSubtitle = heroSubtitle || ''
+  // Ignore legacy Japanese subtitle values so only clean English copy renders.
+  const hasJapanese = /[\u3000-\u30ff\u3400-\u9fff]/.test(rawSubtitle)
+  const subtitleText = (rawSubtitle && rawSubtitle !== 'MUSIC PROJECT' && !hasJapanese) ? rawSubtitle : "PRODUCTION"
   const taglineText = heroTagline || ""
 
   const handleMemberClick = (memberId) => {
@@ -63,52 +106,92 @@ const HeroSection = ({
     if (navigate) navigate('/members')
   }
 
-  const getOverlayStyle = (colorVal) => {
-    if (!colorVal) return {}
-    if (colorVal.startsWith('#') || colorVal.startsWith('rgb') || colorVal.startsWith('hsl')) {
-      return { backgroundColor: colorVal }
-    }
-    return {}
-  }
-
-  const getOverlayClass = (colorVal) => {
-    if (!colorVal) return 'bg-nz-primary'
-    if (colorVal.startsWith('bg-')) return colorVal
-    return ''
-  }
-
   const showDesktop = isPreview ? previewMode === 'desktop' : true
   const showMobile = isPreview ? previewMode === 'mobile' : true
 
   // Fallback to default 4 members so hero always displays member photos immediately
   const displayMembers = (members && members.length > 0) ? members : DEFAULT_HERO_MEMBERS
 
+  // Mobile vertical accordion: active column index with gentle auto-advance.
+  // Only members with a real photo rotate, in a shuffled order, so the
+  // accordion never marches the roster left-to-right in the same sequence.
+  const eligibleIndices = useMemo(
+    () => displayMembers.map((_, i) => i).filter((i) => isEligibleHeroMember(displayMembers[i])),
+    [displayMembers]
+  )
+  const [activeMobileIndex, setActiveMobileIndex] = useState(0)
+  const [autoAdvancePaused, setAutoAdvancePaused] = useState(false)
+  const rotationRef = useRef(shuffleIndices(eligibleIndices))
+  const activeMobileSafe = displayMembers.length
+    ? activeMobileIndex % displayMembers.length
+    : 0
+
+  useEffect(() => {
+    // Rebuild the shuffled queue when the roster changes, keeping the shown column out of first place.
+    rotationRef.current = shuffleIndices(eligibleIndices, activeMobileSafe)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eligibleIndices])
+
+  useEffect(() => {
+    if (isPreview || autoAdvancePaused || eligibleIndices.length < 2) return
+    const timer = setInterval(() => {
+      setActiveMobileIndex((prev) => {
+        const order = rotationRef.current
+        if (!order.length) return prev
+        const at = order.indexOf(prev)
+        if (at === -1 || at === order.length - 1) {
+          // Wrap with a fresh shuffle so the next pass avoids an immediate repeat.
+          rotationRef.current = shuffleIndices(order, prev)
+          return rotationRef.current[0]
+        }
+        return order[at + 1]
+      })
+    }, 4500)
+    return () => clearInterval(timer)
+  }, [isPreview, autoAdvancePaused, eligibleIndices])
+
+  const activateMobileMember = (member, idx) => {
+    setAutoAdvancePaused(true)
+    setActiveMobileIndex(idx)
+    // Continue from a fresh shuffle that avoids replaying the clicked column.
+    rotationRef.current = shuffleIndices(eligibleIndices, idx)
+    if (setActiveMemberId) setActiveMemberId(member.id)
+  }
+
+  // Metric strip values
+  const memberCount = String(displayMembers.length).padStart(2, '0')
+  const upcomingCount = String((events || []).length).padStart(2, '0')
+  const rawChekiPrice = siteConfig?.harga_cheki_per_member
+  const chekiNumber = Number(String(rawChekiPrice ?? '').replace(/\D/g, ''))
+  const chekiStat = chekiNumber > 0 ? `${Math.round(chekiNumber / 1000)}K` : 'PO'
+  const nextEvent = (events || [])[0] || null
+
   return (
     <>
       {/* Desktop Hero */}
       {showDesktop && (
-        <section 
-          className={`relative w-full overflow-hidden ${isPreview ? 'flex' : 'h-[100vh] hidden md:flex'}`}
+        <section
+          className={`relative w-full overflow-hidden bg-[var(--pub-bg)] ${isPreview ? 'flex' : 'h-[76vh] min-h-[540px] max-h-[780px] mt-16 hidden md:flex'}`}
           style={isPreview ? { height: previewHeight || 460 } : undefined}
         >
           {displayMembers.map((member, idx) => (
-            <motion.div 
+            <motion.div
               key={member.id || idx}
-              initial={isPreview ? false : { opacity: 0, y: 20 }}
+              initial={isPreview ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: Math.abs(idx - 3) * 0.1, ease: "easeOut" }}
-              className="hero-column min-w-0 flex-1 relative group cursor-pointer"
+              transition={{ duration: 0.7, delay: idx * 0.08, ease: "easeOut" }}
+              className="hero-column min-w-0 flex-1 relative group cursor-pointer border-r border-[var(--pub-border)] last:border-r-0"
               onClick={() => handleMemberClick(member.id)}
             >
-              <div className="absolute inset-0 overflow-hidden">
-                <img 
-                  src={member.photo || getAssetPath('/images/members/placeholder.svg')} 
-                  alt={member.name} 
+              <div className="absolute inset-0 overflow-hidden bg-[#0E0E13]">
+                <img
+                  src={member.photo || getAssetPath('/images/members/placeholder.svg')}
+                  alt={member.name}
                   fetchpriority={idx < 3 ? "high" : "auto"}
                   loading="eager"
                   className={`w-full h-full object-cover ${
-                    activeMemberId === member.id ? 'grayscale-0 opacity-100' : 'grayscale opacity-70'
-                  } group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 ${
+                    activeMemberId === member.id ? 'opacity-100 scale-[1.02]' : 'opacity-95'
+                  } group-hover:opacity-100 group-hover:scale-105 ${
                     isPreview ? 'transition-none' : 'transition-all duration-700'
                   }`}
                   style={getMemberStyle(member)}
@@ -117,130 +200,216 @@ const HeroSection = ({
                     e.target.src = getAssetPath('/images/members/placeholder.svg')
                   }}
                 />
-                <div 
-                  className="absolute inset-0 bg-nz-primary mix-blend-multiply opacity-30 group-hover:opacity-0 transition-opacity duration-700"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
               </div>
-              <div className={`absolute inset-x-0 flex justify-center z-10 pointer-events-none group-hover:opacity-0 transition-opacity duration-500 ${isPreview ? 'bottom-8' : 'bottom-24'}`}>
-                <span className={`vertical-rl text-orientation-mixed text-white font-black tracking-[0.15em] opacity-80 drop-shadow-2xl ${isPreview ? 'text-xs sm:text-sm' : 'text-xl md:text-2xl'}`}>
-                  {member.name}
+
+              {/* Top-left member index + name (never collides with the bottom-right callout) */}
+              <div className="absolute top-4 left-3 z-10 pointer-events-none">
+                <span className="inline-block font-mono text-[9px] tracking-[0.2em] text-white/85 bg-[#070709]/55 px-1.5 py-0.5 border border-white/15">
+                  0{idx + 1} / 0{displayMembers.length}
                 </span>
+                <p className="mt-2 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  {member.name}
+                </p>
               </div>
             </motion.div>
           ))}
 
-          <div className="absolute inset-x-0 bottom-[26%] sm:bottom-[24%] md:bottom-[22%] lg:bottom-[22%] flex flex-col items-center justify-center z-20 pointer-events-none px-4">
-            <motion.div 
-              initial={isPreview ? false : "hidden"} 
-              animate="visible"
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.8 } } }}
-              className="text-center w-full max-w-full flex flex-col items-center"
-            >
-              <motion.img 
-                variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 0.9, scale: 1 } }}
-                src={getAssetPath('/noize-logo.png')} 
-                alt="NOIZE Logo" 
-                className={`object-contain mb-2 drop-shadow-[0_0_35px_rgba(157,38,255,0.85)] ${isPreview ? 'w-10 h-10 sm:w-14 sm:h-14 opacity-85' : 'w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 opacity-90'}`} 
-              />
-              {taglineText ? (
-                <motion.div 
-                  variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 0.85, y: 0 } }} 
-                  className={`mb-1 font-bold uppercase tracking-[0.3em] truncate ${isPreview ? 'text-[8px] sm:text-[9px]' : 'text-xs md:text-sm'}`}
-                  style={{ color: heroTaglineColor || '#FFFFFF' }}
-                >
-                  {taglineText}
-                </motion.div>
-              ) : null}
-              <motion.h1 
-                variants={{ hidden: { opacity: 0, scale: 0.9 }, visible: { opacity: 1, scale: 1 } }} 
-                className={`${isPreview ? 'text-lg sm:text-2xl' : 'text-4xl md:text-6xl lg:text-7xl'} font-black tracking-[0.12em] my-1 drop-shadow-[0_0_25px_rgba(255,255,255,0.4)] uppercase truncate`}
-                style={{ color: heroTitleColor || '#FFFFFF' }}
-              >
-                {titleText}
-              </motion.h1>
-              <motion.div 
-                variants={{ hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } }} 
-                className={`font-black uppercase tracking-[0.45em] truncate ${isPreview ? 'text-[9px] sm:text-[10px]' : 'text-xs md:text-sm lg:text-base'}`}
-                style={{ color: heroSubtitleColor || '#24C6F5' }}
-              >
-                {subtitleText}
-              </motion.div>
-            </motion.div>
-          </div>
-          <div className="absolute bottom-0 w-full h-[1px] bg-[#272438] z-30"></div>
+          {/* Bottom-right crisp white editorial callout */}
+          {!isPreview && (
+            <div className="absolute bottom-6 right-6 z-20 w-[290px] sm:w-[320px] bg-[#FFFFFF] text-[#09090B] border-l-4 border-[#9333EA] p-5 shadow-none rounded-none">
+              {nextEvent ? (
+                <>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#9333EA]">
+                    NEXT LIVE / {formatEventDate(nextEvent)}
+                  </span>
+                  <h2 className="mt-2 font-display text-2xl font-bold leading-none uppercase tracking-[-0.02em] text-[#09090B]">
+                    {nextEvent.nama}
+                  </h2>
+                  {nextEvent.lokasi && (
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-[#52525B]">
+                      {nextEvent.lokasi}
+                    </p>
+                  )}
+                  <a
+                    href="#schedule"
+                    className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] hover:text-[#9333EA] transition-colors"
+                  >
+                    VIEW SCHEDULE <span aria-hidden="true">→</span>
+                  </a>
+                </>
+              ) : (
+                <>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#9333EA]">
+                    OFFICIAL STORE
+                  </span>
+                  <h2 className="mt-2 font-display text-2xl font-bold leading-none uppercase tracking-[-0.02em] text-[#09090B]">
+                    CHEKI &amp; MERCH
+                  </h2>
+                  <Link
+                    to="/shop"
+                    className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#09090B] hover:text-[#9333EA] transition-colors"
+                  >
+                    ORDER NOW <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+          <div className="absolute bottom-0 w-full h-[1px] bg-black/15 z-30" />
         </section>
       )}
 
-      {/* Mobile Hero */}
-      {showMobile && (
-        <section className={`relative bg-nz-bg text-white flex flex-col ${isPreview ? 'w-full' : 'md:hidden pt-16'}`}>
-          <motion.div initial={isPreview ? false : { opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="px-6 py-5 text-center bg-nz-bg border-b border-nz-border flex flex-col items-center">
-            <img 
-              src={getAssetPath('/noize-logo.png')} 
-              alt="NOIZE Logo" 
-              className={`object-contain mb-2 opacity-85 drop-shadow-[0_0_20px_rgba(157,38,255,0.7)] ${isPreview ? 'w-8 h-8' : 'w-14 h-14'}`} 
-            />
-            {taglineText ? (
-              <p className="text-[8px] tracking-[0.5em] font-black text-white/70 uppercase mb-1" style={{ color: heroTaglineColor || 'rgba(255,255,255,0.7)' }}>
-                {taglineText}
-              </p>
-            ) : null}
-            <h1 className="text-3xl font-black tracking-tight text-nz-primary mb-0.5 uppercase" style={{ color: heroTitleColor || '#9D26FF' }}>
-              {titleText}
-            </h1>
-            <p className="text-xs font-black tracking-[0.4em] text-nz-cyan" style={{ color: heroSubtitleColor || '#24C6F5' }}>
-              {subtitleText}
-            </p>
-          </motion.div>
-          <div className="flex flex-col relative bg-pattern-dots">
-            {displayMembers.map((member, idx) => (
-              <motion.div
-                key={member.id || idx}
-                initial={isPreview ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                onClick={() => setActiveMemberId && setActiveMemberId(member.id)}
-                className={`relative h-20 overflow-hidden cursor-pointer group border-b border-nz-border ${
-                  isPreview && activeMemberId === member.id
-                    ? 'ring-2 ring-[#9D26FF] z-20 shadow-[0_0_15px_rgba(157,38,255,0.6)]'
-                    : ''
-                }`}
-              >
-                <img 
-                  src={member.photo || getAssetPath('/images/members/placeholder.svg')} 
-                  alt={member.name}
-                  fetchpriority={idx < 2 ? "high" : "auto"}
-                  loading="eager"
-                  className={`absolute inset-0 w-full h-full object-cover z-0 ${
-                    isPreview ? 'transition-none' : 'transition-all duration-500'
-                  } ${
-                    activeMemberId === member.id 
-                      ? 'grayscale-0 opacity-100 brightness-105' 
-                      : 'grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100'
-                  }`}
-                  style={getMobileMemberStyle(member)}
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = getAssetPath('/images/members/placeholder.svg')
-                  }}
-                />
-                <div 
-                  className={`absolute inset-0 bg-nz-primary transition-opacity duration-500 z-10 ${
-                    activeMemberId === member.id ? 'opacity-0' : 'opacity-40 mix-blend-multiply group-hover:opacity-0'
-                  }`}
-                />
-                <div className="absolute inset-y-0 left-0 flex items-center z-20 px-4 pointer-events-none">
-                  <span className={`text-xs font-black tracking-widest uppercase transition-all duration-300 ${
-                    activeMemberId === member.id 
-                      ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] translate-x-1' 
-                      : 'text-white/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] group-hover:text-nz-text group-hover:translate-x-1'
-                  }`}>
-                    {member.name}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
+      {/* Attached giant metric & CTA strip */}
+      {showDesktop && !isPreview && (
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 border-y border-[var(--pub-contrast-border)] bg-[var(--pub-contrast-bg)] text-[var(--pub-contrast-fg)] divide-x divide-[var(--pub-contrast-border)]">
+          <div className="px-5 py-4 sm:py-5">
+            <div className="flex items-end gap-3">
+              <span className="font-display text-4xl md:text-5xl font-bold tracking-tighter leading-none">
+                {memberCount}
+              </span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#52525B] leading-tight pb-1">
+                ACTIVE<br />MEMBERS
+              </span>
+            </div>
+            <span className="block mt-3 h-[2px] w-8 bg-[#9333EA]/40" />
           </div>
+
+          <a href="#schedule" className="px-5 py-4 sm:py-5 group">
+            <div className="flex items-end gap-3">
+              <span className="font-display text-4xl md:text-5xl font-bold tracking-tighter leading-none">
+                {upcomingCount}
+              </span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#52525B] leading-tight pb-1 group-hover:text-[#9333EA] transition-colors">
+                UPCOMING<br />SHOWS
+              </span>
+            </div>
+            <span className="block mt-3 h-[2px] w-8 bg-[#9333EA]/40" />
+          </a>
+
+          <div className="px-5 py-4 sm:py-5">
+            <div className="flex items-end gap-3">
+              <span className="font-display text-4xl md:text-5xl font-bold tracking-tighter leading-none">
+                {chekiStat}
+              </span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#52525B] leading-tight pb-1">
+                OFFICIAL<br />CHEKI
+              </span>
+            </div>
+            <span className="block mt-3 h-[2px] w-8 bg-[#9333EA]/40" />
+          </div>
+
+          <Link
+            to="/shop"
+            className="bg-[#9333EA] hover:bg-[#7E22CE] text-white px-5 py-4 sm:py-5 flex flex-col justify-center transition-colors group"
+          >
+            <div className="flex items-end justify-between gap-3">
+              <span className="font-display text-4xl md:text-5xl font-bold tracking-tighter leading-none">
+                SHOP
+              </span>
+              <span className="font-display text-2xl font-bold pub-arrow-kinetic">→</span>
+            </div>
+            <span className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/80">
+              CHEKI &amp; MERCH
+            </span>
+          </Link>
+        </div>
+      )}
+
+      {/* Mobile Hero — Interactive Vertical Accordion Columns */}
+      {showMobile && (
+        <section className={`relative bg-[var(--pub-bg)] text-[var(--pub-fg)] flex flex-col ${isPreview ? 'w-full' : 'md:hidden pt-16'}`}>
+          <div className="px-5 py-4 bg-[var(--pub-bg)] border-b border-[var(--pub-border)] flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img
+                src={getAssetPath('/noize-logo.png')}
+                alt="NOIZE Logo"
+                className={`object-contain ${isPreview ? 'w-8 h-8' : 'w-10 h-10'}`}
+              />
+              <div>
+                {taglineText ? (
+                  <p className="text-[9px] tracking-[0.25em] font-mono font-bold uppercase text-[#9333EA]">
+                    {taglineText}
+                  </p>
+                ) : null}
+                <h1 className="font-display text-2xl font-bold tracking-[0.14em] uppercase leading-none text-[var(--pub-fg)]">
+                  {titleText}
+                </h1>
+                <p className="font-mono text-[10px] font-bold tracking-[0.3em] text-[var(--pub-muted)]">
+                  {subtitleText}
+                </p>
+              </div>
+            </div>
+            {!isPreview && (
+              <Link
+                to="/shop"
+                className="px-3 py-2 bg-[#9333EA] hover:bg-[#7E22CE] text-white font-display text-[10px] font-bold tracking-[0.14em] uppercase rounded-none transition-colors"
+              >
+                CHEKI →
+              </Link>
+            )}
+          </div>
+
+          <div className="flex flex-row w-full h-[390px] sm:h-[440px] overflow-hidden divide-x divide-[var(--pub-border)]">
+            {displayMembers.map((member, idx) => {
+              const isActive = idx === activeMobileSafe
+              return (
+                <div
+                  key={member.id || idx}
+                  onClick={() => activateMobileMember(member, idx)}
+                  className={`relative min-w-0 overflow-hidden cursor-pointer transition-all duration-500 ease-out ${
+                    isActive ? 'flex-[6]' : 'flex-1'
+                  }`}
+                >
+                  <img
+                    src={member.photo || getAssetPath('/images/members/placeholder.svg')}
+                    alt={member.name}
+                    fetchpriority={idx < 2 ? "high" : "auto"}
+                    loading="eager"
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+                      isActive ? '' : 'brightness-75'
+                    }`}
+                    style={{
+                      objectPosition: `${member.mobilePosX ?? member.posX ?? 50}% ${member.mobilePosY ?? member.posY ?? 25}%`
+                    }}
+                    onError={(e) => {
+                      e.target.onerror = null
+                      e.target.src = getAssetPath('/images/members/placeholder.svg')
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
+
+                  <span className={`absolute top-3 z-20 font-mono text-[10px] font-bold tracking-widest text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
+                    isActive ? 'left-3' : 'left-1/2 -translate-x-1/2'
+                  }`}>
+                    0{idx + 1}
+                  </span>
+
+                  {isActive ? (
+                    <span className="absolute bottom-3 left-3 right-2 z-20 font-display text-sm font-bold uppercase tracking-[0.14em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] truncate">
+                      {member.name}
+                    </span>
+                  ) : (
+                    <span className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 [writing-mode:vertical-rl] rotate-180 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 whitespace-nowrap drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                      {member.name}
+                    </span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          {!isPreview && (
+            <div className="grid grid-cols-2 border-t border-[var(--pub-border)]">
+              <a href="#schedule" className="px-4 py-3 border-r border-[var(--pub-border)] flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--pub-muted)]">LIVE SCHEDULE</span>
+                <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[var(--pub-fg)]">NEXT SHOWS →</span>
+              </a>
+              <Link to="/shop" className="px-4 py-3 bg-[#9333EA] text-white flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-white/80">OFFICIAL SHOP</span>
+                <span className="font-display text-[11px] font-bold uppercase tracking-wider">CHEKI →</span>
+              </Link>
+            </div>
+          )}
         </section>
       )}
     </>

@@ -15,6 +15,7 @@ import NewReleaseSection from '../components/home/NewReleaseSection'
 import ScheduleSection from '../components/home/ScheduleSection'
 import ShopPreviewSection from '../components/home/ShopPreviewSection'
 import FAQSection from '../components/home/FAQSection'
+import KineticMarquee from '../components/ui/KineticMarquee'
 
 // In-memory cache for instant navigation without re-loading screen
 let cachedHomeData = {
@@ -214,6 +215,8 @@ const HomePage = () => {
       
       <HeroSection 
         members={members} 
+        events={events}
+        siteConfig={siteConfig}
         heroTitle={heroTitle}
         heroSubtitle={heroSubtitle}
         heroTagline={heroTagline}
@@ -227,10 +230,6 @@ const HomePage = () => {
       
       <AboutSection aboutSettings={aboutSettings} navigate={navigate} getAssetPath={getAssetPath} />
       
-      <NewReleaseSection releaseSettings={newReleaseSettings} />
-
-      <ScheduleSection loading={loading} events={events} newsList={aboutNews} navigate={navigate} />
-      
       <ShopPreviewSection 
         merchPreview={merchPreview} 
         shopMembers={shopMembers} 
@@ -239,8 +238,18 @@ const HomePage = () => {
         navigate={navigate} 
         getAssetPath={getAssetPath} 
       />
+
+      <NewReleaseSection releaseSettings={newReleaseSettings} />
+
+      <ScheduleSection loading={loading} events={events} newsList={aboutNews} navigate={navigate} />
       
       <FAQSection faqSettings={faqSettings} faqs={faqs} openFaq={openFaq} setOpenFaq={setOpenFaq} />
+
+      <KineticMarquee
+        size="lg"
+        variant="outline"
+        items={['NOIZE PRODUCTION', 'OFFICIAL PORTAL', 'LIVE SCHEDULE', 'CHEKI & MERCH']}
+      />
 
       <Footer />
     </div>

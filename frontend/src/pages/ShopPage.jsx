@@ -3,8 +3,11 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { getAssetPath } from '../lib/pathUtils'
 import { nzToast } from '../components/ui/NzToast'
+import SectionBackdrop from '../components/ui/SectionBackdrop'
+import KineticMarquee from '../components/ui/KineticMarquee'
 import api from '../lib/api'
 import Header from '../components/Header'
+import Footer from '../components/Footer'
 import { useShopCart } from '../hooks/useShopCart'
 import { useFlyToCart } from '../context/FlyToCartContext'
 
@@ -14,7 +17,7 @@ import MerchSection from '../components/shop/MerchSection'
 import CartDrawer from '../components/shop/CartDrawer'
 import MerchDetailModal from '../components/shop/MerchDetailModal'
 import CheckoutProcess from '../components/shop/CheckoutProcess'
-import { FaShoppingCart, FaChevronRight } from 'react-icons/fa'
+import { FaShoppingCart, FaChevronRight, FaChevronDown } from 'react-icons/fa'
 
 // In-memory cache for instant navigation without re-loading screen
 let cachedShopData = {
@@ -47,6 +50,16 @@ const parseEventDate = (ev) => {
   const month = MONTH_MAP[monthKey] ?? 0
   const day = parseInt(ev.tanggal, 10) || 1
   return new Date(year, month, day).getTime()
+}
+
+// YYYY.MM.DD badge for the header event summary
+const formatEventDate = (ev) => {
+  if (!ev) return '—'
+  const pad = (n) => String(n).padStart(2, '0')
+  const year = parseInt(ev.tahun, 10) || new Date().getFullYear()
+  const month = (MONTH_MAP[String(ev.bulan || '').toLowerCase().trim()] ?? 0) + 1
+  const day = parseInt(ev.tanggal, 10) || 1
+  return `${year}.${pad(month)}.${pad(day)}`
 }
 
 const ShopPage = () => {
@@ -478,38 +491,11 @@ const ShopPage = () => {
   const isSpecialEvent = Boolean(activeEvent?.is_special || activeEvent?.type === 'special' || activeEvent?.theme_name)
   const themeColor = isSpecialEvent ? (activeEvent?.theme_color || '#FF6B9D') : '#9D26FF'
 
-  const mainPadding = step === 1 ? 'pb-28 lg:pb-36' : 'pb-8 lg:pb-16'
+  // Step 1 ends on the full-bleed GROUP CHEKI band; no bottom padding so it meets the closing marquee + Footer with no void.
+  const mainPadding = step === 1 ? 'pb-0' : 'pb-8 lg:pb-16'
 
   return (
-    <div
-      className={`min-h-screen text-nz-text transition-colors duration-500 relative bg-nz-bg ${
-        activeTab === 'merch' ? 'dark:bg-[#070B14]' : 'dark:bg-[#0D0814]'
-      }`}
-    >
-      {/* Tab-specific Backgrounds (Pure CSS, respects reduced motion) */}
-      {activeTab === 'merch' ? (
-        <div
-          className="fixed inset-0 pointer-events-none z-0"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 85% 15%, rgba(36, 198, 245, 0.12) 0%, rgba(36, 198, 245, 0.02) 45%, transparent 70%),
-              radial-gradient(circle, rgba(36, 198, 245, 0.07) 1px, transparent 1px)
-            `,
-            backgroundSize: '100% 100%, 28px 28px'
-          }}
-        />
-      ) : (
-        <div
-          className="fixed inset-0 pointer-events-none z-0"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 15% 15%, rgba(157, 38, 255, 0.14) 0%, rgba(255, 28, 227, 0.05) 45%, transparent 70%),
-              repeating-linear-gradient(135deg, transparent, transparent 38px, rgba(157, 38, 255, 0.025) 38px, rgba(157, 38, 255, 0.025) 40px)
-            `
-          }}
-        />
-      )}
-
+    <div className="min-h-screen text-[var(--pub-fg)] relative bg-[var(--pub-bg)] overflow-x-hidden">
       <Header 
         cartCount={cartHook.cart.length + cartHook.merchCart.length} 
         onCartClick={() => {
@@ -518,100 +504,167 @@ const ShopPage = () => {
         }} 
       />
       
-      <main className={`relative z-10 pt-28 sm:pt-32 ${mainPadding} max-w-6xl mx-auto px-4 sm:px-6`}>
+      <main className={`relative z-10 pt-28 sm:pt-32 ${mainPadding}`}>
         {step === 1 ? (
           <div>
-            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
-                HEADER HALAMAN: Judul Dua Warna + Switcher
-                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
-            <div className="flex flex-col items-center text-center mb-6 sm:mb-7">
-              {/* Judul besar dua warna: NOIZE putih + CHEKI ungu / MERCH cyan */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase mb-4 leading-none">
-                <span className="text-nz-text">NOIZE</span>{' '}
-                <span className={activeTab === 'merch' ? 'text-nz-cyan' : 'text-nz-primary'}>
-                  {activeTab === 'merch' ? 'MERCH' : 'CHEKI'}
-                </span>
-              </h1>
+            <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+              {/* ARCHITECTURAL HEADER — OFFICIAL STORE */}
+              <div className="relative overflow-x-clip">
+              <SectionBackdrop variant="signal-trace" />
+              <div className="relative z-10 border-b border-[var(--pub-border)] pb-7 sm:pb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+                  <div className="lg:col-span-8">
+                    <span className="font-mono text-[11px] font-bold tracking-[0.22em] text-[var(--pub-muted)] block mb-3 uppercase">
+                      03 // Cheki &amp; Merch
+                    </span>
+                    <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.04em] uppercase leading-[0.88] text-[var(--pub-fg)]">
+                      Official Store<span className="text-[#9333EA]">.</span>
+                    </h1>
+                  </div>
+                  <div className="lg:col-span-4">
+                    <div className="border border-[var(--pub-border)] px-4 py-3">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#9333EA] block mb-1">
+                        Order Notice
+                      </span>
+                      <p className="text-xs text-[var(--pub-muted)] leading-relaxed">
+                        {activeTab === 'merch'
+                          ? 'Pilih ukuran, masukkan ke keranjang, lalu selesaikan pembayaran.'
+                          : 'Pesan tiket cheki untuk sesi foto bersama member NOIZE di event terdekat.'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-              {/* 3. Switcher tab (CHEKI | MERCH) di bawah judul (tinggi ~48px) */}
-              <div className="inline-flex h-12 p-1 rounded-2xl bg-nz-surface/90 backdrop-blur-xl border border-nz-border shadow-lg">
-                <button
-                  type="button"
-                  onClick={() => handleTabChange('cheki')}
-                  className={`px-7 sm:px-9 h-full rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center ${
-                    activeTab === 'cheki'
-                      ? 'bg-nz-primary/25 text-nz-primary dark:text-white border border-[#9D26FF]/50 shadow-sm'
-                      : 'text-nz-muted hover:text-nz-text border border-transparent'
-                  }`}
-                >
-                  Cheki
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleTabChange('merch')}
-                  className={`px-7 sm:px-9 h-full rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center ${
-                    activeTab === 'merch'
-                      ? 'bg-[#24C6F5]/20 text-nz-cyan border border-[#24C6F5]/40 shadow-sm'
-                      : 'text-nz-muted hover:text-nz-text border border-transparent'
-                  }`}
-                >
-                  Merch
-                </button>
+              {/* UNIFIED SEGMENTED CONTROL BAR */}
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--pub-border)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--pub-border)] mb-8 sm:mb-10">
+                {/* Cells 1-2: tabs */}
+                <div className="lg:col-span-4 grid grid-cols-2 divide-x divide-[var(--pub-border)]">
+                  <button
+                    type="button"
+                    onClick={() => handleTabChange('cheki')}
+                    className={`px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                      activeTab === 'cheki'
+                        ? 'bg-[#9333EA] text-white'
+                        : 'text-[var(--pub-muted)] hover:text-[var(--pub-fg)]'
+                    }`}
+                  >
+                    01 Cheki
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTabChange('merch')}
+                    className={`px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                      activeTab === 'merch'
+                        ? 'bg-[#9333EA] text-white'
+                        : 'text-[var(--pub-muted)] hover:text-[var(--pub-fg)]'
+                    }`}
+                  >
+                    02 Merch
+                  </button>
+                </div>
+
+                {/* Cell 3: active event / batch summary */}
+                <div className="lg:col-span-5 px-6 py-4 flex items-center gap-4">
+                  {activeTab === 'cheki' && activeEvent ? (
+                    <>
+                      <span className="font-mono text-[10px] font-bold tracking-wider text-[var(--pub-fg)] border border-[var(--pub-border)] px-2 py-1 shrink-0">
+                        {formatEventDate(activeEvent)}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-sm font-bold text-[var(--pub-fg)] uppercase tracking-tight truncate">
+                          {activeEvent.nama || 'Event'}
+                        </span>
+                        {activeEvent.lokasi && (
+                          <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--pub-muted)] truncate">
+                            {activeEvent.lokasi}
+                          </span>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--pub-muted)]">
+                      {activeTab === 'merch' ? 'Official Merchandise Batch' : 'No Active Event'}
+                    </span>
+                  )}
+                </div>
+
+                {/* Cell 4: switch event dropdown */}
+                <div className="lg:col-span-3 flex items-center justify-center px-4 py-3">
+                  {activeTab === 'cheki' && sortedEvents.length > 0 ? (
+                    <div className="relative w-full">
+                      <select
+                        value={selectedEventId}
+                        onChange={(e) => handleSelectEvent(e.target.value)}
+                        aria-label="Switch event"
+                        className="w-full appearance-none rounded-none bg-[var(--pub-bg)] border border-[var(--pub-border)] text-[var(--pub-fg)] font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-3 pr-8 cursor-pointer hover:border-[#9333EA] transition-colors"
+                      >
+                        {sortedEvents.map(ev => (
+                          <option key={ev.id} value={ev.id} className="bg-[var(--pub-bg)] text-[var(--pub-fg)]">
+                            {ev.nama || 'Event'}
+                          </option>
+                        ))}
+                      </select>
+                      <FaChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[var(--pub-muted)] pointer-events-none" />
+                    </div>
+                  ) : (
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--pub-muted)]">
+                      Switch Event
+                    </span>
+                  )}
+                </div>
+              </div>
+              </div>
+
+              {/* MAIN CONTENT GRID (Cheki / Merch) */}
+              <div className="w-full">
+                <AnimatePresence mode="wait">
+                  {activeTab === 'merch' ? (
+                    <motion.div
+                      key="merch-tab"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <MerchSection
+                        loading={loading}
+                        merch={merch}
+                        merchCart={cartHook.merchCart}
+                        setSelectedMerch={setSelectedMerch}
+                        addToMerchCart={cartHook.addToMerchCart}
+                        onSwitchTab={handleTabChange}
+                      />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="cheki-tab"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <ChekiSection
+                        loading={loading}
+                        events={sortedEvents}
+                        selectedEventId={selectedEventId}
+                        onSelectEvent={handleSelectEvent}
+                        members={members}
+                        groupMember={groupMember}
+                        config={config}
+                        cart={cartHook.cart}
+                        addToCart={cartHook.addToCart}
+                        updateQuantity={cartHook.updateQuantity}
+                        getMemberImage={getMemberImage}
+                        getAssetPath={getAssetPath}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
 
-            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
-                MAIN CONTENT GRID (Cheki / Merch)
-                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
-            <div className="w-full">
-              <AnimatePresence mode="wait">
-                {activeTab === 'merch' ? (
-                  <motion.div
-                    key="merch-tab"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <MerchSection
-                      loading={loading}
-                      merch={merch}
-                      merchCart={cartHook.merchCart}
-                      setSelectedMerch={setSelectedMerch}
-                      addToMerchCart={cartHook.addToMerchCart}
-                      onSwitchTab={handleTabChange}
-                    />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="cheki-tab"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <ChekiSection
-                      loading={loading}
-                      events={sortedEvents}
-                      selectedEventId={selectedEventId}
-                      onSelectEvent={handleSelectEvent}
-                      members={members}
-                      groupMember={groupMember}
-                      config={config}
-                      cart={cartHook.cart}
-                      addToCart={cartHook.addToCart}
-                      updateQuantity={cartHook.updateQuantity}
-                      getMemberImage={getMemberImage}
-                      getAssetPath={getAssetPath}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
-                FLOATING BOTTOM CART BAR (Tengah Bawah Layar, Jelas & Berisi)
-                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+            {/* FLOATING BOTTOM CART BAR */}
             <AnimatePresence>
               {(cartHook.cart.length > 0 || cartHook.merchCart.length > 0) && (
                 <>
@@ -624,17 +677,17 @@ const ShopPage = () => {
                   >
                     <div
                       onClick={() => setIsCartDrawerOpen(prev => !prev)}
-                      className="pointer-events-auto w-full max-w-lg p-3.5 rounded-2xl bg-nz-surface border border-[#9D26FF]/40 text-nz-text shadow-xl dark:shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3 hover:border-[#9D26FF] transition-all cursor-pointer ring-1 ring-nz-border"
+                      className="pointer-events-auto w-full max-w-lg p-3 rounded-none bg-[var(--pub-bg)] border border-[var(--pub-border)] text-[var(--pub-fg)] shadow-2xl flex items-center justify-between gap-3 hover:border-[#9333EA] transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-nz-primary flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(157,38,255,0.5)] shrink-0">
+                        <div className="w-10 h-10 rounded-none bg-[#9333EA] flex items-center justify-center text-white text-sm shrink-0">
                           <FaShoppingCart />
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[13px] text-nz-text/80 font-bold block leading-tight truncate">
-                            {cartHook.cart.length + cartHook.merchCart.length} Item di Keranjang
+                          <span className="text-[11px] text-[var(--pub-muted)] font-mono uppercase tracking-wider block leading-tight truncate">
+                            {cartHook.cart.length + cartHook.merchCart.length} item di keranjang
                           </span>
-                          <span className="text-base font-black text-nz-text block leading-tight mt-0.5">
+                          <span className="text-base font-bold text-[var(--pub-fg)] block leading-tight mt-0.5 font-mono">
                             IDR {(cartHook.totalHarga + cartHook.totalMerchHarga).toLocaleString('id-ID')}
                           </span>
                         </div>
@@ -646,41 +699,39 @@ const ShopPage = () => {
                           e.stopPropagation()
                           setIsCartDrawerOpen(prev => !prev)
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-nz-primary hover:bg-nz-primary-hover text-white text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shrink-0 cursor-pointer"
+                        className="pub-wipe-btn px-4 py-2.5 rounded-none bg-[#09090B] text-white text-xs font-bold uppercase tracking-[0.14em] flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         <span>Lihat Keranjang</span>
-                        <FaChevronRight className="text-[10px]" />
+                        <FaChevronRight className="text-[10px] pub-arrow-kinetic" />
                       </button>
                     </div>
                   </motion.div>
 
-                  {/* Mobile: Compact Mini Pill di Pojok Kanan Bawah */}
+                  {/* Mobile: Compact Mini Bar di Pojok Kanan Bawah */}
                   <motion.button
                     type="button"
                     initial={{ scale: 0.85, opacity: 0, y: 16 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.85, opacity: 0, y: 16 }}
                     onClick={() => setIsCartDrawerOpen(prev => !prev)}
-                    className="lg:hidden fixed bottom-24 right-4 z-40 flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full bg-nz-surface border border-[#9D26FF]/50 text-nz-text shadow-xl dark:shadow-[0_10px_28px_rgba(0,0,0,0.75)] active:scale-95 transition-transform"
+                    className="lg:hidden fixed bottom-24 right-4 z-40 flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-none bg-[var(--pub-bg)] border border-[var(--pub-border)] text-[var(--pub-fg)] shadow-2xl active:scale-95 transition-transform"
                   >
-                    <span className="relative w-8 h-8 rounded-full bg-nz-primary flex items-center justify-center text-white text-xs shrink-0">
+                    <span className="relative w-8 h-8 rounded-none bg-[#9333EA] flex items-center justify-center text-white text-xs shrink-0">
                       <FaShoppingCart />
-                      <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[10px] font-black flex items-center justify-center">
+                      <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-none bg-[#F4F4F5] text-[#09090B] text-[10px] font-black flex items-center justify-center">
                         {cartHook.cart.length + cartHook.merchCart.length}
                       </span>
                     </span>
-                    <span className="text-xs font-black tracking-tight">
+                    <span className="text-xs font-bold tracking-tight font-mono">
                       IDR {(cartHook.totalHarga + cartHook.totalMerchHarga).toLocaleString('id-ID')}
                     </span>
-                    <FaChevronRight className="text-[10px] text-nz-primary" />
+                    <FaChevronRight className="text-[10px] text-[#9333EA]" />
                   </motion.button>
                 </>
               )}
             </AnimatePresence>
 
-            {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─
-                SLIDE-OVER CART DRAWER
-                â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€─ */}
+            {/* SLIDE-OVER CART DRAWER */}
             <CartDrawer
               isOpen={isCartDrawerOpen}
               onClose={() => setIsCartDrawerOpen(false)}
@@ -722,6 +773,14 @@ const ShopPage = () => {
           />
         )}
       </main>
+
+      <KineticMarquee
+        size="lg"
+        variant="purple"
+        items={['OFFICIAL STORE', 'CHEKI & MERCH', 'LIMITED DROP', 'SECURE CHECKOUT']}
+      />
+
+      <Footer />
 
       <MerchDetailModal 
         selectedMerch={selectedMerch} setSelectedMerch={setSelectedMerch} activeSlide={activeSlide} setActiveSlide={setActiveSlide} 

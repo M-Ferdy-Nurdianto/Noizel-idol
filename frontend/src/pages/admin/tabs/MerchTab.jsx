@@ -1,6 +1,7 @@
 ﻿import React from 'react'
 import { FaPlus, FaEdit, FaTrash, FaTimes, FaCloudUploadAlt, FaImage, FaBox, FaSave, FaArrowLeft, FaBoxes, FaCopy, FaTshirt, FaSpinner } from 'react-icons/fa'
 import CustomSelect from '../components/CustomSelect'
+import ImageCropModal from '../../../components/admin/ImageCropModal'
 
 const MerchTab = ({
   merch,
@@ -40,6 +41,21 @@ const MerchTab = ({
   handleDeleteMerch
 }) => {
   const [dragTarget, setDragTarget] = React.useState(null)
+
+  // SHARED CLIENT-SIDE IMAGE CROP MODAL (queues multi-file picks one by one)
+  const [cropRequest, setCropRequest] = React.useState(null)
+
+  const startCropQueue = (files, { aspect, ratioLabel, title, handler }) => {
+    const list = Array.from(files || []).filter(Boolean)
+    if (list.length === 0) return
+    setCropRequest({ queue: list, index: 0, aspect, ratioLabel, title, handler })
+  }
+
+  const openCropQueue = (e, opts) => {
+    const files = Array.from(e.target.files || [])
+    e.target.value = ''
+    startCropQueue(files, opts)
+  }
 
   const filteredMerch = selectedMerchBatchFilter === 'all'
     ? merch
@@ -544,7 +560,7 @@ const MerchTab = ({
                       e.stopPropagation();
                       setDragTarget(null);
                       const f = e.dataTransfer?.files?.[0];
-                      if (f) handleMerchImageChange(f);
+                      if (f) startCropQueue([f], { aspect: 4 / 5, ratioLabel: '4:5', title: 'Crop Foto Produk', handler: handleMerchImageChange });
                     }}
                     className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all min-h-[170px] flex flex-col items-center justify-center gap-2 ${
                       dragTarget === 'merchMain'
@@ -567,7 +583,7 @@ const MerchTab = ({
                       </>
                     )}
                   </div>
-                  <input ref={merchFileInputRef} type="file" accept="image/*" onChange={handleMerchImageChange} className="hidden" />
+                  <input ref={merchFileInputRef} type="file" accept="image/*" onChange={(e) => openCropQueue(e, { aspect: 4 / 5, ratioLabel: '4:5', title: 'Crop Foto Produk', handler: handleMerchImageChange })} className="hidden" />
                   {merchImagePreview && (
                     <button
                       type="button"
@@ -594,7 +610,7 @@ const MerchTab = ({
                     e.stopPropagation();
                     setDragTarget(null);
                     const files = Array.from(e.dataTransfer?.files || []);
-                    if (files.length > 0) handleExtraImagesChange(files);
+                    if (files.length > 0) startCropQueue(files, { aspect: 4 / 5, ratioLabel: '4:5', title: 'Crop Foto Produk', handler: (cf) => handleExtraImagesChange([cf]) });
                   }}
                 >
                   <div className="flex items-center justify-between mb-1.5">
@@ -640,7 +656,7 @@ const MerchTab = ({
                     type="file"
                     accept="image/*"
                     multiple
-                    onChange={handleExtraImagesChange}
+                    onChange={(e) => openCropQueue(e, { aspect: 4 / 5, ratioLabel: '4:5', title: 'Crop Foto Produk', handler: (cf) => handleExtraImagesChange([cf]) })}
                     className="hidden"
                   />
                   <p className="text-[10px] text-nz-muted italic">
@@ -743,6 +759,26 @@ const MerchTab = ({
           </form>
         </div>
       )}
+
+      <ImageCropModal
+        isOpen={!!cropRequest}
+        file={cropRequest?.queue?.[cropRequest.index]}
+        aspect={cropRequest?.aspect}
+        ratioLabel={cropRequest?.ratioLabel}
+        title={cropRequest?.title}
+        onCancel={() => setCropRequest(null)}
+        onConfirm={async (croppedFile) => {
+          const req = cropRequest
+          if (!req) return
+          if (req.handler) await req.handler(croppedFile)
+          const nextIndex = req.index + 1
+          if (nextIndex < req.queue.length) {
+            setCropRequest({ ...req, index: nextIndex })
+          } else {
+            setCropRequest(null)
+          }
+        }}
+      />
     </div>
   )
 }

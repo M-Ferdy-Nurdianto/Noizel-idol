@@ -4,6 +4,7 @@ import { showToast } from '../../../lib/toast'
 import Swal from 'sweetalert2'
 import HeroSection from '../../../components/home/HeroSection'
 import { getAssetPath } from '../../../lib/pathUtils'
+import ImageCropModal from '../../../components/admin/ImageCropModal'
 import {
   FaSave,
   FaUndo,
@@ -66,6 +67,20 @@ const HeroTab = ({ embedded = false }) => {
 
   const previewContainerRef = useRef(null)
   const [previewScale, setPreviewScale] = useState(1)
+
+  // SHARED CLIENT-SIDE IMAGE CROP MODAL
+  const [cropRequest, setCropRequest] = useState(null)
+
+  const startCrop = (file, { aspect, ratioLabel, title, handler }) => {
+    if (!file) return
+    setCropRequest({ file, aspect, ratioLabel, title, handler })
+  }
+
+  const openCropper = (e, opts) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    startCrop(file, opts)
+  }
 
   // Horizontal Tab Scroll Controls
   const memberTabsScrollRef = useRef(null)
@@ -737,7 +752,7 @@ const HeroTab = ({ embedded = false }) => {
                     e.stopPropagation();
                     setIsDraggingHero(false);
                     const f = e.dataTransfer?.files?.[0];
-                    if (f && currentMember) handleImageUpload(currentMember.id, f);
+                    if (f && currentMember) startCrop(f, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Hero', handler: (cf) => handleImageUpload(currentMember.id, cf) });
                   }}
                   className={`flex flex-col sm:flex-row items-center gap-4 bg-nz-surface border-2 p-4 rounded-xl transition-all ${
                     isDraggingHero
@@ -781,7 +796,7 @@ const HeroTab = ({ embedded = false }) => {
                           type="file"
                           accept="image/*"
                           className="hidden"
-                          onChange={(e) => handleImageUpload(currentMember.id, e.target.files[0])}
+                          onChange={(e) => openCropper(e, { aspect: 3 / 4, ratioLabel: '3:4', title: 'Crop Foto Hero', handler: (cf) => handleImageUpload(currentMember.id, cf) })}
                           disabled={uploadingMemberId === currentMember.id}
                         />
                       </label>
@@ -1126,6 +1141,20 @@ const HeroTab = ({ embedded = false }) => {
           </div>
         </div>
       )}
+
+      <ImageCropModal
+        isOpen={!!cropRequest}
+        file={cropRequest?.file}
+        aspect={cropRequest?.aspect}
+        ratioLabel={cropRequest?.ratioLabel}
+        title={cropRequest?.title}
+        onCancel={() => setCropRequest(null)}
+        onConfirm={async (croppedFile) => {
+          const handler = cropRequest?.handler
+          setCropRequest(null)
+          if (handler) await handler(croppedFile)
+        }}
+      />
     </div>
   )
 }

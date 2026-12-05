@@ -1,18 +1,25 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera, FaStar, FaNewspaper } from 'react-icons/fa'
+import { FaMapMarkerAlt, FaClock, FaArrowRight, FaCalendarAlt, FaTimes, FaCamera } from 'react-icons/fa'
 import { getAssetPath } from '../../lib/pathUtils'
 import { formatMemberName } from '../../lib/memberUtils'
-import { DEFAULT_NEWS, getNewsBadgeClass } from '../../lib/newsDefaults'
+import { DEFAULT_NEWS, parseNewsDateParts } from '../../lib/newsDefaults'
+import SectionBackdrop from '../ui/SectionBackdrop'
 
 const ScheduleSection = ({ loading = false, events = [], newsList = null, navigate }) => {
-  const [selectedNews, setSelectedNews] = useState(null)
-  const displayNews = Array.isArray(newsList) ? newsList.slice(0, 4) : DEFAULT_NEWS
+  const [showFullSchedule, setShowFullSchedule] = useState(false)
+  const displayNews = (Array.isArray(newsList) ? newsList : DEFAULT_NEWS).slice(0, 3)
+
+  // Order cheki for a specific show, landing on the shop cheki tab.
+  const goToShop = (eventId) => {
+    const query = eventId ? `?tab=cheki&event=${encodeURIComponent(eventId)}` : '?tab=cheki'
+    navigate(`/shop${query}`)
+  }
 
   const currentYear = new Date().getFullYear()
-  const monthMap = { 
-    'Januari': 0, 'Februari': 1, 'Maret': 2, 'April': 3, 'Mei': 4, 'Juni': 5, 
-    'Juli': 6, 'Agustus': 7, 'September': 8, 'Oktober': 9, 'November': 10, 'Desember': 11 
+  const monthMap = {
+    'Januari': 0, 'Februari': 1, 'Maret': 2, 'April': 3, 'Mei': 4, 'Juni': 5,
+    'Juli': 6, 'Agustus': 7, 'September': 8, 'Oktober': 9, 'November': 10, 'Desember': 11
   }
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -33,136 +40,59 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
     })
     .slice(0, 3)
 
+  const formatEventDate = (event) => {
+    const mIdx = monthMap[event.bulan] !== undefined ? monthMap[event.bulan] : 0
+    const year = event.tahun || currentYear
+    const day = String(event.tanggal || 1).padStart(2, '0')
+    const month = String(mIdx + 1).padStart(2, '0')
+    return `${year}.${month}.${day}`
+  }
+
   return (
-    <section className="py-16 md:py-24 bg-pattern-lines-a text-nz-text relative overflow-hidden border-t border-nz-border">
-      <div className="container mx-auto max-w-7xl px-4 relative z-10">
+    <section id="schedule" className="py-20 md:py-28 bg-[var(--pub-bg)] text-[var(--pub-fg)] relative overflow-x-clip border-t border-[var(--pub-border)]">
+      <SectionBackdrop variant="waveform" />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden xl:block absolute right-2 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] pub-text-stroke opacity-20 font-display text-4xl font-bold uppercase tracking-[0.2em]"
+      >
+        STAGE CALENDAR // LIVE
+      </span>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
 
-        {/* 1. LATEST NEWS SECTION (4 Kotak 1x4) */}
+        {/* NEXT SHOWS — primary live-stage spotlight */}
         <div>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-[var(--pub-border)] pb-6">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
-                LATEST <span className="text-nz-primary">NEWS</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg">
-                Informasi resmi, rilisan karya musik, dan kabar terbaru seputar NOIZE.
-              </p>
-            </div>
-
-            {displayNews.length > 0 && (
-              <button 
-                onClick={() => setSelectedNews(displayNews[0])}
-                className="text-xs font-bold text-nz-muted hover:text-nz-text flex items-center gap-2 px-4 py-2.5 rounded-xl border border-nz-border hover:border-[#9D26FF] bg-nz-surface transition-all"
-              >
-                <span>Semua Berita</span>
-                <FaArrowRight size={10} />
-              </button>
-            )}
-          </div>
-
-          {/* 4 Kotak Berjejer 1x4 atau Empty State */}
-          {displayNews.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-              {displayNews.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                onClick={() => setSelectedNews(item)}
-                className="group bg-nz-surface rounded-2xl border border-nz-border hover:border-[#9D26FF] transition-all duration-300 overflow-hidden flex flex-col cursor-pointer shadow-sm hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
-              >
-                {/* Thumbnail Image */}
-                <div className="relative h-44 w-full overflow-hidden bg-nz-bg shrink-0">
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      e.target.onerror = null
-                      e.target.src = getAssetPath('/noize-logo.png')
-                      e.target.className = "w-full h-full object-contain p-6 opacity-60"
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
-                  
-                  {/* Category Badge */}
-                  <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${item.badgeBg || getNewsBadgeClass(item.category)}`}>
-                    {item.category}
-                  </span>
-                </div>
-
-                {/* Card Info */}
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[11px] font-mono font-bold text-nz-muted uppercase tracking-widest block mb-1.5">
-                      {item.date}
-                    </span>
-                    <h3 className="text-sm font-bold text-nz-text group-hover:text-nz-primary transition-colors leading-snug line-clamp-2 mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-nz-muted line-clamp-2 leading-relaxed font-normal">
-                      {item.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 mt-3 border-t border-nz-border/60 flex items-center justify-between text-xs font-bold text-nz-muted group-hover:text-nz-primary transition-colors">
-                    <span>Baca Detail</span>
-                    <FaArrowRight size={10} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </motion.div>
-              ))}
-            </div>
-          ) : (
-            <div className="p-5 rounded-xl bg-nz-surface border border-nz-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-nz-hover flex items-center justify-center text-nz-primary shrink-0">
-                  <FaNewspaper size={15} />
-                </div>
-                <div>
-                  <p className="text-xs sm:text-sm font-bold text-nz-text">Belum Ada Berita Terbaru</p>
-                  <p className="text-[11px] text-nz-muted">Informasi resmi, rilisan musik, dan kabar terbaru seputar NOIZE akan segera hadir di sini.</p>
-                </div>
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[var(--pub-muted)] block mb-2 uppercase">
+                01 // STAGE CALENDAR
+              </span>
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none select-none hidden lg:block absolute left-2 -top-2 pub-text-stroke opacity-[0.07] font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] uppercase leading-[0.95] whitespace-nowrap"
+                >
+                  NEXT SHOWS.
+                </span>
+                <h2 className="relative font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--pub-fg)] tracking-[-0.03em] uppercase leading-[0.95]">
+                  NEXT SHOWS.
+                </h2>
               </div>
             </div>
-          )}
-        </div>
 
-        {/* 2. UPCOMING EVENTS (Desain Simple & Rapi) */}
-        <div className="mt-14 sm:mt-18 pt-10 border-t border-nz-border">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-3">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-black text-nz-text tracking-tight uppercase">
-                UPCOMING <span className="text-nz-primary">EVENTS</span>
-              </h3>
-              <p className="text-xs text-nz-muted mt-0.5">
-                Jadwal penampilan live dan panggung NOIZE berikutnya.
-              </p>
-            </div>
-
-            <button 
-              onClick={() => navigate('/schedule')}
-              className="text-xs font-bold text-nz-muted hover:text-nz-text flex items-center gap-2 px-4 py-2 rounded-xl border border-nz-border hover:border-[#9D26FF] bg-nz-surface transition-all"
+            <button
+              onClick={() => setShowFullSchedule(true)}
+              className="group inline-flex items-center gap-3 px-5 py-3 rounded-none border border-[var(--pub-border)] hover:border-[#9333EA] hover:bg-[#9333EA] text-[var(--pub-fg)] hover:text-white font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
             >
-              <span>Lihat Kalender Lengkap</span>
-              <FaArrowRight size={10} />
+              <span>FULL SCHEDULE</span>
+              <FaArrowRight size={10} className="pub-arrow-kinetic" />
             </button>
           </div>
 
           {upcomingList.length > 0 ? (
-            <div className="flex flex-col gap-3 sm:gap-3.5">
-              {upcomingList.map((event) => {
+            <div className="border-t border-[var(--pub-border)]">
+              {upcomingList.map((event, index) => {
                 const isSpecial = Boolean(event.is_special || event.type === 'special' || event.theme_name)
-                const themeColor = event.theme_color || '#9D26FF'
-                const isCurrentYear = !event.tahun || event.tahun === currentYear
-                const hasInfo = Boolean(
-                  (event.lokasi && event.lokasi.trim()) || 
-                  (event.event_time && event.event_time.trim()) || 
-                  (event.cheki_time && event.cheki_time.trim())
-                )
-
+                const inverted = index === 0
                 const lineupList = (event.event_lineup || [])
                   .map(el => {
                     const m = el.members || el
@@ -170,124 +100,74 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                       id: m.id || el.member_id,
                       name: formatMemberName(m.nama_panggung || m.name || ''),
                       image: m.image_url || null,
-                      color: m.color || '#9D26FF'
+                      color: m.color || '#9333EA'
                     }
                   })
                   .filter(m => m.name)
 
                 return (
-                  <div 
+                  <div
                     key={event.id}
-                    onClick={() => navigate('/schedule')}
-                    className={`group relative p-3.5 sm:p-4 rounded-2xl bg-nz-surface border transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 sm:gap-5 shadow-sm hover:-translate-y-0.5 ${
-                      isSpecial 
-                        ? 'border-opacity-60 hover:shadow-lg' 
-                        : 'border-nz-border hover:border-[#9D26FF]/60 hover:shadow-[0_8px_25px_rgba(157,38,255,0.12)]'
+                    onClick={() => goToShop(event.id)}
+                    className={`group grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-6 px-4 sm:px-6 py-6 cursor-pointer transition-colors border-b border-[var(--pub-border)] ${
+                      inverted
+                        ? 'bg-[var(--pub-fg)] text-[var(--pub-bg)]'
+                        : 'bg-[var(--pub-bg)] text-[var(--pub-fg)] hover:bg-[var(--pub-surface)]'
                     }`}
-                    style={isSpecial ? {
-                      borderColor: `${themeColor}60`,
-                      boxShadow: `0 4px 20px -2px ${themeColor}15`
-                    } : {}}
-                    onMouseEnter={(e) => {
-                      if (isSpecial) {
-                        e.currentTarget.style.borderColor = themeColor
-                        e.currentTarget.style.boxShadow = `0 8px 30px -4px ${themeColor}35`
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (isSpecial) {
-                        e.currentTarget.style.borderColor = `${themeColor}60`
-                        e.currentTarget.style.boxShadow = `0 4px 20px -2px ${themeColor}15`
-                      }
-                    }}
                   >
-                    {/* 1. Kiri: Blok Tanggal */}
-                    <div 
-                      className="w-12 sm:w-16 h-12 sm:h-16 min-w-[48px] sm:min-w-[64px] rounded-xl border flex flex-col items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
-                      style={{
-                        backgroundColor: isSpecial ? `${themeColor}15` : '#181625',
-                        borderColor: isSpecial ? `${themeColor}40` : '#272438'
-                      }}
-                    >
-                      <span className="text-lg sm:text-2xl font-black text-nz-text leading-none font-mono">
-                        {event.tanggal}
+                    {/* Date */}
+                    <div className="md:col-span-2 flex items-center md:block gap-3">
+                      <span className={`font-mono text-lg sm:text-xl font-bold tracking-tight ${inverted ? 'text-[var(--pub-bg)]' : 'text-[var(--pub-fg)]'}`}>
+                        {formatEventDate(event)}
                       </span>
-                      <span 
-                        className="text-[9px] sm:text-[11px] font-extrabold uppercase mt-1 leading-none tracking-wider font-mono"
-                        style={{ color: isSpecial ? themeColor : '#9D26FF' }}
-                      >
-                        {String(event.bulan || '').slice(0, 3)}
-                      </span>
-                      {!isCurrentYear && (
-                        <span className="text-[8px] sm:text-[9px] font-bold text-nz-muted mt-0.5 leading-none font-mono">
-                          {event.tahun}
+                      {isSpecial && (
+                        <span className="mt-1 inline-block px-2 py-0.5 border border-[#9333EA] text-[#9333EA] text-[9px] font-mono font-bold uppercase tracking-wider">
+                          {event.theme_name || 'SPECIAL'}
                         </span>
                       )}
                     </div>
 
-                    {/* 2. Tengah: Info, Meta, dan Lineup */}
-                    <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-6">
-                      {/* Sub-kiri: Nama & Meta Info */}
-                      <div className="space-y-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap min-w-0">
-                          <h4 className="font-bold text-sm sm:text-base md:text-lg text-nz-text group-hover:text-nz-text transition-colors truncate">
-                            {event.nama}
-                          </h4>
-                          {isSpecial && (
-                            <span 
-                              className="px-2 py-0.5 rounded text-[8px] sm:text-[9px] font-bold uppercase tracking-wider font-mono shrink-0"
-                              style={{ 
-                                backgroundColor: `${themeColor}15`,
-                                borderColor: `${themeColor}40`,
-                                color: themeColor,
-                                border: `1px solid ${themeColor}40`
-                              }}
-                            >
-                              {event.theme_name || 'Spesial'}
-                            </span>
-                          )}
-                        </div>
-
-                        {hasInfo && (
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-nz-muted">
-                            {event.lokasi && (
-                              <span className="flex items-center gap-1.5 min-w-0">
-                                <FaMapMarkerAlt size={10} className="text-nz-muted shrink-0" />
-                                <span className="truncate">{event.lokasi}</span>
-                              </span>
-                            )}
-                            {event.event_time && (
-                              <span className="flex items-center gap-1.5 shrink-0">
-                                <FaClock size={10} className="text-nz-muted shrink-0" />
-                                <span>{event.event_time}</span>
-                              </span>
-                            )}
-                            {event.cheki_time && (
-                              <span className="flex items-center gap-1.5 shrink-0">
-                                <FaCamera size={10} className="text-nz-primary shrink-0" />
-                                <span className="text-nz-text/80 font-medium">Cheki: {event.cheki_time}</span>
-                              </span>
-                            )}
-                          </div>
+                    {/* Name + meta */}
+                    <div className="md:col-span-5 min-w-0">
+                      <h3 className={`font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] truncate ${inverted ? 'text-[var(--pub-bg)]' : 'text-[var(--pub-fg)] group-hover:text-[#9333EA]'} transition-colors`}>
+                        {event.nama}
+                      </h3>
+                      <div className={`mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs ${inverted ? 'text-[var(--pub-bg)] opacity-60' : 'text-[var(--pub-muted)]'}`}>
+                        {event.lokasi && (
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <FaMapMarkerAlt size={10} className="shrink-0" />
+                            <span className="truncate">{event.lokasi}</span>
+                          </span>
+                        )}
+                        {event.event_time && (
+                          <span className="flex items-center gap-1.5 shrink-0">
+                            <FaClock size={10} className="shrink-0" />
+                            <span>{event.event_time}</span>
+                          </span>
+                        )}
+                        {event.cheki_time && (
+                          <span className="flex items-center gap-1.5 shrink-0">
+                            <FaCamera size={10} className="shrink-0" />
+                            <span>CHEKI {event.cheki_time}</span>
+                          </span>
                         )}
                       </div>
+                    </div>
 
-                      {/* Sub-kanan: Lineup Member */}
-                      {lineupList.length > 0 && (
-                        <div className="flex items-center gap-2.5 shrink-0 pt-1.5 md:pt-0 border-t border-nz-border/60 md:border-t-0">
-                          <span className="text-[10px] font-bold text-nz-muted uppercase tracking-wider hidden lg:inline">
-                            LINEUP:
-                          </span>
-                          <div className="flex items-center gap-1.5 shrink-0">
+                    {/* Lineup */}
+                    <div className="md:col-span-2 flex items-center gap-2 min-w-0">
+                      {lineupList.length > 0 ? (
+                        <>
+                          <div className="flex items-center gap-1 shrink-0">
                             {lineupList.map(member => (
-                              <div 
+                              <div
                                 key={member.id}
-                                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-nz-border bg-nz-surface shrink-0 shadow-sm"
+                                className={`w-6 h-6 overflow-hidden border ${inverted ? 'border-black/20' : 'border-[var(--pub-border)]'} shrink-0`}
                                 title={member.name}
                               >
                                 {member.image ? (
-                                  <img 
-                                    src={getAssetPath(member.image)} 
+                                  <img
+                                    src={getAssetPath(member.image)}
                                     alt={member.name}
                                     className="w-full h-full object-cover object-top"
                                     onError={(e) => {
@@ -297,11 +177,11 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                                     }}
                                   />
                                 ) : null}
-                                <div 
-                                  className="w-full h-full items-center justify-center text-[8px] sm:text-[9px] font-black text-nz-text shrink-0"
-                                  style={{ 
-                                    backgroundColor: member.color || '#9D26FF',
-                                    display: member.image ? 'none' : 'flex' 
+                                <div
+                                  className="w-full h-full items-center justify-center text-[8px] font-bold text-white shrink-0"
+                                  style={{
+                                    backgroundColor: member.color || '#9333EA',
+                                    display: member.image ? 'none' : 'flex'
                                   }}
                                 >
                                   {member.name.charAt(0).toUpperCase()}
@@ -309,99 +189,246 @@ const ScheduleSection = ({ loading = false, events = [], newsList = null, naviga
                               </div>
                             ))}
                           </div>
-                          <span className="text-xs text-nz-text/80 font-medium truncate max-w-[180px] sm:max-w-xs">
+                          <span className={`text-xs truncate ${inverted ? 'text-[var(--pub-bg)] opacity-60' : 'text-[var(--pub-muted)]'}`}>
                             {lineupList.map(m => m.name).join(' · ')}
                           </span>
-                        </div>
+                        </>
+                      ) : (
+                        <span className={`font-mono text-[10px] uppercase tracking-wider ${inverted ? 'text-[var(--pub-bg)] opacity-50' : 'text-[var(--pub-muted)]'}`}>
+                          LINEUP TBA
+                        </span>
                       )}
                     </div>
 
-                    {/* 3. Kanan: Tombol Aksi */}
-                    <div 
-                      className="px-3 sm:px-4 py-2 rounded-xl bg-nz-hover/60 border border-nz-border group-hover:border-[#9D26FF] group-hover:bg-nz-primary text-xs font-bold text-nz-text/80 group-hover:text-nz-text transition-all shrink-0 flex items-center gap-2"
-                    >
-                      <span className="hidden sm:inline">Jadwal</span>
-                      <FaArrowRight size={10} className="group-hover:translate-x-0.5 transition-transform" />
+                    {/* CTA */}
+                    <div className="md:col-span-3 flex md:justify-end">
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); goToShop(event.id) }}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-[#9333EA] hover:bg-[#7E22CE] text-white font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                      >
+                        <span>ORDER CHEKI</span>
+                        <FaArrowRight size={10} className="pub-arrow-kinetic" />
+                      </button>
                     </div>
                   </div>
                 )
               })}
             </div>
-          ) : (
-            <div className="p-5 rounded-xl bg-nz-surface border border-nz-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-nz-hover flex items-center justify-center text-nz-primary shrink-0">
-                  <FaCalendarAlt size={15} />
+          ) : loading ? (
+            <div aria-hidden="true" className="border-t border-[var(--pub-border)]">
+              {[0, 1, 2].map((row) => (
+                <div
+                  key={row}
+                  className="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-6 px-4 sm:px-6 py-6 border-b border-[var(--pub-border)]"
+                >
+                  <div className="pub-skel md:col-span-2 w-28 h-5" />
+                  <div className="md:col-span-5 space-y-2">
+                    <div className="pub-skel w-2/3 h-6" />
+                    <div className="pub-skel w-1/2 h-3" />
+                  </div>
+                  <div className="pub-skel md:col-span-2 w-24 h-5" />
+                  <div className="md:col-span-3 flex md:justify-end">
+                    <div className="pub-skel w-32 h-10" />
+                  </div>
                 </div>
+              ))}
+            </div>
+          ) : (
+            <div className="border-b border-[var(--pub-border)] py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <FaCalendarAlt className="text-[var(--pub-muted)] shrink-0" size={16} />
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-nz-text">Belum Ada Jadwal Event Mendatang</p>
-                  <p className="text-[11px] text-nz-muted">Jadwal panggung berikutnya akan diumumkan melalui News & Media sosial.</p>
+                  <p className="text-sm font-bold text-[var(--pub-fg)]">Belum Ada Jadwal Event Mendatang</p>
+                  <p className="text-xs text-[var(--pub-muted)]">Jadwal panggung berikutnya akan diumumkan melalui News &amp; media sosial.</p>
                 </div>
               </div>
-              <button 
-                onClick={() => navigate('/schedule')}
-                className="px-4 py-2 rounded-lg bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text transition-all shrink-0"
+              <button
+                onClick={() => goToShop()}
+                className="self-start sm:self-auto px-5 py-3 rounded-none border border-[var(--pub-border)] hover:border-[#9333EA] hover:bg-[#9333EA] text-[var(--pub-fg)] hover:text-white font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors shrink-0"
               >
-                Lihat Riwayat Jadwal
+                ORDER CHEKI
               </button>
+            </div>
+          )}
+        </div>
+
+        {/* LATEST NEWS — secondary editorial rows */}
+        <div className="border-t border-[var(--pub-border)] pt-16 mt-16">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-[var(--pub-border)] pb-6">
+            <div>
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[var(--pub-muted)] block mb-2 uppercase">
+                02 // NEWSROOM
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--pub-fg)] tracking-[-0.03em] uppercase leading-[0.95]">
+                LATEST NEWS.
+              </h2>
+            </div>
+
+            <button
+              onClick={() => navigate('/story#news')}
+              className="group inline-flex items-center gap-3 px-5 py-3 rounded-none border border-[var(--pub-border)] hover:border-[#9333EA] hover:bg-[#9333EA] text-[var(--pub-fg)] hover:text-white font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
+            >
+              <span>ALL NEWS</span>
+              <FaArrowRight size={10} className="pub-arrow-kinetic" />
+            </button>
+          </div>
+
+          {displayNews.length === 0 ? (
+            <div className="border-y border-[var(--pub-border)] py-8 text-sm font-mono text-[var(--pub-muted)]">
+              Belum ada berita terbaru. Pengumuman resmi NOIZE akan tampil di sini.
+            </div>
+          ) : (
+            <div className="border-x border-[var(--pub-border)] bg-[var(--pub-bg)]/95">
+              {displayNews.map((item, idx) => {
+                const itemId = item.id ?? idx
+                const issueNo = String(idx + 1).padStart(2, '0')
+                const dateParts = parseNewsDateParts(item.date || item.published_at || item.created_at || item.tanggal)
+                const category = (item.category || item.tag || 'NOTICE').toUpperCase()
+                const rawImage = item.image_url || item.image || item.thumbnail || item.cover_url || ''
+                const imageUrl = rawImage ? getAssetPath(rawImage) : ''
+                const bodyText = item.content || item.description || item.body || item.summary || ''
+                const externalUrl = item.link || item.url || item.external_url || ''
+
+                return (
+                  <article
+                    key={itemId}
+                    className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--pub-border)] lg:divide-x lg:divide-[var(--pub-border)]"
+                  >
+                    {/* COL 1 — press calendar stamp: issue no. + giant MM.DD + YYYY / DAY + category */}
+                    <div className="lg:col-span-2 p-5 sm:p-6 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-4 border-b lg:border-b-0 border-[var(--pub-border)]">
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--pub-muted)] mb-2">
+                          NO. {issueNo}
+                        </p>
+                        <div className="text-3xl sm:text-4xl font-bold font-mono tracking-tighter leading-none text-[var(--pub-fg)]">
+                          {dateParts.monthDay}
+                        </div>
+                        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[var(--pub-muted)] mt-1.5">
+                          {dateParts.year}{dateParts.dayName ? ` / ${dateParts.dayName}` : ''}
+                        </p>
+                      </div>
+                      <span className="inline-block lg:mt-5 px-2.5 py-1 bg-[#9333EA] text-white font-mono text-[10px] font-bold tracking-[0.2em] uppercase rounded-none w-fit">
+                        {category}
+                      </span>
+                    </div>
+
+                    {/* COL 2 — direct-show 3:4 poster (no modal, no hover zoom) */}
+                    {imageUrl && (
+                      <div className="lg:col-span-3 p-5 sm:p-6 flex items-start justify-center border-b lg:border-b-0 border-[var(--pub-border)]">
+                        <div className="w-full max-w-[240px] lg:max-w-none aspect-[3/4] overflow-hidden rounded-none border border-[var(--pub-border)] bg-[var(--pub-surface)]">
+                          <img
+                            src={imageUrl}
+                            alt={item.title || 'NOIZE News'}
+                            className="w-full h-full object-cover object-center"
+                            loading="lazy"
+                            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getAssetPath('/noize-logo.png') }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* COL 3 — editorial press release */}
+                    <div className={`${imageUrl ? 'lg:col-span-7' : 'lg:col-span-10'} p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-6`}>
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#9333EA] mb-2.5">
+                          OFFICIAL ANNOUNCEMENT // {dateParts.full}
+                        </p>
+
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight leading-snug text-[var(--pub-fg)]">
+                          {item.title}
+                        </h3>
+
+                        <div className="w-10 h-[2px] bg-[#9333EA] my-4" aria-hidden="true" />
+
+                        {bodyText && (
+                          <div className="whitespace-pre-line text-sm sm:text-base leading-relaxed text-[var(--pub-fg)]/85 max-w-2xl">
+                            {bodyText}
+                          </div>
+                        )}
+                      </div>
+
+                      {externalUrl && (
+                        <div className="pt-4 border-t border-[var(--pub-border)]">
+                          <a
+                            href={externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-[var(--pub-border)] bg-[var(--pub-bg)] text-[var(--pub-fg)] hover:bg-[#9333EA] hover:border-[#9333EA] hover:text-white font-mono text-[11px] font-bold tracking-widest uppercase transition-colors"
+                          >
+                            <span>OFFICIAL LINK</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           )}
         </div>
 
       </div>
 
-      {/* News Detail Modal */}
+      {/* Full Schedule Modal */}
       <AnimatePresence>
-        {selectedNews && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-nz-surface border border-nz-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col"
+        {showFullSchedule && (
+          <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setShowFullSchedule(false)}>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[var(--pub-bg)] text-[var(--pub-fg)] border border-[var(--pub-border)] rounded-none max-w-2xl w-full max-h-[85vh] overflow-y-auto flex flex-col"
             >
-              {/* Modal Header Image */}
-              <div className="relative h-48 w-full bg-nz-bg">
-                <img 
-                  src={selectedNews.image} 
-                  alt={selectedNews.title} 
-                  className="w-full h-full object-cover object-top"
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = getAssetPath('/noize-logo.png')
-                    e.target.className = "w-full h-full object-contain p-8 opacity-60"
-                  }}
-                />
-                <button 
-                  onClick={() => setSelectedNews(null)}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-nz-text flex items-center justify-center transition-all border border-nz-border"
+              <div className="flex items-center justify-between gap-4 border-b border-[var(--pub-border)] px-5 sm:px-6 py-4 sticky top-0 bg-[var(--pub-bg)] z-10">
+                <div>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[var(--pub-muted)] uppercase block mb-1">
+                    01 // STAGE CALENDAR
+                  </span>
+                  <h3 className="font-display text-2xl font-bold uppercase tracking-[-0.02em] text-[var(--pub-fg)]">
+                    FULL SCHEDULE.
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowFullSchedule(false)}
+                  className="w-8 h-8 rounded-none bg-[var(--pub-surface)] hover:bg-[#9333EA] text-[var(--pub-fg)] hover:text-white flex items-center justify-center transition-colors border border-[var(--pub-border)]"
+                  aria-label="Close schedule"
                 >
                   <FaTimes size={13} />
                 </button>
-                <span className={`absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${selectedNews.badgeBg || getNewsBadgeClass(selectedNews.category)}`}>
-                  {selectedNews.category}
-                </span>
               </div>
-
-              {/* Modal Body */}
-              <div className="p-5 sm:p-6 space-y-3">
-                <span className="text-xs font-mono font-bold text-nz-muted uppercase tracking-widest block">
-                  {selectedNews.date}
-                </span>
-                <h3 className="text-lg sm:text-xl font-black text-nz-text leading-snug">
-                  {selectedNews.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-nz-text/80 leading-relaxed font-normal">
-                  {selectedNews.content}
-                </p>
-                <div className="pt-4 border-t border-nz-border flex justify-end">
-                  <button 
-                    onClick={() => setSelectedNews(null)}
-                    className="px-5 py-2 rounded-xl bg-nz-hover/60 hover:bg-nz-hover border border-nz-border text-xs font-bold text-nz-text transition-all"
-                  >
-                    Tutup
-                  </button>
-                </div>
+              <div>
+                {events.length === 0 ? (
+                  <p className="px-5 sm:px-6 py-8 text-sm text-[var(--pub-muted)]">Belum ada jadwal event.</p>
+                ) : (
+                  events.map((event) => (
+                    <div key={event.id} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 border-b border-[var(--pub-border)] px-5 sm:px-6 py-5">
+                      <span className="font-mono text-sm font-bold tracking-tight text-[var(--pub-fg)] sm:w-28 shrink-0">
+                        {formatEventDate(event)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-display text-lg font-bold uppercase tracking-[-0.02em] text-[var(--pub-fg)] truncate">
+                          {event.nama}
+                        </h4>
+                        {event.lokasi && (
+                          <span className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--pub-muted)] truncate block">
+                            {event.lokasi}
+                          </span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => { setShowFullSchedule(false); goToShop(event.id) }}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-[#9333EA] hover:bg-[#7E22CE] text-white font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors self-start sm:self-auto shrink-0"
+                      >
+                        <span>ORDER CHEKI</span>
+                        <FaArrowRight size={10} className="pub-arrow-kinetic" />
+                      </button>
+                    </div>
+                  ))
+                )}
               </div>
             </motion.div>
           </div>

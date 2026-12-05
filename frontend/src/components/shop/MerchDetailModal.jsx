@@ -1,4 +1,4 @@
-ï»¿import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   FaTimes, 
@@ -12,7 +12,7 @@ import {
 import { getSizePriceIncrement } from '../../hooks/useShopCart'
 import { nzToast } from '../ui/NzToast'
 
-const MerchDetailModal = ({ 
+const MerchDetailContent = ({ 
   selectedMerch, 
   setSelectedMerch, 
   activeSlide, 
@@ -21,8 +21,6 @@ const MerchDetailModal = ({
   setSelectedSize, 
   addToMerchCart 
 }) => {
-  if (!selectedMerch) return null
-
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isPaused, setIsPaused] = useState(false)
@@ -79,28 +77,28 @@ const MerchDetailModal = ({
         initial={{ opacity: 0 }} 
         animate={{ opacity: 1 }} 
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md"
+        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 bg-black/85"
         onClick={() => setSelectedMerch(null)}
       >
         <motion.div 
-          initial={{ scale: 0.95, y: 30 }} 
+          initial={{ scale: 0.97, y: 24 }} 
           animate={{ scale: 1, y: 0 }} 
-          exit={{ scale: 0.95, y: 30 }}
-          className="bg-white dark:bg-nz-surface rounded-t-[2rem] sm:rounded-[2.5rem] max-w-4xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-hidden shadow-2xl flex flex-col md:flex-row relative border border-gray-100 dark:border-nz-border"
+          exit={{ scale: 0.97, y: 24 }}
+          className="bg-[#F4F4F5] text-[#09090B] rounded-none max-w-4xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-hidden flex flex-col md:flex-row relative border border-black/20"
           onClick={e => e.stopPropagation()}
         >
           {/* Close Button */}
           <button 
             onClick={() => setSelectedMerch(null)}
-            className="absolute top-3 right-3 sm:top-5 sm:right-5 z-50 w-9 h-9 sm:w-10 sm:h-10 bg-black/50 hover:bg-black/70 sm:bg-white/90 sm:dark:bg-nz-hover/90 backdrop-blur-md rounded-full flex items-center justify-center text-white sm:text-gray-900 sm:dark:text-white border border-nz-border sm:border-gray-200 sm:dark:border-nz-border shadow-lg transition-all"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-50 w-9 h-9 sm:w-10 sm:h-10 bg-[#09090B] hover:bg-[#9333EA] rounded-none flex items-center justify-center text-white border border-white/20 transition-colors"
             title="Tutup"
           >
             <FaTimes className="text-xs sm:text-sm" />
           </button>
 
-          {/* Left: Image Carousel (Compact on mobile) */}
+          {/* Left: Image Carousel */}
           <div 
-            className="w-full md:w-1/2 bg-gray-950/20 dark:bg-black/30 relative flex items-center justify-center h-[230px] sm:h-[280px] md:h-auto md:min-h-[420px] shrink-0 overflow-hidden group"
+            className="w-full md:w-1/2 bg-[#09090B] relative flex items-center justify-center h-[230px] sm:h-[280px] md:h-auto md:min-h-[420px] shrink-0 overflow-hidden group border-b md:border-b-0 md:border-r border-black/15"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={() => setIsPaused(true)}
@@ -108,11 +106,11 @@ const MerchDetailModal = ({
               setTimeout(() => setIsPaused(false), 3000)
             }}
           >
-             {/* Tombol Perbesar / Preview Badge */}
+             {/* Tombol Perbesar */}
              <button
                type="button"
                onClick={() => setIsPreviewOpen(true)}
-               className="absolute top-3 left-3 z-30 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 hover:bg-black/80 active:scale-95 text-white text-[10px] font-bold border border-nz-border shadow-md transition-all"
+               className="absolute top-3 left-3 z-30 flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#09090B]/80 hover:bg-[#9333EA] active:scale-95 text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-white/20 transition-colors"
                title="Lihat foto ukuran penuh"
              >
                <FaExpand className="text-[9px]" />
@@ -143,7 +141,7 @@ const MerchDetailModal = ({
                          setIsPaused(true)
                          setTimeout(() => setIsPaused(false), 4000)
                        }}
-                       className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/60 sm:bg-white/90 sm:dark:bg-nz-hover/90 backdrop-blur-md flex items-center justify-center text-white sm:text-gray-900 sm:dark:text-white border border-nz-border sm:border-gray-200 sm:dark:border-nz-border shadow-lg pointer-events-auto transition-all"
+                       className="w-8 h-8 sm:w-10 sm:h-10 rounded-none bg-[#09090B]/70 hover:bg-[#9333EA] flex items-center justify-center text-white border border-white/25 pointer-events-auto transition-colors"
                      >
                         <FaChevronLeft className="text-[10px] sm:text-xs" />
                      </button>
@@ -154,12 +152,12 @@ const MerchDetailModal = ({
                          setIsPaused(true)
                          setTimeout(() => setIsPaused(false), 4000)
                        }}
-                       className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/60 sm:bg-white/90 sm:dark:bg-nz-hover/90 backdrop-blur-md flex items-center justify-center text-white sm:text-gray-900 sm:dark:text-white border border-nz-border sm:border-gray-200 sm:dark:border-nz-border shadow-lg pointer-events-auto transition-all"
+                       className="w-8 h-8 sm:w-10 sm:h-10 rounded-none bg-[#09090B]/70 hover:bg-[#9333EA] flex items-center justify-center text-white border border-white/25 pointer-events-auto transition-colors"
                      >
                         <FaChevronRight className="text-[10px] sm:text-xs" />
                      </button>
                   </div>
-                  <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-full border border-nz-border">
+                  <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 bg-[#09090B]/70 px-2.5 py-1 rounded-none border border-white/20">
                      {images.map((_, i) => (
                         <button 
                             type="button"
@@ -169,7 +167,7 @@ const MerchDetailModal = ({
                               setIsPaused(true)
                               setTimeout(() => setIsPaused(false), 4000)
                             }}
-                            className={`h-1.5 rounded-full transition-all ${i === activeSlide ? 'bg-nz-primary w-4' : 'bg-nz-hover/600 w-1.5'}`}
+                            className={`h-1.5 rounded-none transition-all ${i === activeSlide ? 'bg-[#9333EA] w-4' : 'bg-white/30 w-1.5'}`}
                         />
                      ))}
                   </div>
@@ -178,33 +176,33 @@ const MerchDetailModal = ({
           </div>
 
           {/* Right: Content with Sticky Bottom Bar */}
-          <div className="w-full md:w-1/2 flex flex-col flex-1 min-h-0 bg-white dark:bg-nz-surface">
+          <div className="w-full md:w-1/2 flex flex-col flex-1 min-h-0 bg-[#F4F4F5]">
              {/* Scrollable Details */}
              <div className="p-4 sm:p-6 md:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-4 sm:space-y-5">
                  <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[9px] sm:text-[10px] font-black text-nz-primary uppercase tracking-wider bg-nz-primary/10 px-2 py-0.5 rounded-md border border-[#9D26FF]/20">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#7E22CE] uppercase tracking-wider bg-[#9333EA]/10 px-2 py-0.5 rounded-none border border-[#9333EA]/20">
                         Official Merchandise
                       </span>
                       {selectedMerch.stok > 0 ? (
-                        <span className="text-[10px] font-bold text-nz-muted">
+                        <span className="text-[10px] font-mono font-bold text-black/50">
                           Stok: {selectedMerch.stok}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-cyan-400">
+                        <span className="text-[10px] font-mono font-bold text-[#7E22CE]">
                           Pre-Order
                         </span>
                       )}
                     </div>
-                    <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight leading-snug">
+                    <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-[#09090B] uppercase tracking-[-0.02em] leading-snug">
                       {selectedMerch.nama}
                     </h2>
-                    <div className="flex items-baseline gap-2 mt-1.5">
-                       <p className="text-lg sm:text-2xl font-black text-nz-primary">
+                    <div className="flex items-baseline gap-2 mt-2 flex-wrap">
+                       <p className="text-xl sm:text-2xl font-bold text-[#9333EA] font-mono">
                           IDR {(selectedMerch.harga + getSizePriceIncrement(selectedSize, selectedMerch)).toLocaleString('id-ID')}
                        </p>
                        {getSizePriceIncrement(selectedSize, selectedMerch) > 0 && (
-                          <span className="text-[11px] sm:text-xs font-bold text-nz-primary">
+                          <span className="text-[11px] sm:text-xs font-mono font-bold text-[#7E22CE]">
                              (+IDR {getSizePriceIncrement(selectedSize, selectedMerch).toLocaleString('id-ID')} untuk {selectedSize})
                           </span>
                        )}
@@ -214,25 +212,25 @@ const MerchDetailModal = ({
                  {/* Deskripsi Produk */}
                  {selectedMerch.deskripsi && (
                    <div className="space-y-1">
-                      <h4 className="text-[10px] font-black uppercase tracking-wider text-nz-muted dark:text-nz-muted">Deskripsi</h4>
-                      <p className="text-xs sm:text-sm font-medium text-gray-600 dark:text-nz-text/80 leading-relaxed whitespace-pre-line">
+                      <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-black/50">Deskripsi</h4>
+                      <p className="text-xs sm:text-sm font-medium text-black/70 leading-relaxed whitespace-pre-line">
                         {selectedMerch.deskripsi}
                       </p>
                    </div>
                  )}
 
-                 {/* Pilihan Ukuran (Jika tipe baju/apparel) */}
+                 {/* Pilihan Ukuran */}
                  {selectedMerch.sizes && selectedMerch.sizes.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-gray-100 dark:border-nz-border/60">
+                    <div className="space-y-2 pt-3 border-t border-black/15">
                        <div className="flex items-center justify-between">
-                          <h4 className="text-[10px] font-black uppercase tracking-wider text-nz-muted dark:text-nz-muted">
-                            Pilih Ukuran {selectedSize ? <span className="text-nz-primary">({selectedSize})</span> : <span className="text-rose-400">*wajib</span>}
+                          <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-black/50">
+                            Pilih Ukuran {selectedSize ? <span className="text-[#9333EA]">({selectedSize})</span> : <span className="text-red-500">*wajib</span>}
                           </h4>
                           {selectedMerch.size_chart_urls?.length > 0 && (
                              <button 
                                type="button"
                                onClick={() => setActiveSlide(productImages.length)}
-                               className="text-[10px] font-black text-nz-primary uppercase tracking-wider hover:underline"
+                               className="text-[10px] font-mono font-bold text-[#7E22CE] uppercase tracking-wider hover:text-[#9333EA] underline underline-offset-2"
                              >
                                 Size Chart
                              </button>
@@ -247,15 +245,15 @@ const MerchDetailModal = ({
                                    key={`size_${size}_${sIdx}`}
                                    type="button"
                                    onClick={() => setSelectedSize(size)}
-                                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 border ${
+                                   className={`px-3.5 sm:px-4 py-2 rounded-none text-xs font-mono font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 border ${
                                      isSelected 
-                                       ? 'bg-nz-primary border-[#9D26FF] text-white shadow-lg shadow-[#9D26FF]/25 scale-[1.02]' 
-                                       : 'bg-gray-50 dark:bg-nz-hover/60 border-gray-200 dark:border-nz-border text-gray-700 dark:text-nz-text/80 hover:border-[#9D26FF]/50'
+                                       ? 'bg-[#09090B] border-[#09090B] text-white' 
+                                       : 'bg-[#FFFFFF] border-black/20 text-black/70 hover:border-[#9333EA] hover:text-[#09090B]'
                                    }`}
                                 >
                                    <span>{size}</span>
                                    {inc > 0 && (
-                                     <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-nz-primary/15 text-nz-primary'}`}>
+                                     <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-none ${isSelected ? 'bg-white/15 text-white' : 'bg-[#9333EA]/10 text-[#7E22CE]'}`}>
                                        +{inc >= 1000 ? `${inc / 1000}k` : inc}
                                      </span>
                                    )}
@@ -268,7 +266,7 @@ const MerchDetailModal = ({
              </div>
 
              {/* Sticky Bottom Action Bar */}
-             <div className="p-3 sm:p-5 border-t border-gray-100 dark:border-nz-border bg-white/95 dark:bg-nz-surface/95 backdrop-blur-md sticky bottom-0 z-20">
+             <div className="p-3 sm:p-5 border-t border-black/15 bg-[#F4F4F5] sticky bottom-0 z-20">
                  <motion.button 
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
@@ -280,12 +278,12 @@ const MerchDetailModal = ({
                        addToMerchCart(selectedMerch, selectedSize)
                        setSelectedMerch(null)
                     }}
-                    className="w-full bg-nz-primary hover:bg-nz-primary-hover text-white py-3 sm:py-3.5 rounded-xl font-black uppercase tracking-wider text-xs sm:text-sm shadow-xl shadow-[#9D26FF]/25 flex items-center justify-center gap-2 transition-all active:scale-95"
+                    className="w-full bg-[#9333EA] hover:bg-[#7E22CE] text-white py-3 sm:py-3.5 rounded-none font-mono font-bold uppercase tracking-[0.14em] text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors active:scale-95"
                  >
                     <FaShoppingCart className="text-sm" />
                     <span>Masukkan ke Keranjang</span>
-                    <span className="text-[11px] opacity-80 font-normal ml-1">
-                      Â· IDR {(selectedMerch.harga + getSizePriceIncrement(selectedSize, selectedMerch)).toLocaleString('id-ID')}
+                    <span className="text-[11px] opacity-80 font-normal ml-1 font-mono">
+                      · IDR {(selectedMerch.harga + getSizePriceIncrement(selectedSize, selectedMerch)).toLocaleString('id-ID')}
                     </span>
                  </motion.button>
              </div>
@@ -300,22 +298,22 @@ const MerchDetailModal = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/95 backdrop-blur-xl flex flex-col justify-between"
+            className="fixed inset-0 z-[200] bg-black/95 flex flex-col justify-between"
             onClick={handleClosePreview}
           >
             {/* Top Bar */}
             <div 
-              className="p-4 sm:p-6 flex items-center justify-between z-30 select-none bg-gradient-to-b from-black/80 to-transparent"
+              className="p-4 sm:p-6 flex items-center justify-between z-30 select-none"
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-white/90 bg-nz-hover px-3 py-1 rounded-full border border-white/15">
+                <span className="text-xs font-mono font-bold text-white/90 bg-white/10 px-3 py-1 rounded-none border border-white/15">
                   {activeSlide < productImages.length 
                     ? `Foto ${activeSlide + 1} / ${images.length}` 
                     : `Size Chart (${activeSlide + 1}/${images.length})`
                   }
                 </span>
-                <span className="text-xs text-nz-muted hidden sm:inline truncate max-w-xs">
+                <span className="text-xs text-zinc-400 hidden sm:inline truncate max-w-xs">
                   {selectedMerch.nama}
                 </span>
               </div>
@@ -324,7 +322,7 @@ const MerchDetailModal = ({
                 <button
                   type="button"
                   onClick={toggleZoom}
-                  className="w-10 h-10 rounded-full bg-nz-hover hover:bg-nz-hover active:bg-white/30 text-white flex items-center justify-center transition border border-nz-border shadow-lg"
+                  className="w-10 h-10 rounded-none bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors border border-white/15"
                   title={zoomLevel === 1 ? 'Perbesar (Zoom In)' : 'Perkecil (Zoom Out)'}
                 >
                   {zoomLevel === 1 ? <FaSearchPlus className="text-sm" /> : <FaSearchMinus className="text-sm" />}
@@ -332,7 +330,7 @@ const MerchDetailModal = ({
                 <button
                   type="button"
                   onClick={handleClosePreview}
-                  className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/35 text-white flex items-center justify-center transition border border-nz-border shadow-lg"
+                  className="w-10 h-10 rounded-none bg-white/15 hover:bg-[#9333EA] text-white flex items-center justify-center transition-colors border border-white/15"
                   title="Tutup Preview"
                 >
                   <FaTimes className="text-base" />
@@ -381,7 +379,7 @@ const MerchDetailModal = ({
                       setActiveSlide((activeSlide - 1 + images.length) % images.length)
                       setZoomLevel(1)
                     }}
-                    className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 active:scale-95 text-white flex items-center justify-center border border-nz-border shadow-xl z-20 transition"
+                    className="absolute left-3 sm:left-6 w-11 h-11 rounded-none bg-[#09090B]/70 hover:bg-[#9333EA] active:scale-95 text-white flex items-center justify-center border border-white/20 z-20 transition-colors"
                     title="Foto Sebelumnya"
                   >
                     <FaChevronLeft className="text-sm" />
@@ -393,7 +391,7 @@ const MerchDetailModal = ({
                       setActiveSlide((activeSlide + 1) % images.length)
                       setZoomLevel(1)
                     }}
-                    className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 active:scale-95 text-white flex items-center justify-center border border-nz-border shadow-xl z-20 transition"
+                    className="absolute right-3 sm:right-6 w-11 h-11 rounded-none bg-[#09090B]/70 hover:bg-[#9333EA] active:scale-95 text-white flex items-center justify-center border border-white/20 z-20 transition-colors"
                     title="Foto Berikutnya"
                   >
                     <FaChevronRight className="text-sm" />
@@ -404,7 +402,7 @@ const MerchDetailModal = ({
 
             {/* Bottom Bar: Thumbnails / Hints */}
             <div 
-              className="p-4 sm:p-6 flex flex-col items-center gap-2 z-30 bg-gradient-to-t from-black/90 to-transparent"
+              className="p-4 sm:p-6 flex flex-col items-center gap-2 z-30"
               onClick={e => e.stopPropagation()}
             >
               {/* Thumbnails strip if multiple */}
@@ -418,10 +416,10 @@ const MerchDetailModal = ({
                         setActiveSlide(i)
                         setZoomLevel(1)
                       }}
-                      className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                      className={`w-12 h-12 rounded-none overflow-hidden border-2 transition-all shrink-0 ${
                         i === activeSlide 
-                          ? 'border-[#9D26FF] scale-105 shadow-[0_0_12px_rgba(7,145,8,0.5)]' 
-                          : 'border-nz-border opacity-60 hover:opacity-100'
+                          ? 'border-[#9333EA] scale-105' 
+                          : 'border-white/15 opacity-60 hover:opacity-100'
                       }`}
                     >
                       <img src={img} alt={`Slide ${i + 1}`} className="w-full h-full object-cover" />
@@ -429,14 +427,20 @@ const MerchDetailModal = ({
                   ))}
                 </div>
               )}
-              <p className="text-[11px] text-nz-muted text-center">
-                Ketuk gambar untuk {zoomLevel === 1 ? 'perbesar (Zoom)' : 'tampilan normal'} Â· Geser atau gunakan panah untuk ganti foto
+              <p className="text-[11px] text-zinc-400 text-center font-mono">
+                Ketuk gambar untuk {zoomLevel === 1 ? 'perbesar (Zoom)' : 'tampilan normal'} · Geser atau gunakan panah untuk ganti foto
               </p>
             </div>
           </motion.div>
         )}
     </AnimatePresence>
   )
+}
+
+const MerchDetailModal = (props) => {
+  // Keep the null check outside the hook component so hook order stays stable.
+  if (!props.selectedMerch) return null
+  return <MerchDetailContent {...props} />
 }
 
 export default MerchDetailModal

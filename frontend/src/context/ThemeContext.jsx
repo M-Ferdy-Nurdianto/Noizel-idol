@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 
 const ThemeContext = createContext({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {}
 })
@@ -10,13 +10,11 @@ const getInitialTheme = () => {
   try {
     const saved = localStorage.getItem('noize-theme')
     if (saved === 'light' || saved === 'dark') return saved
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light'
-    }
   } catch (e) {
     // ignore storage errors
   }
-  return 'dark'
+  // Default to light mode for users.
+  return 'light'
 }
 
 export const ThemeProvider = ({ children }) => {

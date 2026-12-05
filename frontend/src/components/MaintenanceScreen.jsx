@@ -106,7 +106,7 @@ const MaintenanceScreen = ({ message, estimatedEnd }) => {
             NOI<span className="text-nz-primary drop-shadow-[0_0_20px_rgba(157,38,255,0.4)]">ZE</span>
           </h1>
           <p className="text-[11px] sm:text-xs font-bold text-nz-muted tracking-[0.25em] uppercase mt-1">
-            ãƒŽã‚¤ズ • PROJECT • Under Maintenance
+            NOIZE • PROJECT • Under Maintenance
           </p>
         </div>
 

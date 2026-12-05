@@ -1,14 +1,16 @@
-﻿import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import AboutCarousel from '../components/about/AboutCarousel'
+import AboutCarousel, { normalizeSlides } from '../components/about/AboutCarousel'
 import MemberKtpCard from '../components/about/MemberKtpCard'
 import SpotifySection from '../components/about/SpotifySection'
 import YouTubeSection from '../components/about/YouTubeSection'
 import StoryNewsSection from '../components/about/StoryNewsSection'
 import ManagerContactSection from '../components/about/ManagerContactSection'
 import JoinTheNoizeBanner from '../components/about/JoinTheNoizeBanner'
+import SectionBackdrop from '../components/ui/SectionBackdrop'
+import KineticMarquee from '../components/ui/KineticMarquee'
+import { getAssetPath } from '../lib/pathUtils'
 import api from '../lib/api'
 
 // Fallback members if network/API fails (Urut dari Gen 1)
@@ -92,9 +94,19 @@ const StoryPage = () => {
   const [carouselSlides, setCarouselSlides] = useState([])
   const [newsItems, setNewsItems] = useState(null)
   const [storyText, setStoryText] = useState(DEFAULT_STORY_TEXT)
+  const [groupChekiImage, setGroupChekiImage] = useState('')
+
+  // Admin-managed Group Cheki image, same source as ChekiSection's GROUP CHEKI banner.
+  const fallbackCarouselImage = normalizeSlides(carouselSlides).find(slide => slide?.image)?.image
+  const storyGroupImage = getAssetPath(groupChekiImage || fallbackCarouselImage || '/noize-logo.png')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // Deep-link support: /story#news scrolls to the newsroom, otherwise start at top.
+    if (window.location.hash === '#news') {
+      document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      window.scrollTo(0, 0)
+    }
     fetchData()
   }, [])
 
@@ -106,7 +118,12 @@ const StoryPage = () => {
       ])
 
       if (membersRes.status === 'fulfilled' && membersRes.value.data.success) {
-        const dbMembers = (membersRes.value.data.data || [])
+        const allMembers = membersRes.value.data.data || []
+        const groupRow = allMembers.find(m => m.member_id === 'group')
+        if (groupRow) {
+          setGroupChekiImage(groupRow.image_url || '')
+        }
+        const dbMembers = allMembers
           .filter(m => m.member_id !== 'group' && m.hadir !== false)
           .sort((a, b) => {
             const genA = parseInt((a.tagline || '').match(/\d+/)?.[0] || '999', 10)
@@ -133,11 +150,8 @@ const StoryPage = () => {
             if (Array.isArray(parsed) && parsed.length > 0) setYoutubeVideos(parsed)
           } catch (_) {}
         }
-        if (cfg.about_carousel) {
-          try {
-            const parsed = typeof cfg.about_carousel === 'string' ? JSON.parse(cfg.about_carousel) : cfg.about_carousel
-            if (Array.isArray(parsed) && parsed.length > 0) setCarouselSlides(parsed)
-          } catch (_) {}
+        if (cfg.about_carousel !== undefined) {
+          setCarouselSlides(normalizeSlides(cfg.about_carousel))
         }
         if (cfg.about_news !== undefined) {
           try {
@@ -160,100 +174,110 @@ const StoryPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-white overflow-x-hidden relative selection:bg-nz-primary selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-[var(--pub-fg)] overflow-x-hidden relative">
       <Header />
 
-      {/* â”€â”€ 1. TOP CENTER HEADER & 3D CAROUSEL & DESKRIPSI PANJANG â”€â”€ */}
-      <section className="pt-32 pb-16 md:pb-24 container mx-auto max-w-5xl px-4 relative z-10 text-center">
-        
-        {/* Top Center Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-nz-text tracking-tight uppercase leading-tight">
-            {(() => {
-              const title = storyText.header_title || 'ABOUT NOIZE'
-              const parts = title.trim().split(' ')
-              if (parts.length > 1) {
-                const last = parts.pop()
-                return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
-              }
-              return title
-            })()}
-          </h1>
-          <p className="text-xs sm:text-sm font-bold text-nz-muted max-w-lg mx-auto tracking-widest uppercase mt-2">
-            {storyText.header_subtitle || 'OFFICIAL MUSIC PROJECT & STAGE PERFORMANCE'}
-          </p>
-        </motion.div>
-
-        {/* 3D Coverflow Carousel (16:9 Landscape) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15 }}
-          className="mb-12"
-        >
-          <AboutCarousel slides={carouselSlides} />
-        </motion.div>
-
-        {/* Deskripsi Panjang (Rata Tengah / Align Center) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-          className="max-w-3xl mx-auto space-y-5 text-nz-text/80 text-sm sm:text-base md:text-lg leading-relaxed font-normal text-center"
-        >
-          {storyText.p1 && <p>{storyText.p1}</p>}
-          {storyText.p2 && <p>{storyText.p2}</p>}
-          {storyText.p3 && <p>{storyText.p3}</p>}
-        </motion.div>
+      {/* 1. SPLIT EDITORIAL PROFILE HERO */}
+      <section className="pt-16 bg-[var(--pub-bg)] relative z-10 overflow-x-clip">
+        <SectionBackdrop variant="signal-trace" />
+        <AboutCarousel
+          slides={carouselSlides}
+          title={storyText.header_title || 'ABOUT NOIZE'}
+          subtitle={storyText.header_subtitle}
+        />
       </section>
 
-      {/* â”€â”€ 2. MEMBER PROFILES (KTP IDOL CYBER CARDS - ALIGN CENTER - NO MODAL) â”€â”€ */}
-      <section className="py-14 sm:py-20 container mx-auto max-w-5xl px-4 relative z-20 border-t border-nz-border">
-        <div className="text-center mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-nz-text tracking-tight uppercase">
-            {(() => {
-              const title = storyText.members_title || 'MEMBER PROFILES'
-              const parts = title.trim().split(' ')
-              if (parts.length > 1) {
-                const last = parts.pop()
-                return <>{parts.join(' ')} <span className="text-nz-primary">{last}</span></>
-              }
-              return title
-            })()}
-          </h2>
-          <p className="text-xs sm:text-sm text-nz-muted mt-1 max-w-lg mx-auto">
-            {storyText.members_subtitle || 'Kartu identitas resmi seluruh idol NOIZE. Seluruh data biodata langsung tertera di kartu identitas resmi.'}
-          </p>
-        </div>
+      {/* 2. MANIFESTO — OUR STORY */}
+      <section className="bg-[var(--pub-bg)] border-b border-[var(--pub-border)] relative z-10 overflow-x-clip">
+        <SectionBackdrop variant="signal-trace" />
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-24 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Left: admin-managed Group Cheki photo */}
+            <div className="lg:col-span-5">
+              <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#9333EA] block mb-4">
+                02 // OUR STORY
+              </span>
 
-        {/* 1x1 Single-Column Layout of Member Identity Cards */}
-        <div className="flex flex-col gap-6 max-w-2xl mx-auto">
-          {members.map((member, idx) => (
-            <MemberKtpCard key={member.id || member.member_id || idx} member={member} index={idx} />
-          ))}
+              <div className="w-full aspect-[4/3] overflow-hidden rounded-none border border-[var(--pub-border)] bg-[var(--pub-surface)]">
+                <img
+                  src={storyGroupImage}
+                  alt="NOIZE group cheki"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.src = getAssetPath('/noize-logo.png')
+                  }}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-3 mt-3 text-[11px] font-mono uppercase tracking-widest text-[var(--pub-muted)] border-t border-[var(--pub-border)]">
+                <span className="shrink-0">OFFICIAL GROUP</span>
+                <span className="truncate ml-4">NOIZE</span>
+              </div>
+            </div>
+
+            {/* Right: story paragraphs */}
+            <div className="lg:col-span-7 space-y-6 text-base md:text-lg leading-relaxed text-[var(--pub-fg)]">
+              {storyText.p1 && <p>{storyText.p1}</p>}
+              {storyText.p2 && <p>{storyText.p2}</p>}
+              {storyText.p3 && <p>{storyText.p3}</p>}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* â”€â”€ 3. LAGU-LAGU NOIZE (SPOTIFY SHOWCASE) â”€â”€ */}
-      <SpotifySection tracks={spotifyTracks} customText={storyText} />
+      {/* 3. MEMBER PROFILES */}
+      <section className="py-20 md:py-28 bg-[#F4F4F5] text-[#09090B] border-b border-black/15 relative z-20 overflow-x-clip">
+        <SectionBackdrop variant="blueprint-arcs" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute top-2 right-0 pub-text-stroke-dark opacity-20 font-display text-[7rem] leading-none font-bold tracking-tighter uppercase"
+        >
+          RESIDENT IDOLS
+        </span>
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end border-b border-black/15 pb-6 mb-10">
+            <div className="lg:col-span-7">
+              <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-black/50 block mb-2 uppercase">
+                {storyText.members_badge || 'RESIDENT IDOLS'}
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] uppercase leading-[0.95]">
+                {storyText.members_title || 'MEMBER PROFILES'}
+                <span className="text-[#9333EA]">.</span>
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-sm text-black/60 leading-relaxed">
+              {storyText.members_subtitle || 'Kartu identitas resmi seluruh idol NOIZE. Seluruh data biodata langsung tertera di kartu identitas resmi.'}
+            </p>
+          </div>
 
-      {/* â”€â”€ 4. VIDEO RESMI NOIZE (YOUTUBE SHOWCASE) â”€â”€ */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-7 gap-y-10">
+            {members.map((member, idx) => (
+              <MemberKtpCard key={member.id || member.member_id || idx} member={member} index={idx} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OFFICIAL VIDEOS */}
       <YouTubeSection videos={youtubeVideos} customText={storyText} />
 
-      {/* â”€â”€ 5. NEWS SECTION â”€â”€ */}
-      <StoryNewsSection customText={storyText} news={newsItems} />
-
-      {/* â”€â”€ 6. CONTACT PERSON MANAGER / BOOKING INQUIRY â”€â”€ */}
-      <ManagerContactSection customText={storyText} />
-
-      {/* â”€â”€ 7. BANNER JOIN THE NOIZE (MATCHING LAMPIRAN USER) â”€â”€ */}
+      {/* 5. SPOTIFY SHOWCASE + ATTACHED SOCIAL BAR */}
+      <SpotifySection tracks={spotifyTracks} customText={storyText} />
       <JoinTheNoizeBanner customText={storyText} />
 
-      {/* Footer */}
+      {/* 6. NEWS SECTION */}
+      <StoryNewsSection customText={storyText} news={newsItems} />
+
+      {/* 7. CONTACT PERSON / BOOKING */}
+      <ManagerContactSection customText={storyText} />
+
+      <KineticMarquee
+        size="lg"
+        variant="outline"
+        items={['MEET THE NOIZE', 'MEMBERS & MILESTONES', 'BEHIND THE STAGE', 'SINCE DAY ONE']}
+      />
+
       <Footer />
     </div>
   )
